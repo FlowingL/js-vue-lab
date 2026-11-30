@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 1（已完成，全部验收项通过）
+- 当前阶段：阶段 2（已完成，核心验收项通过）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -23,6 +23,19 @@
 ```
 
 ## 记录
+
+### 2026-11-30 · 阶段 2：JS 练习场（工具：WorkBuddy）
+- 完成了：集成 Monaco Editor（基础版，仅 JS/HTML/CSS 语法高亮 + editor.worker），实现纯 JS 和网页两种模式；`src/runner/` 下实现运行沙箱（iframe sandbox="allow-scripts" + postMessage）、console 序列化（对象可展开）、未捕获错误和未处理 Promise 拒绝捕获、行号换算；用 acorn + magic-string 自写死循环保护（默认 1 秒，保持行号不偏移）；`src/data/errors.json` 收录 7 类常见 JS 错误的中文说明和 MDN 链接；报错面板（类型+原文+中文+MDN 链接+出错行高亮）；运行/停止/重置/清空按钮 + Ctrl/Cmd+Enter 快捷键 + localStorage 自动保存；手机提示。
+- 怎么验证的：`npm run lint`、`npm run test`（33 个用例通过）、`npm run build` 全部通过；用浏览器实测：`console.log(1+1)` 输出 `2`、`console.log(x)` 显示 ReferenceError + 中文说明 + 第 1 行高亮 + MDN 链接、`while(true){}` 页面不卡死。
+- 遗留问题：死循环保护的「约 1 秒后提示」尚未在浏览器中做精确计时验证（单元测试已验证 break 生效）；Monaco 打包后单 chunk 约 2.9MB（已通过路由懒加载隔离，不影响首页）。
+- 偏离计划的地方及原因：Monaco 0.58.0 的包结构变化，语言注册从 `basic-languages/*/xxx.contribution` 移到 `languages/definitions/*/register`，导入路径相应调整；死循环保护按用户决策采用自写 acorn 方案而非现成库。
+- 下一步：在线部署后由用户逐条手动验收，更新本记录，进入阶段 3。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git add ...` / `git commit -m "chore: 引入 Monaco、acorn、magic-string 等练习场依赖"`：安装并提交练习场依赖。
+  - `git commit -m "feat: 添加常见 JS 错误中文说明与匹配逻辑"`：提交错误数据和匹配逻辑。
+  - `git commit -m "feat: 实现语法错误检测与死循环保护变换"`：提交死循环保护核心。
+  - `git commit -m "feat: 实现沙箱运行环境与 console 序列化"`：提交运行沙箱。
+  - `git commit -m "feat: 实现 JS 练习场编辑器、控制台和报错界面"`：提交界面组件。
 
 ### 2026-11-30 · 阶段 1：项目骨架和自动部署（工具：WorkBuddy）
 - 完成了：手工搭建纯 JavaScript 的 Vue 3 项目骨架（Vue、Vue Router hash 模式、Vite、Vitest、ESLint、Prettier），实现浅色/深色设计变量、响应式顶部导航与主题记忆、首页、关于页和四个「建设中」页面（路由懒加载），`vite.config.js` 的 `base` 设为 `/js-vue-lab/`，新增 `.github/workflows/deploy.yml`（按 Vite 官方 GitHub Pages 指南），并更新 README、CREDITS。按用户决定将仓库从私有改为公开，启用 GitHub Pages（Source 设为 GitHub Actions）并完成在线部署。
