@@ -21,21 +21,33 @@
 
 ## 三、技术组件
 
-已核实许可证：
+已核实许可证（阶段 1 实际使用，许可证均来自各仓库的 LICENSE 文件）：
 
 | 名称 | 链接 | 用途 | 许可证 |
 |---|---|---|---|
-| Monaco Editor | https://github.com/microsoft/monaco-editor | JS 练习场编辑器 | MIT |
-| @vue/repl | https://github.com/vuejs/repl | Vue 练习场 | MIT |
+| Vue 3 | https://github.com/vuejs/core | 网站框架 | MIT |
+| Vue Router | https://github.com/vuejs/router | 页面路由 | MIT |
+| Vite | https://github.com/vitejs/vite | 构建工具 | MIT |
+| @vitejs/plugin-vue | https://github.com/vitejs/vite-plugin-vue | Vite 的 Vue 插件 | MIT |
+| Vitest | https://github.com/vitest-dev/vitest | 单元测试 | MIT |
+| @vue/test-utils | https://github.com/vuejs/test-utils | Vue 组件测试工具 | MIT |
+| jsdom | https://github.com/jsdom/jsdom | 测试环境（浏览器 DOM 模拟） | MIT |
+| ESLint | https://github.com/eslint/eslint | 代码检查 | MIT |
+| @eslint/js | https://github.com/eslint/eslint | ESLint 基础规则集 | MIT |
+| eslint-plugin-vue | https://github.com/vuejs/eslint-plugin-vue | Vue 的 ESLint 规则 | MIT |
+| vue-eslint-parser | https://github.com/vuejs/vue-eslint-parser | 解析 .vue 文件供 ESLint 检查 | MIT |
+| eslint-config-prettier | https://github.com/prettier/eslint-config-prettier | 关闭与 Prettier 冲突的规则 | MIT |
+| Prettier | https://github.com/prettier/prettier | 代码格式化 | MIT |
+| globals | https://github.com/sindresorhus/globals | ESLint 的全局变量定义 | MIT |
 
-计划使用，接入时由 AI 核对版本和许可证后填入上表：
+脚手架 `create-vue`（MIT）仅用于参考官方依赖清单，本项目未直接引入 TypeScript 相关依赖。
+
+后续阶段计划使用，接入时由 AI 核对版本和许可证后填入上表：
 
 | 名称 | 链接 | 用途 |
 |---|---|---|
-| Vue 3 | https://github.com/vuejs/core | 网站框架 |
-| Vue Router | https://github.com/vuejs/router | 页面路由 |
-| Vite | https://github.com/vitejs/vite | 构建工具 |
-| Vitest | https://github.com/vitest-dev/vitest | 单元测试 |
+| Monaco Editor | https://github.com/microsoft/monaco-editor | JS 练习场编辑器 |
+| @vue/repl | https://github.com/vuejs/repl | Vue 练习场 |
 | lychee-action | https://github.com/lycheeverse/lychee-action | 链接自动检查 |
 
 ## 四、开发参考文档
@@ -55,3 +67,4 @@
 ## 更新记录
 
 - 2026-11-30：创建本文件
+- 2026-11-30：阶段 1 补全实际使用的依赖、版本与许可证（Vue 3、Vue Router、Vite、Vitest、ESLint、Prettier 等，均为 MIT）
