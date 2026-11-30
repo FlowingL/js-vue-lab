@@ -2,8 +2,8 @@ import { ref, reactive, watch } from 'vue'
 
 const STORAGE_KEY = 'js-vue-lab-playground'
 
-// 默认示例代码
-const DEFAULT_JS = `// 在这里写 JavaScript，按 Ctrl + Enter 运行
+// 默认示例代码（导出，供「带入起始代码」判断用户是否改过代码）
+export const DEFAULT_JS = `// 在这里写 JavaScript，按 Ctrl + Enter 运行
 console.log('你好，练习场！')
 console.log(1 + 1)
 `
@@ -104,6 +104,13 @@ export function usePlayground() {
     clearConsole()
   }
 
+  // 带入起始代码（切换到纯 JS 模式并清空输出）
+  function applyStarterCode(code) {
+    jsCode.value = code
+    mode.value = 'js'
+    clearConsole()
+  }
+
   return {
     mode,
     jsCode,
@@ -115,5 +122,6 @@ export function usePlayground() {
     running,
     clearConsole,
     reset,
+    applyStarterCode,
   }
 }

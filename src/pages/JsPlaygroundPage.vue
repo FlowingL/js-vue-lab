@@ -5,7 +5,9 @@ import ConsolePanel from '@/components/playground/ConsolePanel.vue'
 import ErrorPanel from '@/components/playground/ErrorPanel.vue'
 import PreviewFrame from '@/components/playground/PreviewFrame.vue'
 import MobileHint from '@/components/playground/MobileHint.vue'
-import { usePlayground } from '@/composables/usePlayground'
+import { usePlayground, DEFAULT_JS } from '@/composables/usePlayground'
+import { consumeStarter, shouldReplace } from '@/composables/useStarterCode'
+import StarterCodeBanner from '@/components/roadmap/StarterCodeBanner.vue'
 import { createSandbox } from '@/runner/createSandbox'
 import { transform } from '@/runner/transform'
 import { matchError } from '@/runner/errorMatcher'
@@ -22,6 +24,7 @@ const {
   running,
   clearConsole,
   reset,
+  applyStarterCode,
 } = usePlayground()
 
 // 是否手机（检测触摸 + 窄屏）
@@ -39,6 +42,9 @@ const sandboxContainer = ref(null)
 
 let sandbox = null
 
+// 待确认的起始代码（带入前需用户确认时）
+const pendingStarter = ref(null)
+
 onMounted(() => {
   isMobile.value = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
 
@@ -46,7 +52,37 @@ onMounted(() => {
     container: sandboxContainer.value,
     onMessage: handleSandboxMessage,
   })
+
+  // 消费从路线页带入的起始代码
+  handleIncomingStarter()
 })
+
+// 处理带入的起始代码：根据当前代码状态决定直接带入还是弹确认
+function handleIncomingStarter() {
+  const starter = consumeStarter()
+  if (!starter || starter.playground !== 'js') return
+
+  const action = shouldReplace(jsCode.value, starter.code, DEFAULT_JS)
+  if (action === 'apply') {
+    applyStarterCode(starter.code)
+  } else if (action === 'confirm') {
+    pendingStarter.value = starter
+  }
+  // action === 'none' 时不操作
+}
+
+// 用户确认替换
+function confirmStarter() {
+  if (pendingStarter.value) {
+    applyStarterCode(pendingStarter.value.code)
+  }
+  pendingStarter.value = null
+}
+
+// 用户取消替换
+function cancelStarter() {
+  pendingStarter.value = null
+}
 
 onBeforeUnmount(() => {
   if (sandbox) sandbox.destroy()
@@ -185,6 +221,14 @@ function switchMode(next) {
     <MobileHint v-if="isMobile" />
 
     <template v-else>
+      <!-- 带入起始代码前的确认条 -->
+      <StarterCodeBanner
+        v-if="pendingStarter"
+        :title="pendingStarter.title"
+        @confirm="confirmStarter"
+        @cancel="cancelStarter"
+      />
+
       <!-- 模式切换与操作按钮 -->
       <div class="playground__toolbar">
         <div class="playground__modes">
