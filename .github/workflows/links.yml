@@ -1,0 +1,51 @@
+# 链接检查：检查文档和数据文件里的链接是否有效
+name: Check Links
+
+on:
+  # 每次推送到任意分支时运行
+  push:
+  # 每周一 UTC 03:00 定时运行
+  schedule:
+    - cron: '0 3 * * 1'
+  # 允许手动触发
+  workflow_dispatch:
+
+jobs:
+  linkChecker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Restore lychee cache
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: cache-lychee-${{ github.sha }}
+          restore-keys: cache-lychee-
+
+      - name: Link Checker
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: >-
+            --config ./lychee.toml
+            --verbose
+            --no-progress
+            docs/RESOURCES.md
+            CREDITS.md
+            README.md
+            src/data/roadmap.json
+            src/data/errors.json
+          fail: true
+
+      - name: Save lychee cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lycheecache
+          key: ${{ steps.lychee.outputs.cache-primary-key }}

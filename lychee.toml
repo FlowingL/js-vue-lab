@@ -1,0 +1,32 @@
+# lychee 链接检查配置
+# 参考：https://github.com/lycheeverse/lychee
+
+# 每个请求超时（秒）
+timeout = 20
+
+# 每个链接最大重试次数（部分站点会限流返回 429，重试可减少误报）
+max_retries = 3
+
+# 重试间隔（秒）
+retry_wait_time = 5
+
+# 并发请求数（保守值，避免触发站点限流）
+max_concurrency = 4
+
+# 自定义 User-Agent（部分站点会拦截默认 UA）
+user_agent = "Mozilla/5.0 (compatible; js-vue-lab-link-checker)"
+
+# 视为有效的 HTTP 状态码
+accept = [200, 201, 202, 204, 206, 301, 302, 303, 304, 307, 308]
+
+# 缓存结果，减少重复请求
+cache = true
+max_cache_age = "1d"
+
+# 需要排除的链接（正则，逐条单独处理；不要把整个网站都排除）
+# 首轮运行后，如果发现某站点对自动检测返回 403/429，
+# 在这里按具体 URL 添加排除，并在 docs/PROGRESS.md 写明原因。
+exclude = [
+  # 示例域名（占位符，非真实资源）
+  "^https?://example\\.com",
+]
