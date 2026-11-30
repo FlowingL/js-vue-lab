@@ -4,7 +4,7 @@
 
 ## 在线地址
 
-> 待部署后填写。
+<https://flowingl.github.io/js-vue-lab/>
 
 ## 本地运行
 
