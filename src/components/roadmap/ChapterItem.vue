@@ -1,0 +1,163 @@
+<script setup>
+import { useRouter } from 'vue-router'
+import { useProgress } from '@/composables/useProgress'
+import { setStarter } from '@/composables/useStarterCode'
+
+const props = defineProps({
+  chapter: { type: Object, required: true },
+  // 该章节所属模块的来源（用于决定跳 JS 还是 Vue 练习场）
+  source: { type: String, required: true },
+})
+
+const router = useRouter()
+const { isDone, toggle } = useProgress()
+
+// 打开教程（新标签页）
+function openTutorial() {
+  window.open(props.chapter.url, '_blank', 'noopener,noreferrer')
+}
+
+// 在练习场试一试
+function tryIt() {
+  if (props.source === 'javascript-info') {
+    // JS 章节：带入起始代码到 JS 练习场
+    setStarter({
+      chapterId: props.chapter.id,
+      title: props.chapter.title,
+      code: props.chapter.starterCode || '',
+      playground: 'js',
+    })
+    router.push('/js-playground')
+  } else {
+    // Vue 章节：阶段 4 才有真正的 Vue 练习场，暂时跳到占位页
+    router.push('/vue-playground')
+  }
+}
+
+// 是否显示「试一试」按钮
+// JS 章节：有 starterCode 才显示；Vue 章节：始终显示（跳占位页）
+function showTryIt() {
+  if (props.source === 'javascript-info') {
+    return !!props.chapter.starterCode
+  }
+  return true
+}
+</script>
+
+<template>
+  <div class="chapter" :class="{ 'chapter--done': isDone(chapter.id) }" :id="chapter.id">
+    <div class="chapter__main">
+      <span class="chapter__check" aria-hidden="true">{{ isDone(chapter.id) ? '✓' : '' }}</span>
+      <div class="chapter__info">
+        <span class="chapter__title">{{ chapter.title }}</span>
+        <span class="chapter__summary">{{ chapter.summary }}</span>
+      </div>
+    </div>
+
+    <div class="chapter__actions">
+      <button type="button" class="chapter__btn" @click="openTutorial">打开教程</button>
+      <button v-if="showTryIt()" type="button" class="chapter__btn" @click="tryIt">
+        试一试
+      </button>
+      <button
+        type="button"
+        class="chapter__btn chapter__btn--done"
+        :class="{ 'is-done': isDone(chapter.id) }"
+        @click="toggle(chapter.id)"
+      >
+        {{ isDone(chapter.id) ? '已完成' : '标记完成' }}
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.chapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chapter:last-child {
+  border-bottom: none;
+}
+
+.chapter--done {
+  background-color: var(--color-accent-soft);
+}
+
+.chapter__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.chapter__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.chapter__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chapter__title {
+  font-weight: 500;
+}
+
+.chapter__summary {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.chapter__actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.chapter__btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.chapter__btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.chapter__btn--done.is-done {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .chapter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
