@@ -34,9 +34,9 @@
 7. 在 `docs/PROGRESS.md` 里填写仓库地址
 
 **验收**
-- [ ] 在 GitHub 网页上能看到这些文件
-- [ ] `git status` 显示没有未提交的改动
-- [ ] 用户能用自己的话说出 `git add`、`git commit`、`git push` 分别做什么（请 AI 出 3 个小问题考一考）
+- [x] 在 GitHub 网页上能看到这些文件
+- [x] `git status` 显示没有未提交的改动
+- [ ] 用户能用自己的话说出 `git add`、`git commit`、`git push` 分别做什么（2026-11-30 用户选择跳过；本项未验收，不视为已通过）
 
 ---
 
