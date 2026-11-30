@@ -1,0 +1,41 @@
+/*
+ * 设计变量（tokens）
+ * 浅色 / 深色两套主题通过 CSS 变量切换。
+ * 颜色取自 AGENTS.md 第 8 节，文字对比度满足 WCAG AA。
+ */
+
+:root {
+  /* 浅色主题（默认） */
+  --color-bg: #f5f3ee;
+  --color-card: #ffffff;
+  --color-text: #2b2a27;
+  --color-text-secondary: #6f6b63;
+  --color-border: #e4dfd6;
+  --color-accent: #a34f32;
+  --color-accent-hover: #8a4129;
+  --color-accent-soft: #f3e4de;
+
+  /* 布局 */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --shadow-soft: 0 1px 3px rgba(43, 42, 39, 0.06);
+  --max-read-width: 720px;
+
+  /* 字体 */
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-heading: ui-serif, Georgia, 'Songti SC', 'SimSun', serif;
+  --font-code: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+}
+
+/* 深色主题：html 元素带 data-theme="dark" 时启用 */
+:root[data-theme='dark'] {
+  --color-bg: #1f1e1c;
+  --color-card: #2a2926;
+  --color-text: #ece9e2;
+  --color-text-secondary: #a8a398;
+  --color-border: #3a3833;
+  --color-accent: #d9845f;
+  --color-accent-hover: #e59a79;
+  --color-accent-soft: #3a2e28;
+}

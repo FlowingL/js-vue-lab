@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="帮助初学者系统学习 JavaScript 和 Vue 3 的中文前端学习网站" />
+    <title>js-vue-lab · JavaScript 与 Vue 3 学习站</title>
+    <script>
+      // 在页面渲染前读取本地保存的主题，避免切换时闪烁
+      ;(function () {
+        try {
+          var theme = localStorage.getItem('js-vue-lab-theme')
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark'
+          } else if (theme === 'light') {
+            document.documentElement.dataset.theme = 'light'
+          }
+        } catch (e) {
+          // localStorage 不可用（如隐私模式）时忽略，保持默认跟随系统
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
