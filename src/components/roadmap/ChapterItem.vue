@@ -29,13 +29,19 @@ function tryIt() {
     })
     router.push('/js-playground')
   } else {
-    // Vue 章节：阶段 4 才有真正的 Vue 练习场，暂时跳到占位页
+    // Vue 章节：带入起始代码到 Vue 练习场（没有 starterCode 时打开默认计数器）
+    setStarter({
+      chapterId: props.chapter.id,
+      title: props.chapter.title,
+      code: props.chapter.starterCode || '',
+      playground: 'vue',
+    })
     router.push('/vue-playground')
   }
 }
 
 // 是否显示「试一试」按钮
-// JS 章节：有 starterCode 才显示；Vue 章节：始终显示（跳占位页）
+// JS 章节：有 starterCode 才显示；Vue 章节：始终显示
 function showTryIt() {
   if (props.source === 'javascript-info') {
     return !!props.chapter.starterCode

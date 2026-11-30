@@ -1,8 +1,8 @@
 // 起始代码的跨页一次性交接（模块级单例）。
-// 路线页调用 setStarter() 后跳转到练习场，练习场 onMounted 时 consumeStarter() 读取并清空。
+// 路线页调用 setStarter() 后跳转到对应练习场，练习场 onMounted 时 consumeStarter() 读取并清空。
 // 因为是内存态，刷新页面后自动清空，天然避免重复触发。
 
-let pending = null // { chapterId, title, code, playground: 'js' }
+let pending = null // { chapterId, title, code, playground: 'js' | 'vue' }
 
 // 设置待带入的起始代码（路线页调用）
 export function setStarter(payload) {

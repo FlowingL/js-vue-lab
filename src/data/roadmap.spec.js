@@ -31,8 +31,9 @@ describe('roadmap.json 数据完整性', () => {
     }
   })
 
-  it('起始代码不超过 10 行', () => {
+  it('JS 章节起始代码不超过 10 行', () => {
     for (const module of roadmap.modules) {
+      if (module.source !== 'javascript-info') continue
       for (const chapter of module.chapters) {
         if (chapter.starterCode) {
           const lines = chapter.starterCode.split('\n').filter((l) => l !== '').length
@@ -42,15 +43,30 @@ describe('roadmap.json 数据完整性', () => {
     }
   })
 
-  it('JS 模块（模块1-9）的章节有起始代码，Vue 模块（10-12）留空', () => {
+  it('Vue 章节起始代码是含 template 的 SFC，且不超过 30 行', () => {
+    for (const module of roadmap.modules) {
+      if (module.source !== 'vuejs') continue
+      for (const chapter of module.chapters) {
+        if (chapter.starterCode) {
+          expect(chapter.starterCode).toContain('<template>')
+          const lines = chapter.starterCode.split('\n').filter((l) => l !== '').length
+          expect(lines).toBeLessThanOrEqual(30)
+        }
+      }
+    }
+  })
+
+  it('JS 模块章节有 summary，Vue 章节起始代码为 SFC 或留空', () => {
     for (const module of roadmap.modules) {
       for (const chapter of module.chapters) {
         if (module.source === 'javascript-info') {
           // JS 章节：部分有起始代码（不强制每个都有，但要有 summary）
           expect(chapter.summary).toBeTruthy()
         } else {
-          // Vue 章节：起始代码留空（阶段 4 补）
-          expect(chapter.starterCode).toBeUndefined()
+          // Vue 章节：起始代码要么留空，要么是含 template 的 SFC
+          if (chapter.starterCode) {
+            expect(chapter.starterCode).toContain('<template>')
+          }
         }
       }
     }

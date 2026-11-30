@@ -692,67 +692,78 @@
           "id": "vue-basics-template-syntax",
           "title": "模板语法",
           "url": "https://cn.vuejs.org/guide/essentials/template-syntax.html",
-          "summary": "掌握插值和指令等模板语法。"
+          "summary": "掌握插值和指令等模板语法。",
+          "starterCode": "<script setup>\nconst message = '你好，Vue！'\n</script>\n\n<template>\n  <p>{{ message }}</p>\n</template>\n"
         },
         {
           "id": "vue-basics-reactivity-fundamentals",
           "title": "响应式基础",
           "url": "https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html",
-          "summary": "理解 ref 和 reactive 如何让数据驱动视图。"
+          "summary": "理解 ref 和 reactive 如何让数据驱动视图。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\n</script>\n\n<template>\n  <button @click=\"count++\">点击了 {{ count }} 次</button>\n</template>\n"
         },
         {
           "id": "vue-basics-computed",
           "title": "计算属性",
           "url": "https://cn.vuejs.org/guide/essentials/computed.html",
-          "summary": "用 computed 派生依赖其它数据的值。"
+          "summary": "用 computed 派生依赖其它数据的值。",
+          "starterCode": "<script setup>\nimport { ref, computed } from 'vue'\nconst price = ref(100)\nconst count = ref(2)\nconst total = computed(() => price.value * count.value)\n</script>\n\n<template>\n  <p>总价：{{ total }} 元</p>\n</template>\n"
         },
         {
           "id": "vue-basics-class-and-style",
           "title": "类与样式绑定",
           "url": "https://cn.vuejs.org/guide/essentials/class-and-style.html",
-          "summary": "动态绑定元素的 class 和 style。"
+          "summary": "动态绑定元素的 class 和 style。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst isActive = ref(true)\n</script>\n\n<template>\n  <p :class=\"{ active: isActive }\">我会变色</p>\n</template>\n\n<style>\n.active { color: red; }\n</style>\n"
         },
         {
           "id": "vue-basics-conditional",
           "title": "条件渲染",
           "url": "https://cn.vuejs.org/guide/essentials/conditional.html",
-          "summary": "用 v-if 和 v-show 控制元素的显示。"
+          "summary": "用 v-if 和 v-show 控制元素的显示。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst show = ref(true)\n</script>\n\n<template>\n  <button @click=\"show = !show\">切换</button>\n  <p v-if=\"show\">看得见我</p>\n  <p v-else>现在隐藏了</p>\n</template>\n"
         },
         {
           "id": "vue-basics-list",
           "title": "列表渲染",
           "url": "https://cn.vuejs.org/guide/essentials/list.html",
-          "summary": "用 v-for 渲染列表。"
+          "summary": "用 v-for 渲染列表。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst fruits = ref(['苹果', '香蕉', '橘子'])\n</script>\n\n<template>\n  <ul>\n    <li v-for=\"fruit in fruits\" :key=\"fruit\">{{ fruit }}</li>\n  </ul>\n</template>\n"
         },
         {
           "id": "vue-basics-event-handling",
           "title": "事件处理",
           "url": "https://cn.vuejs.org/guide/essentials/event-handling.html",
-          "summary": "用 v-on 监听和响应用户事件。"
+          "summary": "用 v-on 监听和响应用户事件。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\n</script>\n\n<template>\n  <button @click=\"count++\">点我 +1</button>\n  <p>count 是 {{ count }}</p>\n</template>\n"
         },
         {
           "id": "vue-basics-forms",
           "title": "表单输入绑定",
           "url": "https://cn.vuejs.org/guide/essentials/forms.html",
-          "summary": "用 v-model 双向绑定表单输入。"
+          "summary": "用 v-model 双向绑定表单输入。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst text = ref('')\n</script>\n\n<template>\n  <input v-model=\"text\" placeholder=\"输入点什么\" />\n  <p>你输入了：{{ text }}</p>\n</template>\n"
         },
         {
           "id": "vue-basics-watchers",
           "title": "侦听器",
           "url": "https://cn.vuejs.org/guide/essentials/watchers.html",
-          "summary": "用 watch 响应数据变化执行副作用。"
+          "summary": "用 watch 响应数据变化执行副作用。",
+          "starterCode": "<script setup>\nimport { ref, watch } from 'vue'\nconst count = ref(0)\nwatch(count, (val) => {\n  console.log('count 变成了 ' + val)\n})\n</script>\n\n<template>\n  <button @click=\"count++\">count 是 {{ count }}</button>\n</template>\n"
         },
         {
           "id": "vue-basics-template-refs",
           "title": "模板引用",
           "url": "https://cn.vuejs.org/guide/essentials/template-refs.html",
-          "summary": "用 ref 直接访问模板中的 DOM 元素。"
+          "summary": "用 ref 直接访问模板中的 DOM 元素。",
+          "starterCode": "<script setup>\nimport { ref, onMounted } from 'vue'\nconst input = ref(null)\nonMounted(() => input.value.focus())\n</script>\n\n<template>\n  <input ref=\"input\" placeholder=\"自动聚焦\" />\n</template>\n"
         },
         {
           "id": "vue-basics-component-basics",
           "title": "组件基础",
           "url": "https://cn.vuejs.org/guide/essentials/component-basics.html",
-          "summary": "理解组件化思想，学会定义和使用组件。"
+          "summary": "理解组件化思想，学会定义和使用组件。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\n</script>\n\n<template>\n  <button @click=\"count++\">组件：{{ count }}</button>\n</template>\n"
         },
         {
           "id": "vue-basics-lifecycle",
@@ -771,43 +782,50 @@
           "id": "vue-components-registration",
           "title": "注册",
           "url": "https://cn.vuejs.org/guide/components/registration.html",
-          "summary": "学会全局和局部注册组件。"
+          "summary": "学会全局和局部注册组件。",
+          "starterCode": "<script setup>\n// 本示例是单个组件，注册相关的多组件例子见官方文档\nimport { ref } from 'vue'\nconst msg = ref('组件已注册')\n</script>\n\n<template>\n  <p>{{ msg }}</p>\n</template>\n"
         },
         {
           "id": "vue-components-props",
           "title": "Props",
           "url": "https://cn.vuejs.org/guide/components/props.html",
-          "summary": "用 props 让父组件向子组件传递数据。"
+          "summary": "用 props 让父组件向子组件传递数据。",
+          "starterCode": "<script setup>\ndefineProps({ name: String })\n</script>\n\n<template>\n  <p>你好，{{ name }}！</p>\n</template>\n"
         },
         {
           "id": "vue-components-events",
           "title": "事件",
           "url": "https://cn.vuejs.org/guide/components/events.html",
-          "summary": "用 emit 让子组件向父组件发送事件。"
+          "summary": "用 emit 让子组件向父组件发送事件。",
+          "starterCode": "<script setup>\nconst emit = defineEmits(['send'])\n</script>\n\n<template>\n  <button @click=\"emit('send', '你好')\">发送事件</button>\n</template>\n"
         },
         {
           "id": "vue-components-v-model",
           "title": "组件 v-model",
           "url": "https://cn.vuejs.org/guide/components/v-model.html",
-          "summary": "在自定义组件上实现 v-model 双向绑定。"
+          "summary": "在自定义组件上实现 v-model 双向绑定。",
+          "starterCode": "<script setup>\nconst model = defineModel()\n</script>\n\n<template>\n  <input v-model=\"model\" placeholder=\"可双向绑定\" />\n</template>\n"
         },
         {
           "id": "vue-components-attrs",
           "title": "透传 Attributes",
           "url": "https://cn.vuejs.org/guide/components/attrs.html",
-          "summary": "理解未被声明的属性如何透传给子组件。"
+          "summary": "理解未被声明的属性如何透传给子组件。",
+          "starterCode": "<script setup>\n// 未声明的属性会透传到根元素\n</script>\n\n<template>\n  <button>透传示例</button>\n</template>\n"
         },
         {
           "id": "vue-components-slots",
           "title": "插槽",
           "url": "https://cn.vuejs.org/guide/components/slots.html",
-          "summary": "用插槽让父组件自定义子组件的内容。"
+          "summary": "用插槽让父组件自定义子组件的内容。",
+          "starterCode": "<script setup>\n// 用 <slot> 定义插槽\n</script>\n\n<template>\n  <div class=\"card\">\n    <slot>默认内容</slot>\n  </div>\n</template>\n"
         },
         {
           "id": "vue-components-provide-inject",
           "title": "依赖注入",
           "url": "https://cn.vuejs.org/guide/components/provide-inject.html",
-          "summary": "用 provide/inject 跨层级传递数据。"
+          "summary": "用 provide/inject 跨层级传递数据。",
+          "starterCode": "<script setup>\nimport { provide, inject, ref } from 'vue'\nprovide('message', ref('来自上层的数据'))\nconst message = inject('message')\n</script>\n\n<template>\n  <p>{{ message }}</p>\n</template>\n"
         },
         {
           "id": "vue-components-async",
@@ -819,7 +837,8 @@
           "id": "vue-components-composables",
           "title": "组合式函数",
           "url": "https://cn.vuejs.org/guide/reusability/composables.html",
-          "summary": "用组合式函数封装可复用的逻辑。"
+          "summary": "用组合式函数封装可复用的逻辑。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nfunction useCounter() {\n  const count = ref(0)\n  return { count }\n}\nconst { count } = useCounter()\n</script>\n\n<template>\n  <button @click=\"count++\">{{ count }}</button>\n</template>\n"
         }
       ]
     },
@@ -832,7 +851,8 @@
           "id": "vue-tooling-sfc",
           "title": "单文件组件",
           "url": "https://cn.vuejs.org/guide/scaling-up/sfc.html",
-          "summary": "了解 .vue 单文件组件的结构和工具链支持。"
+          "summary": "了解 .vue 单文件组件的结构和工具链支持。",
+          "starterCode": "<script setup>\nimport { ref } from 'vue'\nconst msg = ref('这是一个单文件组件')\n</script>\n\n<template>\n  <p>{{ msg }}</p>\n</template>\n"
         },
         {
           "id": "vue-tooling-tooling",
