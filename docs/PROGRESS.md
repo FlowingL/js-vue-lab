@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 3（开发完成，待用户在线验收）
+- 当前阶段：阶段 4（开发完成，待用户在线验收）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -23,6 +23,18 @@
 ```
 
 ## 记录
+
+### 2026-11-30 · 阶段 4：Vue 练习场（工具：WorkBuddy）
+- 完成了：集成 @vue/repl（4.7.2），用官方 CodeMirror 编辑器实现 Vue 单文件组件实时预览；固定 Vue 版本 3.5.46（版本徽标显示）；默认示例为计数器组件；自定义错误面板 VueErrorPanel 展示全部编译错误（错误码 + 行/列）+ 错误码参照表链接（#compiler-errors / #runtime-errors）；代码自动保存到 localStorage（key js-vue-lab-vue-playground）+ 重置按钮；学习路线 Vue 章节「试一试」带入起始代码（20 个章节填入 SFC）；保留手机提示。
+- 怎么验证的：`npm run lint`、`npm run test`（63 个用例通过）、`npm run build` 全部通过；浏览器实测：页面完整渲染（版本徽标 Vue 3.5.46、CodeMirror、预览 iframe、错误面板、重置按钮）、计数器 SFC 编译成功并在预览渲染出「点击了 0 次」、错误面板显示「没有编译错误」。
+- 遗留问题：计数器「点击数字变」和「编译错误展示」因浏览器自动化工具（ego-browser）session 不稳定未能在自动化测试中稳定复现，需用户在线手动验收；预览运行时依赖 jsdelivr CDN（需联网），实测已能正常加载，若后续不稳定再切 npmmirror 镜像。
+- 偏离计划的地方及原因：原计划用「Sandbox + 自写编辑器」绕过 Repl 组件，但实现时发现 @vue/repl 的 Sandbox 组件依赖 Repl 组件通过 provide/inject 提供的上下文（autoResize 等，injectKeyProps 未公开导出），无法脱离 Repl 单独使用，故改用 Repl 组件 + 自写 VueErrorPanel 增强错误展示；编辑器按用户决策用官方 CodeMirror 而非 Monaco（避免引入第二套 Monaco，体积更小）。
+- 下一步：在线验收后进入阶段 5（练习题链接版）。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git commit -m "chore: 引入 @vue/repl 并配置 optimizeDeps"`：安装依赖并排除预构建。
+  - `git commit -m "feat: 新增 Vue 练习场默认示例与本地存储逻辑"`：提交纯逻辑模块。
+  - `git commit -m "feat: 实现 Vue 练习场（编辑器、预览、固定版本、错误面板）"`：提交页面和错误面板。
+  - `git commit -m "feat: 学习路线 Vue 章节带入起始代码到 Vue 练习场"`：提交带入功能。
 
 ### 2026-11-30 · 阶段 3：学习路线和进度（工具：WorkBuddy）
 - 完成了：把 RESOURCES.md 的学习路线转成 `src/data/roadmap.json`（12 模块 120 章，含 AI 自写一句话简介和 JS 章节起始代码）；实现 `useProgress` 进度单例（标记完成、总/模块进度、继续学习定位、导出导入）；重写学习路线页（模块折叠、每章「打开教程/试一试/标记完成」三操作）；首页显示总进度和「继续学习」入口；实现「在练习场试一试」带入起始代码（单例交接 + 防覆盖确认，Vue 章节跳建设中占位页）；进度 JSON 导出导入（并集合并、未知 id 丢弃）；新增 lychee-action 链接检查工作流。
