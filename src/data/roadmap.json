@@ -1,0 +1,870 @@
+{
+  "version": 1,
+  "sources": {
+    "javascript-info": {
+      "label": "现代 JavaScript 教程（中文版）",
+      "baseUrl": "https://zh.javascript.info",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    "vuejs": {
+      "label": "Vue.js 官方中文文档",
+      "baseUrl": "https://cn.vuejs.org",
+      "license": "仅链接"
+    }
+  },
+  "modules": [
+    {
+      "id": "js-basics",
+      "title": "JavaScript 起步",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "js-basics-intro",
+          "title": "JavaScript 简介",
+          "url": "https://zh.javascript.info/intro",
+          "summary": "认识 JavaScript 是什么、能做什么，以及它和 Java 没有任何关系。"
+        },
+        {
+          "id": "js-basics-devtools",
+          "title": "开发者控制台",
+          "url": "https://zh.javascript.info/devtools",
+          "summary": "学会打开浏览器开发者工具，这是调试 JavaScript 的起点。"
+        },
+        {
+          "id": "js-basics-hello-world",
+          "title": "Hello, world!",
+          "url": "https://zh.javascript.info/hello-world",
+          "summary": "用 script 标签和外部文件两种方式运行你的第一段脚本。",
+          "starterCode": "// 在控制台打印一句问候\nconsole.log('Hello, world!')\n"
+        },
+        {
+          "id": "js-basics-structure",
+          "title": "代码结构",
+          "url": "https://zh.javascript.info/structure",
+          "summary": "了解语句、分号和注释，写出结构清晰的代码。",
+          "starterCode": "// 分号可以省略，但建议写上\nconsole.log('第一句')\nconsole.log('第二句')\n"
+        },
+        {
+          "id": "js-basics-strict-mode",
+          "title": "现代模式，\"use strict\"",
+          "url": "https://zh.javascript.info/strict-mode",
+          "summary": "理解严格模式如何让代码更安全、减少容易出错的行为。"
+        },
+        {
+          "id": "js-basics-variables",
+          "title": "变量",
+          "url": "https://zh.javascript.info/variables",
+          "summary": "用 let 和 const 声明变量，理解命名规则和值可以变化这件事。",
+          "starterCode": "let name = '小明'\nconst age = 18\nconsole.log(name, age)\nname = '小红'\nconsole.log(name)\n"
+        },
+        {
+          "id": "js-basics-types",
+          "title": "数据类型",
+          "url": "https://zh.javascript.info/types",
+          "summary": "认识 JavaScript 的八种基本数据类型。",
+          "starterCode": "console.log(typeof 42)\nconsole.log(typeof '你好')\nconsole.log(typeof true)\nconsole.log(typeof undefined)\n"
+        },
+        {
+          "id": "js-basics-type-conversions",
+          "title": "类型转换",
+          "url": "https://zh.javascript.info/type-conversions",
+          "summary": "理解字符串、数字、布尔值之间是如何自动或显式转换的。",
+          "starterCode": "console.log('6' + 2)\nconsole.log('6' - 2)\nconsole.log(Number('123'))\nconsole.log(String(123))\n"
+        },
+        {
+          "id": "js-basics-operators",
+          "title": "基础运算符，数学运算",
+          "url": "https://zh.javascript.info/operators",
+          "summary": "掌握算术、赋值、自增等基础运算符和优先级。",
+          "starterCode": "let a = 5\nlet b = 2\nconsole.log(a + b)\nconsole.log(a * b)\nconsole.log(a % b)\n"
+        },
+        {
+          "id": "js-basics-comparison",
+          "title": "值的比较",
+          "url": "https://zh.javascript.info/comparison",
+          "summary": "理解大于、小于、相等比较，以及严格相等 === 的区别。",
+          "starterCode": "console.log(2 > 1)\nconsole.log('2' == 2)\nconsole.log('2' === 2)\n"
+        },
+        {
+          "id": "js-basics-ifelse",
+          "title": "条件分支：if 和 '?'",
+          "url": "https://zh.javascript.info/ifelse",
+          "summary": "用 if 和三目运算符让代码根据条件走不同分支。",
+          "starterCode": "let age = 18\nif (age >= 18) {\n  console.log('已成年')\n} else {\n  console.log('未成年')\n}\n"
+        },
+        {
+          "id": "js-basics-logical-operators",
+          "title": "逻辑运算符",
+          "url": "https://zh.javascript.info/logical-operators",
+          "summary": "掌握 &&、||、! 的运算规则和短路行为。",
+          "starterCode": "console.log(true && false)\nconsole.log(true || false)\nconsole.log(!true)\n"
+        },
+        {
+          "id": "js-basics-nullish-coalescing-operator",
+          "title": "空值合并运算符 '??'",
+          "url": "https://zh.javascript.info/nullish-coalescing-operator",
+          "summary": "用 ?? 在值为 null 或 undefined 时提供默认值。",
+          "starterCode": "let user = null\nconsole.log(user ?? '匿名用户')\nlet count = 0\nconsole.log(count ?? 10)\n"
+        },
+        {
+          "id": "js-basics-while-for",
+          "title": "循环：while 和 for",
+          "url": "https://zh.javascript.info/while-for",
+          "summary": "用 while、for 循环重复执行代码块。",
+          "starterCode": "for (let i = 1; i <= 5; i++) {\n  console.log(i)\n}\n"
+        },
+        {
+          "id": "js-basics-switch",
+          "title": "\"switch\" 语句",
+          "url": "https://zh.javascript.info/switch",
+          "summary": "用 switch 根据变量的不同值执行不同分支。",
+          "starterCode": "let fruit = '苹果'\nswitch (fruit) {\n  case '苹果':\n    console.log('是苹果')\n    break\n  default:\n    console.log('其他水果')\n}\n"
+        },
+        {
+          "id": "js-basics-function-basics",
+          "title": "函数",
+          "url": "https://zh.javascript.info/function-basics",
+          "summary": "学会声明函数、传参数、返回值，把代码封装成可复用的块。",
+          "starterCode": "function add(a, b) {\n  return a + b\n}\nconsole.log(add(3, 4))\n"
+        },
+        {
+          "id": "js-basics-function-expressions",
+          "title": "函数表达式",
+          "url": "https://zh.javascript.info/function-expressions",
+          "summary": "理解函数也可以像值一样赋给变量。",
+          "starterCode": "const sayHi = function () {\n  console.log('你好')\n}\nsayHi()\n"
+        },
+        {
+          "id": "js-basics-arrow-functions-basics",
+          "title": "箭头函数，基础知识",
+          "url": "https://zh.javascript.info/arrow-functions-basics",
+          "summary": "用更简洁的箭头函数语法定义函数。",
+          "starterCode": "const add = (a, b) => a + b\nconsole.log(add(2, 3))\n"
+        },
+        {
+          "id": "js-basics-javascript-specials",
+          "title": "JavaScript 特性",
+          "url": "https://zh.javascript.info/javascript-specials",
+          "summary": "回顾本模块所学，梳理 JavaScript 的关键特性。"
+        }
+      ]
+    },
+    {
+      "id": "debugging-quality",
+      "title": "调试与代码质量",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "debugging-quality-debugging-chrome",
+          "title": "在浏览器中调试",
+          "url": "https://zh.javascript.info/debugging-chrome",
+          "summary": "用断点、单步执行和监视表达式找出代码的问题。"
+        },
+        {
+          "id": "debugging-quality-coding-style",
+          "title": "代码风格",
+          "url": "https://zh.javascript.info/coding-style",
+          "summary": "了解缩进、命名、空格等让代码更易读的约定。"
+        },
+        {
+          "id": "debugging-quality-comments",
+          "title": "注释",
+          "url": "https://zh.javascript.info/comments",
+          "summary": "学会写恰到好处的注释，解释为什么而不是做什么。",
+          "starterCode": "// 单行注释\n/* 多行\n   注释 */\nconsole.log('注释不会运行')\n"
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "对象",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "objects-object",
+          "title": "对象",
+          "url": "https://zh.javascript.info/object",
+          "summary": "用键值对组织数据，访问、增删和遍历属性。",
+          "starterCode": "const user = { name: '小明', age: 18 }\nconsole.log(user.name)\nuser.city = '北京'\nconsole.log(user)\n"
+        },
+        {
+          "id": "objects-object-copy",
+          "title": "对象引用和复制",
+          "url": "https://zh.javascript.info/object-copy",
+          "summary": "理解对象是按引用存储的，复制时要注意共享同一个对象。",
+          "starterCode": "const a = { x: 1 }\nconst b = a\nb.x = 2\nconsole.log(a.x)\n"
+        },
+        {
+          "id": "objects-object-methods",
+          "title": "对象方法，\"this\"",
+          "url": "https://zh.javascript.info/object-methods",
+          "summary": "给对象添加方法，并理解 this 指向什么。",
+          "starterCode": "const user = {\n  name: '小明',\n  sayHi() {\n    console.log('你好，' + this.name)\n  },\n}\nuser.sayHi()\n"
+        },
+        {
+          "id": "objects-constructor-new",
+          "title": "构造器和操作符 \"new\"",
+          "url": "https://zh.javascript.info/constructor-new",
+          "summary": "用构造函数和 new 批量创建结构相同的对象。",
+          "starterCode": "function Person(name) {\n  this.name = name\n}\nconst p = new Person('小明')\nconsole.log(p.name)\n"
+        },
+        {
+          "id": "objects-optional-chaining",
+          "title": "可选链 \"?.\"",
+          "url": "https://zh.javascript.info/optional-chaining",
+          "summary": "用 ?. 安全地访问可能不存在的属性，避免报错。",
+          "starterCode": "const user = null\nconsole.log(user?.name)\nconsole.log(user?.address?.city)\n"
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "title": "数据类型",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "data-types-primitives-methods",
+          "title": "原始类型的方法",
+          "url": "https://zh.javascript.info/primitives-methods",
+          "summary": "理解字符串、数字等原始类型为什么也能调用方法。"
+        },
+        {
+          "id": "data-types-number",
+          "title": "数字类型",
+          "url": "https://zh.javascript.info/number",
+          "summary": "掌握数字的表示、舍入、精度和特殊值。",
+          "starterCode": "console.log(0.1 + 0.2)\nconsole.log(Math.round(1.5))\nconsole.log(Number.isNaN(NaN))\n"
+        },
+        {
+          "id": "data-types-string",
+          "title": "字符串",
+          "url": "https://zh.javascript.info/string",
+          "summary": "学会字符串的拼接、截取、查找和大小写转换。",
+          "starterCode": "const s = 'Hello, 世界'\nconsole.log(s.length)\nconsole.log(s.toUpperCase())\nconsole.log(s.includes('世界'))\n"
+        },
+        {
+          "id": "data-types-array",
+          "title": "数组",
+          "url": "https://zh.javascript.info/array",
+          "summary": "用数组存放有序的列表，掌握增删改查。",
+          "starterCode": "const fruits = ['苹果', '香蕉']\nfruits.push('橘子')\nconsole.log(fruits)\nconsole.log(fruits[0])\nconsole.log(fruits.length)\n"
+        },
+        {
+          "id": "data-types-array-methods",
+          "title": "数组方法",
+          "url": "https://zh.javascript.info/array-methods",
+          "summary": "用 map、filter、reduce 等方法优雅地处理数组。",
+          "starterCode": "const nums = [1, 2, 3, 4]\nconst doubled = nums.map((n) => n * 2)\nconst evens = nums.filter((n) => n % 2 === 0)\nconsole.log(doubled, evens)\n"
+        },
+        {
+          "id": "data-types-iterable",
+          "title": "Iterable object（可迭代对象）",
+          "url": "https://zh.javascript.info/iterable",
+          "summary": "理解可迭代对象和 for...of 循环的工作原理。",
+          "starterCode": "for (const ch of '你好') {\n  console.log(ch)\n}\n"
+        },
+        {
+          "id": "data-types-map-set",
+          "title": "Map and Set（映射和集合）",
+          "url": "https://zh.javascript.info/map-set",
+          "summary": "用 Map 存键值对、Set 存不重复的值。",
+          "starterCode": "const map = new Map()\nmap.set('name', '小明')\nconsole.log(map.get('name'))\nconst set = new Set([1, 1, 2])\nconsole.log(set.size)\n"
+        },
+        {
+          "id": "data-types-keys-values-entries",
+          "title": "Object.keys，values，entries",
+          "url": "https://zh.javascript.info/keys-values-entries",
+          "summary": "遍历对象的键、值和键值对。",
+          "starterCode": "const user = { name: '小明', age: 18 }\nconsole.log(Object.keys(user))\nconsole.log(Object.values(user))\n"
+        },
+        {
+          "id": "data-types-destructuring-assignment",
+          "title": "解构赋值",
+          "url": "https://zh.javascript.info/destructuring-assignment",
+          "summary": "用解构从数组或对象中快速取出值。",
+          "starterCode": "const [a, b] = [1, 2]\nconst { name, age } = { name: '小明', age: 18 }\nconsole.log(a, b, name, age)\n"
+        },
+        {
+          "id": "data-types-date",
+          "title": "日期和时间",
+          "url": "https://zh.javascript.info/date",
+          "summary": "用 Date 对象获取和操作日期时间。",
+          "starterCode": "const now = new Date()\nconsole.log(now.getFullYear())\nconsole.log(now.getMonth() + 1)\n"
+        },
+        {
+          "id": "data-types-json",
+          "title": "JSON 方法，toJSON",
+          "url": "https://zh.javascript.info/json",
+          "summary": "用 JSON.stringify 和 parse 在对象和字符串间转换。",
+          "starterCode": "const obj = { name: '小明', age: 18 }\nconst json = JSON.stringify(obj)\nconsole.log(json)\nconsole.log(JSON.parse(json).name)\n"
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "函数进阶",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "functions-recursion",
+          "title": "递归和堆栈",
+          "url": "https://zh.javascript.info/recursion",
+          "summary": "理解函数调用自身来解决问题的思路。",
+          "starterCode": "function countdown(n) {\n  if (n <= 0) return\n  console.log(n)\n  countdown(n - 1)\n}\ncountdown(3)\n"
+        },
+        {
+          "id": "functions-rest-parameters-spread",
+          "title": "Rest 参数与 Spread 语法",
+          "url": "https://zh.javascript.info/rest-parameters-spread",
+          "summary": "用 ... 收集剩余参数或展开数组。",
+          "starterCode": "function sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0)\n}\nconsole.log(sum(1, 2, 3))\n"
+        },
+        {
+          "id": "functions-closure",
+          "title": "变量作用域，闭包",
+          "url": "https://zh.javascript.info/closure",
+          "summary": "理解函数如何记住自己诞生时的环境（闭包）。",
+          "starterCode": "function makeCounter() {\n  let count = 0\n  return function () {\n    count++\n    return count\n  }\n}\nconst counter = makeCounter()\nconsole.log(counter())\nconsole.log(counter())\n"
+        },
+        {
+          "id": "functions-var",
+          "title": "老旧的 \"var\"",
+          "url": "https://zh.javascript.info/var",
+          "summary": "了解 var 与 let/const 的区别，以及它的历史遗留问题。"
+        },
+        {
+          "id": "functions-settimeout-setinterval",
+          "title": "调度：setTimeout 和 setInterval",
+          "url": "https://zh.javascript.info/settimeout-setinterval",
+          "summary": "用 setTimeout 延迟执行、setInterval 定时重复执行代码。",
+          "starterCode": "setTimeout(() => {\n  console.log('1 秒后执行')\n}, 1000)\n"
+        },
+        {
+          "id": "functions-bind",
+          "title": "函数绑定",
+          "url": "https://zh.javascript.info/bind",
+          "summary": "用 bind 固定函数的 this 指向。"
+        },
+        {
+          "id": "functions-arrow-functions",
+          "title": "深入理解箭头函数",
+          "url": "https://zh.javascript.info/arrow-functions",
+          "summary": "理解箭头函数没有自己的 this 这一关键特性。"
+        }
+      ]
+    },
+    {
+      "id": "classes-errors",
+      "title": "类与错误处理",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "classes-errors-prototype-inheritance",
+          "title": "原型继承",
+          "url": "https://zh.javascript.info/prototype-inheritance",
+          "summary": "理解 JavaScript 通过原型链实现继承的机制。"
+        },
+        {
+          "id": "classes-errors-class",
+          "title": "Class 基本语法",
+          "url": "https://zh.javascript.info/class",
+          "summary": "用 class 关键字定义类、构造函数和方法。",
+          "starterCode": "class Animal {\n  constructor(name) {\n    this.name = name\n  }\n  speak() {\n    console.log(this.name + ' 叫了一声')\n  }\n}\nconst cat = new Animal('小猫')\ncat.speak()\n"
+        },
+        {
+          "id": "classes-errors-class-inheritance",
+          "title": "类继承",
+          "url": "https://zh.javascript.info/class-inheritance",
+          "summary": "用 extends 让子类继承父类的属性和方法。",
+          "starterCode": "class Animal {\n  constructor(name) {\n    this.name = name\n  }\n}\nclass Dog extends Animal {\n  bark() { console.log(this.name + ' 汪汪') }\n}\nnew Dog('旺财').bark()\n"
+        },
+        {
+          "id": "classes-errors-static-properties-methods",
+          "title": "静态属性和静态方法",
+          "url": "https://zh.javascript.info/static-properties-methods",
+          "summary": "用 static 定义属于类本身而不是实例的成员。",
+          "starterCode": "class MathUtil {\n  static add(a, b) {\n    return a + b\n  }\n}\nconsole.log(MathUtil.add(1, 2))\n"
+        },
+        {
+          "id": "classes-errors-private-protected-properties-methods",
+          "title": "私有的和受保护的属性和方法",
+          "url": "https://zh.javascript.info/private-protected-properties-methods",
+          "summary": "用 # 定义私有字段，限制外部访问。"
+        },
+        {
+          "id": "classes-errors-try-catch",
+          "title": "错误处理，\"try...catch\"",
+          "url": "https://zh.javascript.info/try-catch",
+          "summary": "用 try...catch 捕获并处理运行时错误。",
+          "starterCode": "try {\n  console.log(notDefined)\n} catch (err) {\n  console.log('出错了：' + err.message)\n}\n"
+        },
+        {
+          "id": "classes-errors-custom-errors",
+          "title": "自定义 Error，扩展 Error",
+          "url": "https://zh.javascript.info/custom-errors",
+          "summary": "创建自己的错误类，让错误信息更有意义。"
+        }
+      ]
+    },
+    {
+      "id": "async-modules",
+      "title": "异步与模块",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "async-modules-callbacks",
+          "title": "简介：回调",
+          "url": "https://zh.javascript.info/callbacks",
+          "summary": "理解用回调函数处理异步操作的经典方式。"
+        },
+        {
+          "id": "async-modules-promise-basics",
+          "title": "Promise",
+          "url": "https://zh.javascript.info/promise-basics",
+          "summary": "用 Promise 表示将来才会完成的操作。",
+          "starterCode": "const promise = new Promise((resolve) => {\n  setTimeout(() => resolve('完成'), 500)\n})\npromise.then((value) => console.log(value))\n"
+        },
+        {
+          "id": "async-modules-promise-chaining",
+          "title": "Promise 链",
+          "url": "https://zh.javascript.info/promise-chaining",
+          "summary": "用 then 链把多个异步步骤串联起来。",
+          "starterCode": "Promise.resolve(1)\n  .then((n) => n + 1)\n  .then((n) => n * 2)\n  .then((n) => console.log(n))\n"
+        },
+        {
+          "id": "async-modules-promise-error-handling",
+          "title": "使用 promise 进行错误处理",
+          "url": "https://zh.javascript.info/promise-error-handling",
+          "summary": "用 catch 处理 promise 链中的错误。",
+          "starterCode": "Promise.reject(new Error('出错了'))\n  .catch((err) => console.log(err.message))\n"
+        },
+        {
+          "id": "async-modules-promise-api",
+          "title": "Promise API",
+          "url": "https://zh.javascript.info/promise-api",
+          "summary": "掌握 Promise.all、allSettled、race 等静态方法。",
+          "starterCode": "Promise.all([\n  Promise.resolve(1),\n  Promise.resolve(2),\n]).then((values) => console.log(values))\n"
+        },
+        {
+          "id": "async-modules-microtask-queue",
+          "title": "微任务（Microtask）",
+          "url": "https://zh.javascript.info/microtask-queue",
+          "summary": "理解微任务队列和 promise 回调的执行时机。"
+        },
+        {
+          "id": "async-modules-async-await",
+          "title": "async/await",
+          "url": "https://zh.javascript.info/async-await",
+          "summary": "用 async/await 让异步代码读起来像同步一样。",
+          "starterCode": "async function fetchData() {\n  const value = await Promise.resolve('数据')\n  console.log(value)\n}\nfetchData()\n"
+        },
+        {
+          "id": "async-modules-event-loop",
+          "title": "事件循环：微任务和宏任务",
+          "url": "https://zh.javascript.info/event-loop",
+          "summary": "理解 JavaScript 单线程事件循环如何调度任务。"
+        },
+        {
+          "id": "async-modules-modules-intro",
+          "title": "模块 (Module) 简介",
+          "url": "https://zh.javascript.info/modules-intro",
+          "summary": "了解 ES 模块的基本概念和用途。"
+        },
+        {
+          "id": "async-modules-import-export",
+          "title": "导出和导入",
+          "url": "https://zh.javascript.info/import-export",
+          "summary": "用 export 和 import 在模块间共享代码。"
+        },
+        {
+          "id": "async-modules-modules-dynamic-imports",
+          "title": "动态导入",
+          "url": "https://zh.javascript.info/modules-dynamic-imports",
+          "summary": "用 import() 在需要时才加载模块。"
+        }
+      ]
+    },
+    {
+      "id": "dom-browser",
+      "title": "浏览器与 DOM",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "dom-browser-browser-environment",
+          "title": "浏览器环境，规格",
+          "url": "https://zh.javascript.info/browser-environment",
+          "summary": "了解浏览器环境中的 window、document 等核心对象。"
+        },
+        {
+          "id": "dom-browser-dom-nodes",
+          "title": "DOM 树",
+          "url": "https://zh.javascript.info/dom-nodes",
+          "summary": "理解 HTML 如何被解析成 DOM 树。"
+        },
+        {
+          "id": "dom-browser-dom-navigation",
+          "title": "遍历 DOM",
+          "url": "https://zh.javascript.info/dom-navigation",
+          "summary": "在 DOM 树中通过父子兄弟关系移动。"
+        },
+        {
+          "id": "dom-browser-searching-elements-dom",
+          "title": "搜索：getElement*，querySelector*",
+          "url": "https://zh.javascript.info/searching-elements-dom",
+          "summary": "用 querySelector 等方法快速找到页面元素。",
+          "starterCode": "const el = document.querySelector('#app')\nconsole.log(el)\n"
+        },
+        {
+          "id": "dom-browser-basic-dom-node-properties",
+          "title": "节点属性：type，tag 和 content",
+          "url": "https://zh.javascript.info/basic-dom-node-properties",
+          "summary": "了解节点的类型、标签名和内容。"
+        },
+        {
+          "id": "dom-browser-dom-attributes-and-properties",
+          "title": "特性和属性（Attributes and properties）",
+          "url": "https://zh.javascript.info/dom-attributes-and-properties",
+          "summary": "区分 HTML 特性和 DOM 属性，以及它们的关系。"
+        },
+        {
+          "id": "dom-browser-modifying-document",
+          "title": "修改文档（document）",
+          "url": "https://zh.javascript.info/modifying-document",
+          "summary": "动态创建、插入和删除页面元素。",
+          "starterCode": "const div = document.createElement('div')\ndiv.textContent = '我是新元素'\ndocument.body.appendChild(div)\n"
+        },
+        {
+          "id": "dom-browser-styles-and-classes",
+          "title": "样式和类",
+          "url": "https://zh.javascript.info/styles-and-classes",
+          "summary": "通过 className 和 style 修改元素的样式。"
+        },
+        {
+          "id": "dom-browser-introduction-browser-events",
+          "title": "浏览器事件简介",
+          "url": "https://zh.javascript.info/introduction-browser-events",
+          "summary": "用 addEventListener 响应用户操作。"
+        },
+        {
+          "id": "dom-browser-bubbling-and-capturing",
+          "title": "冒泡和捕获",
+          "url": "https://zh.javascript.info/bubbling-and-capturing",
+          "summary": "理解事件在 DOM 中的冒泡和捕获传播顺序。"
+        },
+        {
+          "id": "dom-browser-event-delegation",
+          "title": "事件委托",
+          "url": "https://zh.javascript.info/event-delegation",
+          "summary": "用事件委托为多个元素统一绑定处理逻辑。"
+        },
+        {
+          "id": "dom-browser-default-browser-action",
+          "title": "浏览器默认行为",
+          "url": "https://zh.javascript.info/default-browser-action",
+          "summary": "用 preventDefault 阻止浏览器的默认行为。"
+        },
+        {
+          "id": "dom-browser-mouse-events-basics",
+          "title": "鼠标事件",
+          "url": "https://zh.javascript.info/mouse-events-basics",
+          "summary": "处理 click、mouseover 等鼠标事件。"
+        },
+        {
+          "id": "dom-browser-keyboard-events",
+          "title": "键盘：keydown 和 keyup",
+          "url": "https://zh.javascript.info/keyboard-events",
+          "summary": "响应用户的键盘按键操作。"
+        },
+        {
+          "id": "dom-browser-form-elements",
+          "title": "表单属性和方法",
+          "url": "https://zh.javascript.info/form-elements",
+          "summary": "读取和操作表单控件的值。"
+        },
+        {
+          "id": "dom-browser-focus-blur",
+          "title": "聚焦：focus/blur",
+          "url": "https://zh.javascript.info/focus-blur",
+          "summary": "处理元素获得和失去焦点的事件。"
+        },
+        {
+          "id": "dom-browser-events-change-input",
+          "title": "事件：change，input，cut，copy，paste",
+          "url": "https://zh.javascript.info/events-change-input",
+          "summary": "监听表单值变化和剪贴板操作。"
+        },
+        {
+          "id": "dom-browser-forms-submit",
+          "title": "表单：事件和方法提交",
+          "url": "https://zh.javascript.info/forms-submit",
+          "summary": "处理表单提交事件。"
+        },
+        {
+          "id": "dom-browser-onload-ondomcontentloaded",
+          "title": "页面生命周期：DOMContentLoaded，load，beforeunload，unload",
+          "url": "https://zh.javascript.info/onload-ondomcontentloaded",
+          "summary": "理解页面加载各阶段的生命周期事件。"
+        },
+        {
+          "id": "dom-browser-script-async-defer",
+          "title": "脚本：async，defer",
+          "url": "https://zh.javascript.info/script-async-defer",
+          "summary": "用 async 和 defer 控制脚本的加载时机。"
+        }
+      ]
+    },
+    {
+      "id": "network-storage",
+      "title": "网络请求与本地存储",
+      "source": "javascript-info",
+      "chapters": [
+        {
+          "id": "network-storage-fetch",
+          "title": "Fetch",
+          "url": "https://zh.javascript.info/fetch",
+          "summary": "用 fetch 发起网络请求获取数据。",
+          "starterCode": "fetch('https://jsonplaceholder.typicode.com/todos/1')\n  .then((res) => res.json())\n  .then((data) => console.log(data.title))\n"
+        },
+        {
+          "id": "network-storage-formdata",
+          "title": "FormData",
+          "url": "https://zh.javascript.info/formdata",
+          "summary": "用 FormData 组织表单数据用于提交。"
+        },
+        {
+          "id": "network-storage-fetch-abort",
+          "title": "Fetch：中止（Abort）",
+          "url": "https://zh.javascript.info/fetch-abort",
+          "summary": "用 AbortController 取消进行中的请求。"
+        },
+        {
+          "id": "network-storage-fetch-crossorigin",
+          "title": "Fetch：跨源请求",
+          "url": "https://zh.javascript.info/fetch-crossorigin",
+          "summary": "理解 CORS 跨源请求的限制和处理方式。"
+        },
+        {
+          "id": "network-storage-url",
+          "title": "URL 对象",
+          "url": "https://zh.javascript.info/url",
+          "summary": "用 URL 对象解析和构造网址。",
+          "starterCode": "const url = new URL('https://example.com/path?name=小明')\nconsole.log(url.hostname)\nconsole.log(url.searchParams.get('name'))\n"
+        },
+        {
+          "id": "network-storage-localstorage",
+          "title": "LocalStorage，sessionStorage",
+          "url": "https://zh.javascript.info/localstorage",
+          "summary": "用 Web Storage 在浏览器里保存数据。",
+          "starterCode": "localStorage.setItem('key', '值')\nconsole.log(localStorage.getItem('key'))\n"
+        }
+      ]
+    },
+    {
+      "id": "vue-basics",
+      "title": "Vue 入门",
+      "source": "vuejs",
+      "chapters": [
+        {
+          "id": "vue-basics-introduction",
+          "title": "简介",
+          "url": "https://cn.vuejs.org/guide/introduction.html",
+          "summary": "了解 Vue 是什么、它的核心特点和适用场景。"
+        },
+        {
+          "id": "vue-basics-quick-start",
+          "title": "快速上手",
+          "url": "https://cn.vuejs.org/guide/quick-start.html",
+          "summary": "用最快的方式创建一个 Vue 应用并运行起来。"
+        },
+        {
+          "id": "vue-basics-tutorial",
+          "title": "互动教程（官方，边学边写）",
+          "url": "https://cn.vuejs.org/tutorial/",
+          "summary": "在官方互动教程里一步步动手学 Vue。"
+        },
+        {
+          "id": "vue-basics-application",
+          "title": "创建一个应用",
+          "url": "https://cn.vuejs.org/guide/essentials/application.html",
+          "summary": "理解 Vue 应用的创建和挂载过程。"
+        },
+        {
+          "id": "vue-basics-template-syntax",
+          "title": "模板语法",
+          "url": "https://cn.vuejs.org/guide/essentials/template-syntax.html",
+          "summary": "掌握插值和指令等模板语法。"
+        },
+        {
+          "id": "vue-basics-reactivity-fundamentals",
+          "title": "响应式基础",
+          "url": "https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html",
+          "summary": "理解 ref 和 reactive 如何让数据驱动视图。"
+        },
+        {
+          "id": "vue-basics-computed",
+          "title": "计算属性",
+          "url": "https://cn.vuejs.org/guide/essentials/computed.html",
+          "summary": "用 computed 派生依赖其它数据的值。"
+        },
+        {
+          "id": "vue-basics-class-and-style",
+          "title": "类与样式绑定",
+          "url": "https://cn.vuejs.org/guide/essentials/class-and-style.html",
+          "summary": "动态绑定元素的 class 和 style。"
+        },
+        {
+          "id": "vue-basics-conditional",
+          "title": "条件渲染",
+          "url": "https://cn.vuejs.org/guide/essentials/conditional.html",
+          "summary": "用 v-if 和 v-show 控制元素的显示。"
+        },
+        {
+          "id": "vue-basics-list",
+          "title": "列表渲染",
+          "url": "https://cn.vuejs.org/guide/essentials/list.html",
+          "summary": "用 v-for 渲染列表。"
+        },
+        {
+          "id": "vue-basics-event-handling",
+          "title": "事件处理",
+          "url": "https://cn.vuejs.org/guide/essentials/event-handling.html",
+          "summary": "用 v-on 监听和响应用户事件。"
+        },
+        {
+          "id": "vue-basics-forms",
+          "title": "表单输入绑定",
+          "url": "https://cn.vuejs.org/guide/essentials/forms.html",
+          "summary": "用 v-model 双向绑定表单输入。"
+        },
+        {
+          "id": "vue-basics-watchers",
+          "title": "侦听器",
+          "url": "https://cn.vuejs.org/guide/essentials/watchers.html",
+          "summary": "用 watch 响应数据变化执行副作用。"
+        },
+        {
+          "id": "vue-basics-template-refs",
+          "title": "模板引用",
+          "url": "https://cn.vuejs.org/guide/essentials/template-refs.html",
+          "summary": "用 ref 直接访问模板中的 DOM 元素。"
+        },
+        {
+          "id": "vue-basics-component-basics",
+          "title": "组件基础",
+          "url": "https://cn.vuejs.org/guide/essentials/component-basics.html",
+          "summary": "理解组件化思想，学会定义和使用组件。"
+        },
+        {
+          "id": "vue-basics-lifecycle",
+          "title": "生命周期",
+          "url": "https://cn.vuejs.org/guide/essentials/lifecycle.html",
+          "summary": "了解组件从创建到销毁的生命周期钩子。"
+        }
+      ]
+    },
+    {
+      "id": "vue-components",
+      "title": "Vue 组件深入",
+      "source": "vuejs",
+      "chapters": [
+        {
+          "id": "vue-components-registration",
+          "title": "注册",
+          "url": "https://cn.vuejs.org/guide/components/registration.html",
+          "summary": "学会全局和局部注册组件。"
+        },
+        {
+          "id": "vue-components-props",
+          "title": "Props",
+          "url": "https://cn.vuejs.org/guide/components/props.html",
+          "summary": "用 props 让父组件向子组件传递数据。"
+        },
+        {
+          "id": "vue-components-events",
+          "title": "事件",
+          "url": "https://cn.vuejs.org/guide/components/events.html",
+          "summary": "用 emit 让子组件向父组件发送事件。"
+        },
+        {
+          "id": "vue-components-v-model",
+          "title": "组件 v-model",
+          "url": "https://cn.vuejs.org/guide/components/v-model.html",
+          "summary": "在自定义组件上实现 v-model 双向绑定。"
+        },
+        {
+          "id": "vue-components-attrs",
+          "title": "透传 Attributes",
+          "url": "https://cn.vuejs.org/guide/components/attrs.html",
+          "summary": "理解未被声明的属性如何透传给子组件。"
+        },
+        {
+          "id": "vue-components-slots",
+          "title": "插槽",
+          "url": "https://cn.vuejs.org/guide/components/slots.html",
+          "summary": "用插槽让父组件自定义子组件的内容。"
+        },
+        {
+          "id": "vue-components-provide-inject",
+          "title": "依赖注入",
+          "url": "https://cn.vuejs.org/guide/components/provide-inject.html",
+          "summary": "用 provide/inject 跨层级传递数据。"
+        },
+        {
+          "id": "vue-components-async",
+          "title": "异步组件",
+          "url": "https://cn.vuejs.org/guide/components/async.html",
+          "summary": "用 defineAsyncComponent 按需加载组件。"
+        },
+        {
+          "id": "vue-components-composables",
+          "title": "组合式函数",
+          "url": "https://cn.vuejs.org/guide/reusability/composables.html",
+          "summary": "用组合式函数封装可复用的逻辑。"
+        }
+      ]
+    },
+    {
+      "id": "vue-tooling",
+      "title": "Vue 工程化",
+      "source": "vuejs",
+      "chapters": [
+        {
+          "id": "vue-tooling-sfc",
+          "title": "单文件组件",
+          "url": "https://cn.vuejs.org/guide/scaling-up/sfc.html",
+          "summary": "了解 .vue 单文件组件的结构和工具链支持。"
+        },
+        {
+          "id": "vue-tooling-tooling",
+          "title": "工具链",
+          "url": "https://cn.vuejs.org/guide/scaling-up/tooling.html",
+          "summary": "了解 Vite、Volar 等 Vue 开发工具。"
+        },
+        {
+          "id": "vue-tooling-routing",
+          "title": "路由",
+          "url": "https://cn.vuejs.org/guide/scaling-up/routing.html",
+          "summary": "了解用 Vue Router 实现多页面导航。"
+        },
+        {
+          "id": "vue-tooling-state-management",
+          "title": "状态管理",
+          "url": "https://cn.vuejs.org/guide/scaling-up/state-management.html",
+          "summary": "了解用 Pinia 等管理跨组件共享的状态。"
+        },
+        {
+          "id": "vue-tooling-testing",
+          "title": "测试",
+          "url": "https://cn.vuejs.org/guide/scaling-up/testing.html",
+          "summary": "了解 Vue 应用的测试方案和工具。"
+        },
+        {
+          "id": "vue-tooling-production-deployment",
+          "title": "生产部署",
+          "url": "https://cn.vuejs.org/guide/best-practices/production-deployment.html",
+          "summary": "了解生产环境部署的注意事项。"
+        }
+      ]
+    }
+  ]
+}
