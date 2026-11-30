@@ -8,6 +8,10 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   base: '/js-vue-lab/',
   plugins: [vue()],
+  // @vue/repl 内部有动态 import 和 CDN 编译器加载，必须排除预构建
+  optimizeDeps: {
+    exclude: ['@vue/repl'],
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
