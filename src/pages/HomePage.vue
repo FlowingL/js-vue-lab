@@ -1,4 +1,12 @@
 <script setup>
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import ProgressBar from '@/components/ProgressBar.vue'
+import { useProgress } from '@/composables/useProgress'
+
+const router = useRouter()
+const { overallProgress, completedCount, totalCount, nextChapter } = useProgress()
+
 // 首页三个入口卡片
 const entries = [
   {
@@ -17,6 +25,15 @@ const entries = [
     to: '/exercises',
   },
 ]
+
+// 继续学习的章节
+const next = computed(() => nextChapter())
+
+function continueLearning() {
+  if (next.value) {
+    router.push({ path: '/roadmap', query: { focus: next.value.id } })
+  }
+}
 </script>
 
 <template>
@@ -27,6 +44,22 @@ const entries = [
         一个面向中文初学者的前端学习网站。如果你学过 HTML/CSS，但 JavaScript
         还不熟，就从这里开始，按自己的节奏，边学边练。
       </p>
+    </section>
+
+    <section class="progress-panel container">
+      <div class="progress-panel__head">
+        <h2>学习进度</h2>
+        <span class="progress-panel__count">{{ completedCount }} / {{ totalCount }} 章</span>
+      </div>
+      <ProgressBar :value="overallProgress" />
+      <button
+        type="button"
+        class="progress-panel__continue"
+        :disabled="!next"
+        @click="continueLearning"
+      >
+        {{ next ? '继续学习 →' : '全部完成 🎉' }}
+      </button>
     </section>
 
     <section class="entries container">
@@ -42,7 +75,7 @@ const entries = [
 <style scoped>
 .hero {
   padding-top: 3rem;
-  padding-bottom: 2rem;
+  padding-bottom: 1.5rem;
 }
 
 .hero h1 {
@@ -52,6 +85,48 @@ const entries = [
 .hero__lead {
   color: var(--color-text-secondary);
   font-size: 1.1rem;
+}
+
+.progress-panel {
+  padding-top: 0;
+  padding-bottom: 2rem;
+}
+
+.progress-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.progress-panel__head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.progress-panel__count {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.progress-panel__continue {
+  margin-top: 1rem;
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-control);
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.progress-panel__continue:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.progress-panel__continue:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .entries {
