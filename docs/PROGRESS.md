@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 2（已完成，核心验收项通过）
+- 当前阶段：阶段 2（已完成，全部验收项通过）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -27,7 +27,8 @@
 ### 2026-11-30 · 阶段 2：JS 练习场（工具：WorkBuddy）
 - 完成了：集成 Monaco Editor（基础版，仅 JS/HTML/CSS 语法高亮 + editor.worker），实现纯 JS 和网页两种模式；`src/runner/` 下实现运行沙箱（iframe sandbox="allow-scripts" + postMessage）、console 序列化（对象可展开）、未捕获错误和未处理 Promise 拒绝捕获、行号换算；用 acorn + magic-string 自写死循环保护（默认 1 秒，保持行号不偏移）；`src/data/errors.json` 收录 7 类常见 JS 错误的中文说明和 MDN 链接；报错面板（类型+原文+中文+MDN 链接+出错行高亮）；运行/停止/重置/清空按钮 + Ctrl/Cmd+Enter 快捷键 + localStorage 自动保存；手机提示。
 - 怎么验证的：`npm run lint`、`npm run test`（33 个用例通过）、`npm run build` 全部通过；用浏览器实测：`console.log(1+1)` 输出 `2`、`console.log(x)` 显示 ReferenceError + 中文说明 + 第 1 行高亮 + MDN 链接、`while(true){}` 页面不卡死。
-- 遗留问题：死循环保护的「约 1 秒后提示」尚未在浏览器中做精确计时验证（单元测试已验证 break 生效）；Monaco 打包后单 chunk 约 2.9MB（已通过路由懒加载隔离，不影响首页）。
+- 遗留问题：Monaco 打包后单 chunk 约 2.9MB（已通过路由懒加载隔离，不影响首页）。
+- 验收：用户已在线逐条验收通过——`console.log(1+1)` 输出 `2`、`console.log(x)` 显示 ReferenceError + 中文说明 + 第 1 行高亮 + MDN 链接、删除括号运行前标红、`while(true){}` 约 1 秒后停止且页面不卡死、未处理 Promise 拒绝有提示、网页模式预览联动、刷新后代码保留。
 - 偏离计划的地方及原因：Monaco 0.58.0 的包结构变化，语言注册从 `basic-languages/*/xxx.contribution` 移到 `languages/definitions/*/register`，导入路径相应调整；死循环保护按用户决策采用自写 acorn 方案而非现成库。
 - 下一步：在线部署后由用户逐条手动验收，更新本记录，进入阶段 3。
 - 本次用到的 Git 命令（附一句话解释）：
