@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { Sandbox, useStore } from '@vue/repl'
+import { Repl, useStore } from '@vue/repl'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import MobileHint from '@/components/playground/MobileHint.vue'
 import StarterCodeBanner from '@/components/roadmap/StarterCodeBanner.vue'
@@ -22,11 +22,12 @@ const isMobile = ref(false)
 // 待确认的起始代码
 const pendingStarter = ref(null)
 
-// 用固定版本 + 计数器默认模板创建 store；第二个参数传之前保存的 hash
+// 用固定版本 + 计数器默认模板创建 store；第二个参数传之前保存的 hash。
+// 注意：useStore 的 template 参数期望一个 ref（内部通过 template.value 访问）。
 const store = useStore(
   {
     vueVersion: ref(VUE_VERSION),
-    template: { welcomeSFC: DEFAULT_VUE_SFC },
+    template: ref({ welcomeSFC: DEFAULT_VUE_SFC }),
   },
   loadVueHash(),
 )
@@ -34,8 +35,7 @@ const store = useStore(
 // 兜底：防止序列化 hash 里的 _version 覆盖固定版本
 store.vueVersion = VUE_VERSION
 
-// 建立自动编译监听（activeFile.code 变化 → 编译 → store.errors）
-store.init()
+// 注意：Repl 组件内部会自动调用 store.init()，这里不要再手动 init，避免重复编译
 
 // 防抖保存到 localStorage
 let saveTimer = null
@@ -49,13 +49,6 @@ watch(
   },
   { deep: true },
 )
-
-// 编辑器内容变化时写回 activeFile，触发重新编译
-function onCodeChange(code) {
-  if (store.activeFile) {
-    store.activeFile.code = code
-  }
-}
 
 // 重置为默认计数器
 async function reset() {
@@ -119,25 +112,21 @@ function cancelStarter() {
         </div>
       </div>
 
-      <!-- 主体：左编辑器 + 右预览/错误 -->
-      <div class="playground__body">
-        <div class="playground__editor">
-          <CodeMirror
-            :value="store.activeFile.code"
-            :filename="store.activeFile.filename"
-            @change="onCodeChange"
-          />
-        </div>
-        <div class="playground__output">
-          <Sandbox
-            :store="store"
-            :theme="theme === 'dark' ? 'dark' : 'light'"
-            :auto-store-init="false"
-            :preview-options="{ showRuntimeError: true }"
-          />
-          <VueErrorPanel :errors="store.errors" />
-        </div>
+      <!-- 编辑器 + 预览（Repl 组件内部处理） -->
+      <div class="playground__repl">
+        <Repl
+          :store="store"
+          :editor="CodeMirror"
+          :theme="theme === 'dark' ? 'dark' : 'light'"
+          :show-import-map="false"
+          :show-ts-config="false"
+          :show-compile-output="false"
+          :clear-console="false"
+        />
       </div>
+
+      <!-- 自定义错误面板：展示全部编译错误 + 错误码参照表链接 -->
+      <VueErrorPanel :errors="store.errors" />
     </template>
   </div>
 </template>
@@ -185,42 +174,10 @@ function cancelStarter() {
   color: var(--color-accent);
 }
 
-.playground__body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+.playground__repl {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   min-height: 60vh;
-}
-
-.playground__editor {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.playground__output {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  background-color: var(--color-card);
-  display: flex;
-  flex-direction: column;
-  min-height: 400px;
-}
-
-/* Sandbox 预览区占满剩余高度 */
-.playground__output :deep(iframe) {
-  width: 100%;
-  flex: 1;
-  border: none;
-  background-color: #fff;
-}
-
-@media (max-width: 900px) {
-  .playground__body {
-    grid-template-columns: 1fr;
-  }
 }
 </style>
