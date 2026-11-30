@@ -39,6 +39,10 @@
 | eslint-config-prettier | https://github.com/prettier/eslint-config-prettier | 关闭与 Prettier 冲突的规则 | MIT |
 | Prettier | https://github.com/prettier/prettier | 代码格式化 | MIT |
 | globals | https://github.com/sindresorhus/globals | ESLint 的全局变量定义 | MIT |
+| Monaco Editor | https://github.com/microsoft/monaco-editor | JS 练习场编辑器 | MIT |
+| acorn | https://github.com/acornjs/acorn | 语法解析、语法错误定位、死循环保护 | MIT |
+| acorn-walk | https://github.com/acornjs/acorn | 遍历 AST 定位循环 | MIT |
+| magic-string | https://github.com/rich-harris/magic-string | 原位字符串插入，保持行号不偏移 | MIT |
 
 脚手架 `create-vue`（MIT）仅用于参考官方依赖清单，本项目未直接引入 TypeScript 相关依赖。
 
@@ -46,7 +50,6 @@
 
 | 名称 | 链接 | 用途 |
 |---|---|---|
-| Monaco Editor | https://github.com/microsoft/monaco-editor | JS 练习场编辑器 |
 | @vue/repl | https://github.com/vuejs/repl | Vue 练习场 |
 | lychee-action | https://github.com/lycheeverse/lychee-action | 链接自动检查 |
 
@@ -68,3 +71,4 @@
 
 - 2026-11-30：创建本文件
 - 2026-11-30：阶段 1 补全实际使用的依赖、版本与许可证（Vue 3、Vue Router、Vite、Vitest、ESLint、Prettier 等，均为 MIT）
+- 2026-11-30：阶段 2 新增 Monaco Editor、acorn、acorn-walk、magic-string（均为 MIT）
