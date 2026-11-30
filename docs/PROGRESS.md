@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 2（已完成，全部验收项通过）
+- 当前阶段：阶段 3（开发完成，待用户在线验收）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -23,6 +23,20 @@
 ```
 
 ## 记录
+
+### 2026-11-30 · 阶段 3：学习路线和进度（工具：WorkBuddy）
+- 完成了：把 RESOURCES.md 的学习路线转成 `src/data/roadmap.json`（12 模块 120 章，含 AI 自写一句话简介和 JS 章节起始代码）；实现 `useProgress` 进度单例（标记完成、总/模块进度、继续学习定位、导出导入）；重写学习路线页（模块折叠、每章「打开教程/试一试/标记完成」三操作）；首页显示总进度和「继续学习」入口；实现「在练习场试一试」带入起始代码（单例交接 + 防覆盖确认，Vue 章节跳建设中占位页）；进度 JSON 导出导入（并集合并、未知 id 丢弃）；新增 lychee-action 链接检查工作流。
+- 怎么验证的：`npm run lint`、`npm run test`（56 个用例通过）、`npm run build` 全部通过；浏览器实测：12 模块渲染、模块展开显示章节、标记完成后进度变「1/120」且刷新保留、「试一试」跳转练习场并带入起始代码。
+- 遗留问题：lychee 链接检查工作流尚未在 GitHub 上跑通首轮，403/429 站点排除项待首轮结果后按实测补充。
+- 偏离计划的地方及原因：按用户决定，Vue 章节（模块 10-12）在阶段 3 也显示「试一试」按钮，点击跳转到「建设中」的 Vue 练习场占位页，阶段 4 再补真正的 Vue 练习场和起始代码。
+- 下一步：在线验收后，跑通链接检查工作流并补充 403/429 排除项。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git add ...` / `git commit -m "feat: 新增学习路线数据（12 模块 120 章节）"`：提交路线数据。
+  - `git commit -m "feat: 新增学习进度状态管理"`：提交进度单例。
+  - `git commit -m "feat: 实现学习路线页（模块折叠、三操作、进度条）"`：提交路线页和组件。
+  - `git commit -m "feat: 首页显示总进度与继续学习入口"`：提交首页进度区。
+  - `git commit -m "feat: 支持在练习场带入起始代码（含防覆盖确认）"`：提交带入代码功能。
+  - `git commit -m "chore: 新增链接检查工作流与配置"`：提交 lychee 配置。
 
 ### 2026-11-30 · 阶段 2：JS 练习场（工具：WorkBuddy）
 - 完成了：集成 Monaco Editor（基础版，仅 JS/HTML/CSS 语法高亮 + editor.worker），实现纯 JS 和网页两种模式；`src/runner/` 下实现运行沙箱（iframe sandbox="allow-scripts" + postMessage）、console 序列化（对象可展开）、未捕获错误和未处理 Promise 拒绝捕获、行号换算；用 acorn + magic-string 自写死循环保护（默认 1 秒，保持行号不偏移）；`src/data/errors.json` 收录 7 类常见 JS 错误的中文说明和 MDN 链接；报错面板（类型+原文+中文+MDN 链接+出错行高亮）；运行/停止/重置/清空按钮 + Ctrl/Cmd+Enter 快捷键 + localStorage 自动保存；手机提示。
