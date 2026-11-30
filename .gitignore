@@ -1,0 +1,18 @@
+# 依赖、构建产物和测试覆盖率
+node_modules/
+dist/
+coverage/
+
+# 本地环境变量，避免误提交密钥
+.env*
+
+# 日志和操作系统文件
+*.log
+.DS_Store
+
+# 链接检查缓存
+.lycheecache
+
+# AI 工具的本机记忆，不进入版本库
+.workbuddy/
+.workbuddy-ai/
