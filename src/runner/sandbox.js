@@ -7,7 +7,8 @@
 
 // 前导脚本：钩住 console、捕获错误和未处理 Promise 拒绝，并监听主页面消息。
 // 注意：此脚本不能有多余空行，行数必须与 jsStartLine 的计算严格一致。
-const PRELUDE = [
+// 导出供判题沙箱（judgeSandbox.js）复用。
+export const PRELUDE = [
   '(()=>{',
   'const send=(type,payload)=>parent.postMessage({source:"js-vue-lab-sandbox",type,payload},"*");',
   '["log","info","warn","error"].forEach((lvl)=>{',

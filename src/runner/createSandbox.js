@@ -42,6 +42,14 @@ export function createSandbox({ container, onMessage }) {
     return runId
   }
 
+  // 直接运行已拼装好的 HTML（判题沙箱用，跳过 buildSandboxHtml）
+  function runWithHtml(html) {
+    const frame = ensureFrame()
+    runId += 1
+    frame.srcdoc = html
+    return runId
+  }
+
   // 停止：通知沙箱设置终止标志，并重建 iframe 强制中断
   function stop() {
     if (iframe) {
@@ -67,5 +75,5 @@ export function createSandbox({ container, onMessage }) {
     }
   }
 
-  return { run, stop, destroy }
+  return { run, runWithHtml, stop, destroy }
 }
