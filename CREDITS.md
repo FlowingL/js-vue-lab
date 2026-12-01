@@ -45,6 +45,7 @@
 | magic-string | https://github.com/rich-harris/magic-string | 原位字符串插入，保持行号不偏移 | MIT |
 | lychee-action | https://github.com/lycheeverse/lychee-action | 链接自动检查（GitHub Actions） | MIT / Apache-2.0 |
 | @vue/repl | https://github.com/vuejs/repl | Vue 练习场（SFC 编译与预览） | MIT |
+| js-yaml | https://github.com/nodeca/js-yaml | 生成脚本解析 YAML 元数据 | MIT |
 
 > Vue 练习场固定使用 Vue **3.5.46**（`useStore({ vueVersion: '3.5.46' })`），编译器与运行时均从 CDN 按此版本加载，不自动跟随最新版。
 
@@ -76,3 +77,4 @@
 - 2026-11-30：阶段 1 补全实际使用的依赖、版本与许可证（Vue 3、Vue Router、Vite、Vitest、ESLint、Prettier 等，均为 MIT）
 - 2026-11-30：阶段 2 新增 Monaco Editor、acorn、acorn-walk、magic-string（均为 MIT）
 - 2026-11-30：阶段 4 新增 @vue/repl（MIT），Vue 练习场固定 Vue 3.5.46
+- 2026-12-01：阶段 5 新增 js-yaml（MIT），练习题数据由生成脚本从 Exercism JavaScript（MIT）和 vuejs-challenges（MIT）仓库生成

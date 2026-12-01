@@ -41,6 +41,8 @@ jobs:
             README.md
             src/data/roadmap.json
             src/data/errors.json
+            src/data/exercises-js.json
+            src/data/exercises-vue.json
           fail: true
 
       - name: Save lychee cache

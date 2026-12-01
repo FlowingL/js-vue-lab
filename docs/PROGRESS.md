@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 4（开发完成，待用户在线验收）
+- 当前阶段：阶段 5（开发完成，待用户在线验收）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -23,6 +23,19 @@
 ```
 
 ## 记录
+
+### 2026-12-01 · 阶段 5：练习题（链接版）（工具：WorkBuddy）
+- 完成了：在 scripts/ 下写 Node.js 生成脚本（mappings.js + lib/fetch.js + 两个生成器 + 入口），从官方仓库读取数据生成 JSON——JS 从 exercism/javascript 的 config.json 生成 160 题（过滤 deprecated 后），Vue 从 webfansplz/vuejs-challenges 的 questions 目录生成 33 题（解析 info.yml/info.zh-CN.yml，链接到每题中文说明 README.zh-CN.md）；生成文件记录来源、许可证、上游 SHA 和生成日期；支持 --check 幂等校验；新建 useExerciseProgress（独立 key）管理练习题进度；重写练习题页（按知识点分组、显示难度、去做题链接、标记完成、来源和 MIT 说明）；学习路线章节下显示相关练习题（映射表放生成脚本，题目带 chapterId 字段）。
+- 怎么验证的：`npm run lint`、`npm run test`（83 个用例通过）、`npm run build` 全部通过；`npm run generate:exercises -- --check` 幂等校验通过；数据完整性测试覆盖 id 唯一、前缀、chapterIds 合法、难度合法、链接格式。
+- 遗留问题：exercism 的 160 题中约 42 题因 topic 是自由词（algorithms/math/games 等）未归类到章节，归入「未归类」组；exercism.org 链接是否被 lychee 拦截需在 GitHub 上跑链接检查后确认。
+- 偏离计划的地方及原因：JS 题库实际为 160 题（计划调研时说的 170 含了 deprecated 题目，脚本按计划过滤了 deprecated）；无其他偏离。
+- 下一步：在线验收后进入阶段 6（站内判题）。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git commit -m "feat: 新增练习题生成脚本和题库数据（JS 160 题 + Vue 33 题）"`：提交生成脚本和数据。
+  - `git commit -m "test: 练习题数据和映射表的完整性测试"`：提交数据测试。
+  - `git commit -m "feat: 新增练习题进度管理"`：提交进度 composable。
+  - `git commit -m "feat: 实现练习题页面（分组、难度、标记完成、来源说明）"`：提交页面。
+  - `git commit -m "feat: 学习路线章节下显示相关练习题"`：提交关联显示。
 
 ### 2026-11-30 · 阶段 4：Vue 练习场（工具：WorkBuddy）
 - 完成了：集成 @vue/repl（4.7.2），用官方 CodeMirror 编辑器实现 Vue 单文件组件实时预览；固定 Vue 版本 3.5.46（版本徽标显示）；默认示例为计数器组件；自定义错误面板 VueErrorPanel 展示全部编译错误（错误码 + 行/列）+ 错误码参照表链接（#compiler-errors / #runtime-errors）；代码自动保存到 localStorage（key js-vue-lab-vue-playground）+ 重置按钮；学习路线 Vue 章节「试一试」带入起始代码（20 个章节填入 SFC）；保留手机提示。
