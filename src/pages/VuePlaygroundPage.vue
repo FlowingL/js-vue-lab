@@ -9,7 +9,7 @@ import VueErrorPanel from '@/components/playground/VueErrorPanel.vue'
 import { consumeStarter, shouldReplace } from '@/composables/useStarterCode'
 import {
   VUE_VERSION,
-  DEFAULT_VUE_SFC,
+  getDefaultVueSfc,
   loadVueHash,
   saveVueHash,
 } from '@/composables/useVuePlayground'
@@ -29,7 +29,7 @@ const pendingStarter = ref(null)
 const store = useStore(
   {
     vueVersion: ref(VUE_VERSION),
-    template: ref({ welcomeSFC: DEFAULT_VUE_SFC }),
+    template: ref({ welcomeSFC: getDefaultVueSfc() }),
   },
   loadVueHash(),
 )
@@ -54,7 +54,7 @@ watch(
 
 // 重置为默认计数器
 async function reset() {
-  await store.setFiles({ 'App.vue': DEFAULT_VUE_SFC })
+  await store.setFiles({ 'App.vue': getDefaultVueSfc() })
 }
 
 onMounted(() => {
@@ -72,7 +72,7 @@ async function handleIncomingStarter() {
   if (!starter || starter.playground !== 'vue') return
 
   const current = store.getFiles()['App.vue'] || ''
-  const action = shouldReplace(current, starter.code, DEFAULT_VUE_SFC)
+  const action = shouldReplace(current, starter.code, getDefaultVueSfc())
   if (action === 'apply') {
     await store.setFiles({ 'App.vue': starter.code })
   } else if (action === 'confirm') {

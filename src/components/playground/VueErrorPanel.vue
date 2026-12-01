@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { ERROR_REF_COMPILER, ERROR_REF_RUNTIME } from '@/composables/useVuePlayground'
+import { getErrorRefCompiler, getErrorRefRuntime } from '@/composables/useVuePlayground'
 
 const { t } = useI18n()
 
@@ -46,7 +46,7 @@ function errorInfo(err) {
         </span>
         <a
           class="error-card__link"
-          :href="ERROR_REF_COMPILER"
+          :href="getErrorRefCompiler()"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -56,7 +56,7 @@ function errorInfo(err) {
     </div>
 
     <div class="vue-error-panel__runtime-link">
-      <a :href="ERROR_REF_RUNTIME" target="_blank" rel="noopener noreferrer">
+      <a :href="getErrorRefRuntime()" target="_blank" rel="noopener noreferrer">
         {{ t('errorPanel.viewRuntimeRef') }}
       </a>
     </div>
