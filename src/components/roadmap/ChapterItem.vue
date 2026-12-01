@@ -1,7 +1,9 @@
 <script setup>
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProgress } from '@/composables/useProgress'
 import { setStarter } from '@/composables/useStarterCode'
+import { exercisesForChapter } from '@/composables/useExerciseProgress'
 
 const props = defineProps({
   chapter: { type: Object, required: true },
@@ -11,6 +13,9 @@ const props = defineProps({
 
 const router = useRouter()
 const { isDone, toggle } = useProgress()
+
+// 该章节关联的练习题
+const chapterExercises = computed(() => exercisesForChapter(props.chapter.id))
 
 // 打开教程（新标签页）
 function openTutorial() {
@@ -52,37 +57,50 @@ function showTryIt() {
 
 <template>
   <div class="chapter" :class="{ 'chapter--done': isDone(chapter.id) }" :id="chapter.id">
-    <div class="chapter__main">
-      <span class="chapter__check" aria-hidden="true">{{ isDone(chapter.id) ? '✓' : '' }}</span>
-      <div class="chapter__info">
-        <span class="chapter__title">{{ chapter.title }}</span>
-        <span class="chapter__summary">{{ chapter.summary }}</span>
+    <div class="chapter__row">
+      <div class="chapter__main">
+        <span class="chapter__check" aria-hidden="true">{{ isDone(chapter.id) ? '✓' : '' }}</span>
+        <div class="chapter__info">
+          <span class="chapter__title">{{ chapter.title }}</span>
+          <span class="chapter__summary">{{ chapter.summary }}</span>
+        </div>
+      </div>
+
+      <div class="chapter__actions">
+        <button type="button" class="chapter__btn" @click="openTutorial">打开教程</button>
+        <button v-if="showTryIt()" type="button" class="chapter__btn" @click="tryIt">
+          试一试
+        </button>
+        <button
+          type="button"
+          class="chapter__btn chapter__btn--done"
+          :class="{ 'is-done': isDone(chapter.id) }"
+          @click="toggle(chapter.id)"
+        >
+          {{ isDone(chapter.id) ? '已完成' : '标记完成' }}
+        </button>
       </div>
     </div>
 
-    <div class="chapter__actions">
-      <button type="button" class="chapter__btn" @click="openTutorial">打开教程</button>
-      <button v-if="showTryIt()" type="button" class="chapter__btn" @click="tryIt">
-        试一试
-      </button>
-      <button
-        type="button"
-        class="chapter__btn chapter__btn--done"
-        :class="{ 'is-done': isDone(chapter.id) }"
-        @click="toggle(chapter.id)"
+    <!-- 相关练习题 -->
+    <div v-if="chapterExercises.length" class="chapter__exercises">
+      <span class="chapter__exercises-label">相关练习题：</span>
+      <a
+        v-for="ex in chapterExercises"
+        :key="ex.id"
+        class="chapter__exercise-link"
+        :href="ex.url"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        {{ isDone(chapter.id) ? '已完成' : '标记完成' }}
-      </button>
+        {{ ex.type === 'vue' ? ex.title : ex.name }}
+      </a>
     </div>
   </div>
 </template>
 
 <style scoped>
 .chapter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   padding: 0.6rem 1rem;
   border-bottom: 1px solid var(--color-border);
 }
@@ -93,6 +111,13 @@ function showTryIt() {
 
 .chapter--done {
   background-color: var(--color-accent-soft);
+}
+
+.chapter__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .chapter__main {
@@ -160,8 +185,27 @@ function showTryIt() {
   color: #fff;
 }
 
+/* 相关练习题子列表 */
+.chapter__exercises {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  padding-left: 1.85rem;
+}
+
+.chapter__exercises-label {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.chapter__exercise-link {
+  font-size: 0.85rem;
+}
+
 @media (max-width: 640px) {
-  .chapter {
+  .chapter__row {
     flex-direction: column;
     align-items: flex-start;
   }
