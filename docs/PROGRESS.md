@@ -9,6 +9,7 @@
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：在线验收 3 道判题题（hello-world、two-fer、resistor-color），并确认是否推广到更多题目
+- 已规划待做：阶段 7 多语言支持（中/英/西班牙语，vue-i18n，仅界面 UI 文字，跟随浏览器语言）
 
 ## 记录模板
 
