@@ -10,12 +10,13 @@ import { consumeStarter, shouldReplace } from '@/composables/useStarterCode'
 import {
   VUE_VERSION,
   getDefaultVueSfc,
+  isDefaultVueSfc,
   loadVueHash,
   saveVueHash,
 } from '@/composables/useVuePlayground'
 import { useTheme } from '@/composables/useTheme'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { theme } = useTheme()
 
 // 是否手机（复用 JS 练习场的提示逻辑）
@@ -64,6 +65,15 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearTimeout(saveTimer)
+})
+
+// 切语言时：如果当前代码仍是「任意语言的默认模板」（用户没改过），
+// 就替换成当前语言的默认模板；用户改过则保留不动。
+watch(locale, async () => {
+  const current = store.getFiles()['App.vue'] || ''
+  if (isDefaultVueSfc(current)) {
+    await store.setFiles({ 'App.vue': getDefaultVueSfc() })
+  }
 })
 
 // 处理从学习路线带入的起始代码

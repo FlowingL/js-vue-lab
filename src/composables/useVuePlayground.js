@@ -47,6 +47,11 @@ export function getDefaultVueSfc() {
   return DEFAULT_VUE_SFC_BY_LOCALE[i18n.global.locale.value] || DEFAULT_VUE_SFC_BY_LOCALE.zh
 }
 
+// 判断某段代码是否是「任意一种语言的默认模板」（用于切语言时智能替换）
+export function isDefaultVueSfc(code) {
+  return Object.values(DEFAULT_VUE_SFC_BY_LOCALE).some((s) => s === code)
+}
+
 // 兼容导出：中文版作为基准（供旧引用）
 export const DEFAULT_VUE_SFC = getDefaultVueSfc()
 
