@@ -8,18 +8,6 @@ import { createSandbox } from '@/runner/createSandbox'
 import { matchError } from '@/runner/errorMatcher'
 import judgeExercises from '@/data/judge-exercises.json'
 
-// 匹配器 → 中文提示
-const MATCHER_HINTS = {
-  toBe: '实际值与期望值不严格相等（===）。',
-  toEqual: '实际值与期望值不相等，请检查返回值和对象/数组内容是否一致。',
-  toBeTruthy: '实际值不是「真值」（truthy）。',
-  toBeFalsy: '实际值不是「假值」（falsy）。',
-  toBeDefined: '实际值是 undefined。',
-  toBeUndefined: '实际值不是 undefined。',
-  toBeNull: '实际值不是 null。',
-  toThrow: '函数没有按预期抛出错误，或抛出的错误信息不匹配。',
-}
-
 // 判断某题是否可站内判题
 export function isJudgeable(slug) {
   return judgeExercises.exercises.some((e) => e.slug === slug)
@@ -179,16 +167,16 @@ export function useJudge(slug) {
     if (sandbox) sandbox.destroy()
   }
 
-  // 中文提示
+  // 返回翻译 key（而非直接字符串），由展示层 t() 取值，保证语言切换响应式
   function hintFor(result) {
     if (result.kind === 'assertion' && result.matcher) {
-      return MATCHER_HINTS[result.matcher] || '断言未通过。'
+      return `matcher.${result.matcher}`
     }
     if (result.kind === 'error') {
       const matched = matchError({ name: result.name || 'Error', message: result.message || '' })
-      return matched ? matched.description : '代码运行时出错，请检查函数实现。'
+      return matched ? `errors.${matched.id}.description` : 'errors.judgeFallback'
     }
-    return ''
+    return null
   }
 
   return {

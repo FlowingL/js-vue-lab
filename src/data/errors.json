@@ -3,15 +3,13 @@
     "id": "not-defined",
     "name": "ReferenceError",
     "patterns": ["is not defined"],
-    "description": "你使用了一个还没有声明（或不在当前作用域里）的变量。检查一下变量名有没有拼错，或者是不是忘了用 let/const/var 声明它。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Not_defined"
+    "mdnSlug": "Not_defined"
   },
   {
     "id": "not-a-function",
     "name": "TypeError",
     "patterns": ["is not a function"],
-    "description": "你把它当成函数来调用了，但它其实不是函数。可能是变量名写错、名字被其他值覆盖，或者忘了给对象加上对应的方法。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Not_a_function"
+    "mdnSlug": "Not_a_function"
   },
   {
     "id": "cant-read-property",
@@ -23,9 +21,7 @@
       "undefined has no properties",
       "null has no properties"
     ],
-    "description": "你试图读取 undefined 或 null 上的属性。这通常意味着你访问的对象其实还没有值（比如数组越界、函数没有返回值、元素还没加载出来）。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Unexpected_type",
-    "mdnNote": "相关"
+    "mdnSlug": "Unexpected_type"
   },
   {
     "id": "invalid-const-assignment",
@@ -35,29 +31,24 @@
       "invalid assignment to const",
       "is read-only"
     ],
-    "description": "你试图给一个用 const 声明的常量重新赋值。const 声明后不能改；如果需要可变的值，请改用 let。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Invalid_const_assignment"
+    "mdnSlug": "Invalid_const_assignment"
   },
   {
     "id": "unexpected-token",
     "name": "SyntaxError",
     "patterns": ["unexpected token", "expected expression, got"],
-    "description": "代码里出现了一个不该出现在这个位置的符号。常见原因是漏了括号、逗号或引号，或者写错了标点。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Unexpected_token"
+    "mdnSlug": "Unexpected_token"
   },
   {
     "id": "unexpected-end-of-input",
     "name": "SyntaxError",
     "patterns": ["unexpected end of input", "unexpected eof"],
-    "description": "代码在中间就结束了，通常是有括号、引号或代码块没有闭合。检查一下大括号、圆括号和引号是否成对。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Unexpected_token",
-    "mdnNote": "相关"
+    "mdnSlug": "Unexpected_token"
   },
   {
     "id": "too-much-recursion",
     "name": "RangeError",
     "patterns": ["maximum call stack size exceeded", "too much recursion"],
-    "description": "调用栈溢出，通常是递归函数没有正确的结束条件，导致无限地调用自己。检查递归是否总有办法停下来。",
-    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Errors/Too_much_recursion"
+    "mdnSlug": "Too_much_recursion"
   }
 ]

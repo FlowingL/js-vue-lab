@@ -1,27 +1,41 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
+import { buildMdnUrl } from '@/runner/errorMatcher'
+
+const { t } = useI18n()
+
 defineProps({
   errors: { type: Array, required: true },
 })
+
+// 取错误描述：优先用匹配到的 errorId 对应语言包 key，否则用兜底 key
+function descKey(err) {
+  if (err.errorId) return `errors.${err.errorId}.description`
+  if (err.fallbackKey) return err.fallbackKey
+  return 'errorPanel.runtimeFallback'
+}
 </script>
 
 <template>
   <div class="error-panel">
-    <div v-if="errors.length === 0" class="error-panel__empty">没有错误。</div>
+    <div v-if="errors.length === 0" class="error-panel__empty">{{ t('errorPanel.empty') }}</div>
     <div v-for="(err, i) in errors" :key="i" class="error-card">
       <div class="error-card__head">
         <span class="error-card__type">{{ err.name }}</span>
-        <span class="error-card__line" v-if="err.line">第 {{ err.line }} 行</span>
+        <span v-if="err.line" class="error-card__line">{{ t('errorPanel.line', { line: err.line }) }}</span>
       </div>
       <p class="error-card__message">{{ err.message }}</p>
-      <p v-if="err.description" class="error-card__desc">{{ err.description }}</p>
+      <p class="error-card__desc">{{ t(descKey(err)) }}</p>
       <a
-        v-if="err.mdnUrl"
+        v-if="err.mdnSlug"
         class="error-card__link"
-        :href="err.mdnUrl"
+        :href="buildMdnUrl(err.mdnSlug)"
         target="_blank"
         rel="noopener noreferrer"
       >
-        查看 MDN 说明<span v-if="err.mdnNote">（{{ err.mdnNote }}）</span> →
+        {{ t('errorPanel.viewMdn') }}
+        <span v-if="err.errorId && t(`errors.${err.errorId}.mdnNote`)">（{{ t(`errors.${err.errorId}.mdnNote`) }}）</span>
+        →
       </a>
     </div>
   </div>

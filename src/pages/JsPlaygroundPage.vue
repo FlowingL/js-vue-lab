@@ -113,8 +113,9 @@ function handleSandboxMessage(data) {
       errors.push({
         name: 'Unhandled Promise Rejection',
         message: reason.preview || String(reason),
-        description: '有一个 Promise 被拒绝（reject）了，但代码里没有用 catch 处理它。',
-        mdnUrl: null,
+        errorId: null,
+        mdnSlug: null,
+        fallbackKey: 'jsPlayground.unhandledRejection',
         line: null,
       })
       break
@@ -140,9 +141,9 @@ function handleRuntimeError(payload) {
   errors.push({
     name: rawName,
     message: rawMessage,
-    description: matched ? matched.description : '这是一个运行时错误，请根据上方信息检查你的代码。',
-    mdnUrl: matched ? matched.mdnUrl : null,
-    mdnNote: matched ? matched.mdnNote : null,
+    errorId: matched ? matched.id : null,
+    mdnSlug: matched ? matched.mdnSlug : null,
+    fallbackKey: matched ? null : 'errorPanel.runtimeFallback',
     line: editorLine,
   })
 
@@ -170,9 +171,9 @@ function run() {
     errors.push({
       name: 'SyntaxError',
       message,
-      description: matched ? matched.description : '代码有语法错误，请检查括号、引号等是否成对。',
-      mdnUrl: matched ? matched.mdnUrl : null,
-      mdnNote: matched ? matched.mdnNote : null,
+      errorId: matched ? matched.id : null,
+      mdnSlug: matched ? matched.mdnSlug : null,
+      fallbackKey: matched ? null : 'errorPanel.syntaxFallback',
       line,
     })
     if (mode.value === 'web') {

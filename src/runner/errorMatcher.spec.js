@@ -47,10 +47,10 @@ describe('matchError 错误匹配', () => {
     )
   })
 
-  it('识别代码意外结束并标记为「相关」链接', () => {
+  it('识别代码意外结束并指向 Unexpected_token 页', () => {
     const result = matchError({ name: 'SyntaxError', message: 'Unexpected end of input' })
     expect(result.id).toBe('unexpected-end-of-input')
-    expect(result.mdnNote).toBe('相关')
+    expect(result.mdnSlug).toBe('Unexpected_token')
   })
 
   it('识别栈溢出（两种措辞）', () => {

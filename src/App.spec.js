@@ -4,6 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 import App from '@/App.vue'
 import HomePage from '@/pages/HomePage.vue'
+import i18n from '@/i18n'
 
 // 用一个最小路由实例来挂载 App，验证导航能正常渲染
 function mountWithRouter() {
@@ -14,7 +15,7 @@ function mountWithRouter() {
       { path: '/about', component: { template: '<div>关于</div>' } },
     ],
   })
-  return { router, wrapper: mount(App, { global: { plugins: [router] } }) }
+  return { router, wrapper: mount(App, { global: { plugins: [router, i18n] } }) }
 }
 
 describe('App 基础渲染', () => {

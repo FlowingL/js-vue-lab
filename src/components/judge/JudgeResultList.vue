@@ -1,5 +1,8 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { serializeValue } from '@/runner/serializeValue'
+
+const { t } = useI18n()
 
 defineProps({
   summary: { type: Object, default: null },
@@ -17,15 +20,15 @@ function hasExpected(result) {
   <div class="results">
     <!-- 汇总 -->
     <div v-if="summary" class="results__summary">
-      <span class="results__stat results__stat--pass">✓ 通过 {{ summary.passed }}</span>
-      <span class="results__stat results__stat--fail">✗ 失败 {{ summary.failed }}</span>
+      <span class="results__stat results__stat--pass">{{ t('judge.passed', summary.passed, { n: summary.passed }) }}</span>
+      <span class="results__stat results__stat--fail">{{ t('judge.failed', summary.failed, { n: summary.failed }) }}</span>
       <span v-if="summary.skipped" class="results__stat results__stat--skip">
-        - 跳过 {{ summary.skipped }}
+        {{ t('judge.skipped', summary.skipped, { n: summary.skipped }) }}
       </span>
     </div>
 
     <div v-if="results.length === 0 && !summary" class="results__empty">
-      点击「运行」查看测试结果。
+      {{ t('judge.empty') }}
     </div>
 
     <!-- 每条结果 -->
@@ -46,17 +49,17 @@ function hasExpected(result) {
         <!-- 期望值 vs 实际值（断言失败时） -->
         <div v-if="hasExpected(result)" class="result__diff">
           <div class="result__diff-row">
-            <span class="result__diff-label result__diff-label--expected">期望值</span>
+            <span class="result__diff-label result__diff-label--expected">{{ t('judge.expected') }}</span>
             <code class="result__diff-value">{{ serializeValue(result.expected) }}</code>
           </div>
           <div class="result__diff-row">
-            <span class="result__diff-label result__diff-label--received">实际值</span>
+            <span class="result__diff-label result__diff-label--received">{{ t('judge.received') }}</span>
             <code class="result__diff-value">{{ serializeValue(result.received) }}</code>
           </div>
         </div>
 
         <p class="result__message">{{ result.message }}</p>
-        <p v-if="hintFor(result)" class="result__hint">{{ hintFor(result) }}</p>
+        <p v-if="hintFor(result)" class="result__hint">{{ t(hintFor(result)) }}</p>
       </div>
     </div>
   </div>
