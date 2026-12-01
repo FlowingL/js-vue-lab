@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 5（开发完成，待用户在线验收）
+- 当前阶段：阶段 6（原型开发完成，待用户在线验收）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
 - 待用户处理的事项：无
@@ -23,6 +23,20 @@
 ```
 
 ## 记录
+
+### 2026-12-01 · 阶段 6：站内直接判题（工具：WorkBuddy）
+- 完成了：先做 3 道入门题原型（hello-world、two-fer、resistor-color，覆盖命名函数导出、箭头 const 导出、多导出、嵌套 describe、xtest 跳过、toEqual 深比较）；运行时从 GitHub 抓取题目说明/起始代码/测试文件（raw + jsDelivr 兜底，不复制进仓库）；实现 ESM 转译器（acorn 剥 export/import 挂到 __sol 命名空间，绕开沙箱 opaque origin 的 ESM CORS 限制）；实现迷你 Jest shim（describe/test/it/xtest/expect + toBe/toEqual/toBeTruthy/toThrow 等匹配器）；判题沙箱三段行号映射；判题页（题目说明 markdown 渲染 + Monaco 编辑器 + 测试结果列表 + 控制台输出）；练习题页白名单内题目加「站内做题」入口。
+- 怎么验证的：`npm run lint`、`npm run test`（130 个用例通过）、`npm run build` 全部通过；转译器、shim、深比较、行号映射均有单元测试覆盖（含 new Function 实际执行验证导出挂载和测试结果收集）。
+- 遗留问题：判题端到端（抓题→转译→沙箱运行→结果回传）需用户在线手动验证；vuejs-challenges 的 Vitest 测试保留链接方式（依赖 Vue SFC 编译 + @vue/test-utils + 模块解析，浏览器内跑 Vitest 成本远超纯 JS 判题，故不做站内判题）。
+- 偏离计划的地方及原因：无实质偏离；按计划先做 3 题原型，待用户确认后推广（改 judge-exercises.json 白名单即可）。
+- 下一步：用户在线验收 3 题原型后，确认推广到更多题目。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git commit -m "chore: 沙箱导出 PRELUDE 并支持直接运行 HTML"`：扩展沙箱基础设施。
+  - `git commit -m "feat: 实现深比较函数（toEqual 核心）"`：提交深比较。
+  - `git commit -m "feat: 实现 ESM 转译器（export/import 转普通脚本）"`：提交转译器。
+  - `git commit -m "feat: 实现测试 shim 和判题沙箱拼装"`：提交 shim 和判题沙箱。
+  - `git commit -m "feat: 实现题目运行时抓取（raw + jsDelivr 兜底）"`：提交抓取模块。
+  - `git commit -m "feat: 实现站内判题页面（3 道题原型）"`：提交判题页面和入口。
 
 ### 2026-12-01 · 阶段 5：练习题（链接版）（工具：WorkBuddy）
 - 完成了：在 scripts/ 下写 Node.js 生成脚本（mappings.js + lib/fetch.js + 两个生成器 + 入口），从官方仓库读取数据生成 JSON——JS 从 exercism/javascript 的 config.json 生成 160 题（过滤 deprecated 后），Vue 从 webfansplz/vuejs-challenges 的 questions 目录生成 33 题（解析 info.yml/info.zh-CN.yml，链接到每题中文说明 README.zh-CN.md）；生成文件记录来源、许可证、上游 SHA 和生成日期；支持 --check 幂等校验；新建 useExerciseProgress（独立 key）管理练习题进度；重写练习题页（按知识点分组、显示难度、去做题链接、标记完成、来源和 MIT 说明）；学习路线章节下显示相关练习题（映射表放生成脚本，题目带 chapterId 字段）。
