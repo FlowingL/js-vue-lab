@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ExerciseGroup from '@/components/exercises/ExerciseGroup.vue'
 import { useExerciseProgress } from '@/composables/useExerciseProgress'
+import { useLocalizedRoadmap } from '@/composables/useLocalizedRoadmap'
 import roadmap from '@/data/roadmap.json'
 import exercisesJs from '@/data/exercises-js.json'
 import exercisesVue from '@/data/exercises-vue.json'
@@ -12,13 +13,14 @@ import judgeExercises from '@/data/judge-exercises.json'
 
 const router = useRouter()
 const { t } = useI18n()
+const { chapterTitle } = useLocalizedRoadmap()
 
 const { totalCount, completedCount, overallProgress, exportJson, importJson } =
   useExerciseProgress()
 
-// 章节 id → 中文标题
-const chapterTitleById = new Map(
-  roadmap.modules.flatMap((m) => m.chapters.map((c) => [c.id, c.title])),
+// 章节 id → 章节对象（用于本地化标题）
+const chapterById = new Map(
+  roadmap.modules.flatMap((m) => m.chapters.map((c) => [c.id, c])),
 )
 
 // 可站内判题的题目（白名单），带完整信息
@@ -42,7 +44,12 @@ function groupByChapter(exercises) {
   }
   return [...groups.entries()].map(([key, list]) => ({
     key,
-    title: key === '__uncategorized__' ? t('exercises.uncategorized') : (chapterTitleById.get(key) || key),
+    title:
+      key === '__uncategorized__'
+        ? t('exercises.uncategorized')
+        : chapterById.has(key)
+          ? chapterTitle(chapterById.get(key))
+          : key,
     exercises: list,
   }))
 }

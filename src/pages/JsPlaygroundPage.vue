@@ -6,7 +6,7 @@ import ConsolePanel from '@/components/playground/ConsolePanel.vue'
 import ErrorPanel from '@/components/playground/ErrorPanel.vue'
 import PreviewFrame from '@/components/playground/PreviewFrame.vue'
 import MobileHint from '@/components/playground/MobileHint.vue'
-import { usePlayground, DEFAULT_JS } from '@/composables/usePlayground'
+import { usePlayground, getDefaultJs } from '@/composables/usePlayground'
 import { consumeStarter, shouldReplace } from '@/composables/useStarterCode'
 import StarterCodeBanner from '@/components/roadmap/StarterCodeBanner.vue'
 import { createSandbox } from '@/runner/createSandbox'
@@ -65,7 +65,7 @@ function handleIncomingStarter() {
   const starter = consumeStarter()
   if (!starter || starter.playground !== 'js') return
 
-  const action = shouldReplace(jsCode.value, starter.code, DEFAULT_JS)
+  const action = shouldReplace(jsCode.value, starter.code, getDefaultJs())
   if (action === 'apply') {
     applyStarterCode(starter.code)
   } else if (action === 'confirm') {

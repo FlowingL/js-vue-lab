@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useProgress } from '@/composables/useProgress'
+import { useLocalizedRoadmap } from '@/composables/useLocalizedRoadmap'
 import { setStarter } from '@/composables/useStarterCode'
 import { exercisesForChapter } from '@/composables/useExerciseProgress'
 
@@ -15,13 +16,19 @@ const props = defineProps({
 const router = useRouter()
 const { t } = useI18n()
 const { isDone, toggle } = useProgress()
+const { chapterTitle, chapterSummary, chapterUrl } = useLocalizedRoadmap()
+
+// 本地化的标题、简介、教程 URL
+const title = computed(() => chapterTitle(props.chapter))
+const summary = computed(() => chapterSummary(props.chapter))
+const url = computed(() => chapterUrl(props.chapter, props.source))
 
 // 该章节关联的练习题
 const chapterExercises = computed(() => exercisesForChapter(props.chapter.id))
 
 // 打开教程（新标签页）
 function openTutorial() {
-  window.open(props.chapter.url, '_blank', 'noopener,noreferrer')
+  window.open(url.value, '_blank', 'noopener,noreferrer')
 }
 
 // 在练习场试一试
@@ -30,7 +37,7 @@ function tryIt() {
     // JS 章节：带入起始代码到 JS 练习场
     setStarter({
       chapterId: props.chapter.id,
-      title: props.chapter.title,
+      title: title.value,
       code: props.chapter.starterCode || '',
       playground: 'js',
     })
@@ -39,7 +46,7 @@ function tryIt() {
     // Vue 章节：带入起始代码到 Vue 练习场（没有 starterCode 时打开默认计数器）
     setStarter({
       chapterId: props.chapter.id,
-      title: props.chapter.title,
+      title: title.value,
       code: props.chapter.starterCode || '',
       playground: 'vue',
     })
@@ -63,8 +70,8 @@ function showTryIt() {
       <div class="chapter__main">
         <span class="chapter__check" aria-hidden="true">{{ isDone(chapter.id) ? '✓' : '' }}</span>
         <div class="chapter__info">
-          <span class="chapter__title">{{ chapter.title }}</span>
-          <span class="chapter__summary">{{ chapter.summary }}</span>
+          <span class="chapter__title">{{ title }}</span>
+          <span class="chapter__summary">{{ summary }}</span>
         </div>
       </div>
 

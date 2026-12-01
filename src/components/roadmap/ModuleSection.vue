@@ -1,8 +1,8 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import ChapterItem from './ChapterItem.vue'
 import { useProgress } from '@/composables/useProgress'
-import roadmap from '@/data/roadmap.json'
+import { useLocalizedRoadmap } from '@/composables/useLocalizedRoadmap'
 
 const props = defineProps({
   module: { type: Object, required: true },
@@ -10,11 +10,13 @@ const props = defineProps({
 })
 
 const { moduleProgress, moduleCompletedCount } = useProgress()
+const { moduleTitle, sourceLabel } = useLocalizedRoadmap()
 
 const open = ref(props.defaultOpen)
 
-// 来源标签
-const sourceLabel = roadmap.sources[props.module.source]?.label || props.module.source
+// 来源标签（按当前语言）
+const source = computed(() => sourceLabel(props.module.source))
+const title = computed(() => moduleTitle(props.module))
 </script>
 
 <template>
@@ -26,8 +28,8 @@ const sourceLabel = roadmap.sources[props.module.source]?.label || props.module.
       @click="open = !open"
     >
       <span class="module__toggle">{{ open ? '▾' : '▸' }}</span>
-      <span class="module__title">{{ module.title }}</span>
-      <span class="module__source">{{ sourceLabel }}</span>
+      <span class="module__title">{{ title }}</span>
+      <span class="module__source">{{ source }}</span>
       <span class="module__progress">
         {{ moduleCompletedCount(module.id) }}/{{ module.chapters.length }}
       </span>

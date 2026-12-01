@@ -1,0 +1,1048 @@
+{
+  "sources": {
+    "javascript-info": {
+      "zh": "现代 JavaScript 教程（中文版）",
+      "en": "The Modern JavaScript Tutorial",
+      "es": "El Tutorial Moderno de JavaScript",
+      "baseUrl": {
+        "zh": "https://zh.javascript.info",
+        "en": "https://javascript.info",
+        "es": "https://es.javascript.info"
+      }
+    },
+    "vuejs": {
+      "zh": "Vue.js 官方中文文档",
+      "en": "Vue.js Official Guide",
+      "es": "Vue.js Official Guide",
+      "baseUrl": {
+        "zh": "https://cn.vuejs.org",
+        "en": "https://vuejs.org",
+        "es": "https://vuejs.org"
+      }
+    }
+  },
+  "modules": {
+    "js-basics": {
+      "zh": "JavaScript 起步",
+      "en": "JavaScript Fundamentals",
+      "es": "Fundamentos de JavaScript"
+    },
+    "debugging-quality": {
+      "zh": "调试与代码质量",
+      "en": "Debugging & Code Quality",
+      "es": "Depuración y calidad del código"
+    },
+    "objects": {
+      "zh": "对象",
+      "en": "Objects",
+      "es": "Objetos"
+    },
+    "data-types": {
+      "zh": "数据类型",
+      "en": "Data Types",
+      "es": "Tipos de datos"
+    },
+    "functions": {
+      "zh": "函数进阶",
+      "en": "Functions Deep Dive",
+      "es": "Funciones avanzadas"
+    },
+    "classes-errors": {
+      "zh": "类与错误处理",
+      "en": "Classes & Error Handling",
+      "es": "Clases y manejo de errores"
+    },
+    "async-modules": {
+      "zh": "异步与模块",
+      "en": "Async & Modules",
+      "es": "Asincronía y módulos"
+    },
+    "dom-browser": {
+      "zh": "浏览器与 DOM",
+      "en": "Browser & DOM",
+      "es": "Navegador y DOM"
+    },
+    "network-storage": {
+      "zh": "网络请求与本地存储",
+      "en": "Network & Local Storage",
+      "es": "Red y almacenamiento local"
+    },
+    "vue-basics": {
+      "zh": "Vue 入门",
+      "en": "Vue Basics",
+      "es": "Fundamentos de Vue"
+    },
+    "vue-components": {
+      "zh": "Vue 组件深入",
+      "en": "Vue Components",
+      "es": "Componentes de Vue"
+    },
+    "vue-tooling": {
+      "zh": "Vue 工程化",
+      "en": "Vue Tooling",
+      "es": "Herramientas de Vue"
+    }
+  },
+  "chapters": {
+    "js-basics-intro": {
+      "zh": "JavaScript 简介",
+      "en": "An Introduction to JavaScript",
+      "es": "Una introducción a JavaScript",
+      "summaryZh": "认识 JavaScript 是什么、能做什么，以及它和 Java 没有任何关系。",
+      "summaryEn": "What JavaScript is, what it can do, and that it has nothing to do with Java.",
+      "summaryEs": "Qué es JavaScript, qué puede hacer, y que no tiene nada que ver con Java."
+    },
+    "js-basics-devtools": {
+      "zh": "开发者控制台",
+      "en": "Developer Console",
+      "es": "Consola de desarrollo",
+      "summaryZh": "学会打开浏览器开发者工具，这是调试 JavaScript 的起点。",
+      "summaryEn": "How to open the browser developer tools, the starting point for debugging JavaScript.",
+      "summaryEs": "Cómo abrir las herramientas de desarrollo del navegador, el punto de partida para depurar JavaScript."
+    },
+    "js-basics-hello-world": {
+      "zh": "Hello, world!",
+      "en": "Hello, world!",
+      "es": "Hola, mundo!",
+      "summaryZh": "用 script 标签和外部文件两种方式运行你的第一段脚本。",
+      "summaryEn": "Run your first script using both a script tag and an external file.",
+      "summaryEs": "Ejecuta tu primer script usando tanto una etiqueta script como un archivo externo."
+    },
+    "js-basics-structure": {
+      "zh": "代码结构",
+      "en": "Code Structure",
+      "es": "Estructura del código",
+      "summaryZh": "了解语句、分号和注释，写出结构清晰的代码。",
+      "summaryEn": "Statements, semicolons, and comments to write clear code.",
+      "summaryEs": "Sentencias, punto y coma y comentarios para escribir código claro."
+    },
+    "js-basics-strict-mode": {
+      "zh": "现代模式，\"use strict\"",
+      "en": "Modern mode, \"use strict\"",
+      "es": "Modo moderno, \"use strict\"",
+      "summaryZh": "理解严格模式如何让代码更安全、减少容易出错的行为。",
+      "summaryEn": "How strict mode makes code safer and reduces error-prone behavior.",
+      "summaryEs": "Cómo el modo estricto hace el código más seguro y reduce comportamientos propensos a errores."
+    },
+    "js-basics-variables": {
+      "zh": "变量",
+      "en": "Variables",
+      "es": "Variables",
+      "summaryZh": "用 let 和 const 声明变量，理解命名规则和值可以变化这件事。",
+      "summaryEn": "Declare variables with let and const, and understand naming rules.",
+      "summaryEs": "Declara variables con let y const, y comprende las reglas de nomenclatura."
+    },
+    "js-basics-types": {
+      "zh": "数据类型",
+      "en": "Data Types",
+      "es": "Tipos de datos",
+      "summaryZh": "认识 JavaScript 的八种基本数据类型。",
+      "summaryEn": "The eight basic data types of JavaScript.",
+      "summaryEs": "Los ocho tipos de datos básicos de JavaScript."
+    },
+    "js-basics-type-conversions": {
+      "zh": "类型转换",
+      "en": "Type Conversions",
+      "es": "Conversiones de tipo",
+      "summaryZh": "理解字符串、数字、布尔值之间是如何自动或显式转换的。",
+      "summaryEn": "How strings, numbers, and booleans are converted automatically or explicitly.",
+      "summaryEs": "Cómo se convierten cadenas, números y booleanos de forma automática o explícita."
+    },
+    "js-basics-operators": {
+      "zh": "基础运算符，数学运算",
+      "en": "Basic operators, maths",
+      "es": "Operadores básicos, matemáticas",
+      "summaryZh": "掌握算术、赋值、自增等基础运算符和优先级。",
+      "summaryEn": "Arithmetic, assignment, and increment operators, plus precedence.",
+      "summaryEs": "Operadores aritméticos, de asignación e incremento, más la precedencia."
+    },
+    "js-basics-comparison": {
+      "zh": "值的比较",
+      "en": "Comparisons",
+      "es": "Comparaciones",
+      "summaryZh": "理解大于、小于、相等比较，以及严格相等 === 的区别。",
+      "summaryEn": "Greater than, less than, equality, and the difference of strict equality ===.",
+      "summaryEs": "Mayor que, menor que, igualdad, y la diferencia de la igualdad estricta ===."
+    },
+    "js-basics-ifelse": {
+      "zh": "条件分支：if 和 '?'",
+      "en": "Conditional branching: if, '?'",
+      "es": "Ramificación condicional: if, '?'",
+      "summaryZh": "用 if 和三目运算符让代码根据条件走不同分支。",
+      "summaryEn": "Use if and the ternary operator to branch on conditions.",
+      "summaryEs": "Usa if y el operador ternario para ramificar según condiciones."
+    },
+    "js-basics-logical-operators": {
+      "zh": "逻辑运算符",
+      "en": "Logical operators",
+      "es": "Operadores lógicos",
+      "summaryZh": "掌握 &&、||、! 的运算规则和短路行为。",
+      "summaryEn": "The rules of &&, ||, ! and their short-circuit behavior.",
+      "summaryEs": "Las reglas de &&, ||, ! y su comportamiento de cortocircuito."
+    },
+    "js-basics-nullish-coalescing-operator": {
+      "zh": "空值合并运算符 '??'",
+      "en": "Nullish coalescing operator '??'",
+      "es": "Operador de fusión nula '??'",
+      "summaryZh": "用 ?? 在值为 null 或 undefined 时提供默认值。",
+      "summaryEn": "Use ?? to provide a default when a value is null or undefined.",
+      "summaryEs": "Usa ?? para dar un valor por defecto cuando un valor es null o undefined."
+    },
+    "js-basics-while-for": {
+      "zh": "循环：while 和 for",
+      "en": "Loops: while and for",
+      "es": "Bucles: while y for",
+      "summaryZh": "用 while、for 循环重复执行代码块。",
+      "summaryEn": "Repeat code blocks with while and for loops.",
+      "summaryEs": "Repite bloques de código con bucles while y for."
+    },
+    "js-basics-switch": {
+      "zh": "\"switch\" 语句",
+      "en": "The \"switch\" statement",
+      "es": "La sentencia \"switch\"",
+      "summaryZh": "用 switch 根据变量的不同值执行不同分支。",
+      "summaryEn": "Use switch to run different branches based on a value.",
+      "summaryEs": "Usa switch para ejecutar distintas ramas según un valor."
+    },
+    "js-basics-function-basics": {
+      "zh": "函数",
+      "en": "Functions",
+      "es": "Funciones",
+      "summaryZh": "学会声明函数、传参数、返回值，把代码封装成可复用的块。",
+      "summaryEn": "Declare functions, pass arguments, return values, and wrap code into reusable blocks.",
+      "summaryEs": "Declara funciones, pasa argumentos, devuelve valores y envuelve código en bloques reutilizables."
+    },
+    "js-basics-function-expressions": {
+      "zh": "函数表达式",
+      "en": "Function expressions",
+      "es": "Expresiones de función",
+      "summaryZh": "理解函数也可以像值一样赋给变量。",
+      "summaryEn": "Understand that functions can be assigned to variables like values.",
+      "summaryEs": "Comprende que las funciones pueden asignarse a variables como valores."
+    },
+    "js-basics-arrow-functions-basics": {
+      "zh": "箭头函数，基础知识",
+      "en": "Arrow functions, the basics",
+      "es": "Funciones flecha, lo básico",
+      "summaryZh": "用更简洁的箭头函数语法定义函数。",
+      "summaryEn": "Define functions with the more concise arrow syntax.",
+      "summaryEs": "Define funciones con la sintaxis flecha más concisa."
+    },
+    "js-basics-javascript-specials": {
+      "zh": "JavaScript 特性",
+      "en": "JavaScript specials",
+      "es": "Particularidades de JavaScript",
+      "summaryZh": "回顾本模块所学，梳理 JavaScript 的关键特性。",
+      "summaryEn": "Review this module and the key features of JavaScript.",
+      "summaryEs": "Repasa este módulo y las características clave de JavaScript."
+    },
+    "debugging-quality-debugging-chrome": {
+      "zh": "在浏览器中调试",
+      "en": "Debugging in the browser",
+      "es": "Depuración en el navegador",
+      "summaryZh": "用断点、单步执行和监视表达式找出代码的问题。",
+      "summaryEn": "Find problems with breakpoints, stepping, and watch expressions.",
+      "summaryEs": "Encuentra problemas con puntos de interrupción, paso a paso y expresiones de vigilancia."
+    },
+    "debugging-quality-coding-style": {
+      "zh": "代码风格",
+      "en": "Coding Style",
+      "es": "Estilo de código",
+      "summaryZh": "了解缩进、命名、空格等让代码更易读的约定。",
+      "summaryEn": "Indentation, naming, and spacing conventions for readable code.",
+      "summaryEs": "Convenciones de indentación, nomenclatura y espaciado para código legible."
+    },
+    "debugging-quality-comments": {
+      "zh": "注释",
+      "en": "Comments",
+      "es": "Comentarios",
+      "summaryZh": "学会写恰到好处的注释，解释为什么而不是做什么。",
+      "summaryEn": "Write the right amount of comments, explaining why rather than what.",
+      "summaryEs": "Escribe la cantidad justa de comentarios, explicando el porqué más que el qué."
+    },
+    "objects-object": {
+      "zh": "对象",
+      "en": "Objects",
+      "es": "Objetos",
+      "summaryZh": "用键值对组织数据，访问、增删和遍历属性。",
+      "summaryEn": "Organize data with key-value pairs, and access, add, remove, and iterate properties.",
+      "summaryEs": "Organiza datos con pares clave-valor, y accede, añade, elimina e itera propiedades."
+    },
+    "objects-object-copy": {
+      "zh": "对象引用和复制",
+      "en": "Object references and copying",
+      "es": "Referencias y copia de objetos",
+      "summaryZh": "理解对象是按引用存储的，复制时要注意共享同一个对象。",
+      "summaryEn": "Understand that objects are stored by reference, and copying shares the same object.",
+      "summaryEs": "Comprende que los objetos se almacenan por referencia, y que copiar comparte el mismo objeto."
+    },
+    "objects-object-methods": {
+      "zh": "对象方法，\"this\"",
+      "en": "Object methods, \"this\"",
+      "es": "Métodos de objeto, \"this\"",
+      "summaryZh": "给对象添加方法，并理解 this 指向什么。",
+      "summaryEn": "Add methods to objects and understand what this points to.",
+      "summaryEs": "Añade métodos a objetos y comprende a qué apunta this."
+    },
+    "objects-constructor-new": {
+      "zh": "构造器和操作符 \"new\"",
+      "en": "Constructor, operator \"new\"",
+      "es": "Constructor, operador \"new\"",
+      "summaryZh": "用构造函数和 new 批量创建结构相同的对象。",
+      "summaryEn": "Create many objects with the same structure using constructors and new.",
+      "summaryEs": "Crea muchos objetos con la misma estructura usando constructores y new."
+    },
+    "objects-optional-chaining": {
+      "zh": "可选链 \"?.\"",
+      "en": "Optional chaining \"?.\"",
+      "es": "Encadenamiento opcional \"?.\"",
+      "summaryZh": "用 ?. 安全地访问可能不存在的属性，避免报错。",
+      "summaryEn": "Use ?. to safely access properties that may not exist.",
+      "summaryEs": "Usa ?. para acceder de forma segura a propiedades que quizá no existan."
+    },
+    "data-types-primitives-methods": {
+      "zh": "原始类型的方法",
+      "en": "Methods of primitives",
+      "es": "Métodos de los primitivos",
+      "summaryZh": "理解字符串、数字等原始类型为什么也能调用方法。",
+      "summaryEn": "Why strings and numbers can also call methods.",
+      "summaryEs": "Por qué las cadenas y los números también pueden llamar métodos."
+    },
+    "data-types-number": {
+      "zh": "数字类型",
+      "en": "Numbers",
+      "es": "Números",
+      "summaryZh": "掌握数字的表示、舍入、精度和特殊值。",
+      "summaryEn": "Representation, rounding, precision, and special values of numbers.",
+      "summaryEs": "Representación, redondeo, precisión y valores especiales de los números."
+    },
+    "data-types-string": {
+      "zh": "字符串",
+      "en": "Strings",
+      "es": "Cadenas",
+      "summaryZh": "学会字符串的拼接、截取、查找和大小写转换。",
+      "summaryEn": "Concatenate, slice, search, and change the case of strings.",
+      "summaryEs": "Concatenar, recortar, buscar y cambiar el caso de las cadenas."
+    },
+    "data-types-array": {
+      "zh": "数组",
+      "en": "Arrays",
+      "es": "Arrays",
+      "summaryZh": "用数组存放有序的列表，掌握增删改查。",
+      "summaryEn": "Store ordered lists in arrays, and add, remove, and query items.",
+      "summaryEs": "Almacena listas ordenadas en arrays, y añade, elimina y consulta elementos."
+    },
+    "data-types-array-methods": {
+      "zh": "数组方法",
+      "en": "Array methods",
+      "es": "Métodos de array",
+      "summaryZh": "用 map、filter、reduce 等方法优雅地处理数组。",
+      "summaryEn": "Process arrays elegantly with map, filter, reduce, and more.",
+      "summaryEs": "Procesa arrays elegantemente con map, filter, reduce y más."
+    },
+    "data-types-iterable": {
+      "zh": "Iterable object（可迭代对象）",
+      "en": "Iterables",
+      "es": "Iterables",
+      "summaryZh": "理解可迭代对象和 for...of 循环的工作原理。",
+      "summaryEn": "Understand iterables and how the for...of loop works.",
+      "summaryEs": "Comprende los iterables y cómo funciona el bucle for...of."
+    },
+    "data-types-map-set": {
+      "zh": "Map and Set（映射和集合）",
+      "en": "Map and Set",
+      "es": "Map y Set",
+      "summaryZh": "用 Map 存键值对、Set 存不重复的值。",
+      "summaryEn": "Store key-value pairs with Map and unique values with Set.",
+      "summaryEs": "Almacena pares clave-valor con Map y valores únicos con Set."
+    },
+    "data-types-keys-values-entries": {
+      "zh": "Object.keys，values，entries",
+      "en": "Object.keys, values, entries",
+      "es": "Object.keys, values, entries",
+      "summaryZh": "遍历对象的键、值和键值对。",
+      "summaryEn": "Iterate over an object’s keys, values, and key-value pairs.",
+      "summaryEs": "Itera sobre las claves, valores y pares clave-valor de un objeto."
+    },
+    "data-types-destructuring-assignment": {
+      "zh": "解构赋值",
+      "en": "Destructuring assignment",
+      "es": "Asignación por desestructuración",
+      "summaryZh": "用解构从数组或对象中快速取出值。",
+      "summaryEn": "Quickly extract values from arrays or objects with destructuring.",
+      "summaryEs": "Extrae rápidamente valores de arrays u objetos con desestructuración."
+    },
+    "data-types-date": {
+      "zh": "日期和时间",
+      "en": "Date and time",
+      "es": "Fecha y hora",
+      "summaryZh": "用 Date 对象获取和操作日期时间。",
+      "summaryEn": "Get and manipulate dates and times with the Date object.",
+      "summaryEs": "Obtén y manipula fechas y horas con el objeto Date."
+    },
+    "data-types-json": {
+      "zh": "JSON 方法，toJSON",
+      "en": "JSON methods, toJSON",
+      "es": "Métodos JSON, toJSON",
+      "summaryZh": "用 JSON.stringify 和 parse 在对象和字符串间转换。",
+      "summaryEn": "Convert between objects and strings with JSON.stringify and parse.",
+      "summaryEs": "Convierte entre objetos y cadenas con JSON.stringify y parse."
+    },
+    "functions-recursion": {
+      "zh": "递归和堆栈",
+      "en": "Recursion and stack",
+      "es": "Recursión y pila",
+      "summaryZh": "理解函数调用自身来解决问题的思路。",
+      "summaryEn": "Understand calling a function from itself to solve problems.",
+      "summaryEs": "Comprende llamar a una función desde sí misma para resolver problemas."
+    },
+    "functions-rest-parameters-spread": {
+      "zh": "Rest 参数与 Spread 语法",
+      "en": "Rest parameters and spread syntax",
+      "es": "Parámetros rest y sintaxis spread",
+      "summaryZh": "用 ... 收集剩余参数或展开数组。",
+      "summaryEn": "Collect remaining arguments or spread arrays with ....",
+      "summaryEs": "Recoge argumentos restantes o expande arrays con ...."
+    },
+    "functions-closure": {
+      "zh": "变量作用域，闭包",
+      "en": "Variable scope, closure",
+      "es": "Ámbito de variables, closures",
+      "summaryZh": "理解函数如何记住自己诞生时的环境（闭包）。",
+      "summaryEn": "Understand how functions remember the environment where they were created (closure).",
+      "summaryEs": "Comprende cómo las funciones recuerdan el entorno donde fueron creadas (closure)."
+    },
+    "functions-var": {
+      "zh": "老旧的 \"var\"",
+      "en": "The old \"var\"",
+      "es": "El antiguo \"var\"",
+      "summaryZh": "了解 var 与 let/const 的区别，以及它的历史遗留问题。",
+      "summaryEn": "The differences between var and let/const, and its legacy issues.",
+      "summaryEs": "Las diferencias entre var y let/const, y sus problemas heredados."
+    },
+    "functions-settimeout-setinterval": {
+      "zh": "调度：setTimeout 和 setInterval",
+      "en": "Scheduling: setTimeout and setInterval",
+      "es": "Planificación: setTimeout y setInterval",
+      "summaryZh": "用 setTimeout 延迟执行、setInterval 定时重复执行代码。",
+      "summaryEn": "Delay execution with setTimeout and repeat with setInterval.",
+      "summaryEs": "Retrasa la ejecución con setTimeout y repite con setInterval."
+    },
+    "functions-bind": {
+      "zh": "函数绑定",
+      "en": "Function binding",
+      "es": "Vinculación de funciones",
+      "summaryZh": "用 bind 固定函数的 this 指向。",
+      "summaryEn": "Fix the this value of a function with bind.",
+      "summaryEs": "Fija el valor de this de una función con bind."
+    },
+    "functions-arrow-functions": {
+      "zh": "深入理解箭头函数",
+      "en": "Arrow functions revisited",
+      "es": "Funciones flecha en profundidad",
+      "summaryZh": "理解箭头函数没有自己的 this 这一关键特性。",
+      "summaryEn": "Understand the key fact that arrow functions have no own this.",
+      "summaryEs": "Comprende el hecho clave de que las funciones flecha no tienen this propio."
+    },
+    "classes-errors-prototype-inheritance": {
+      "zh": "原型继承",
+      "en": "Prototypal inheritance",
+      "es": "Herencia prototípica",
+      "summaryZh": "理解 JavaScript 通过原型链实现继承的机制。",
+      "summaryEn": "Understand how JavaScript implements inheritance via the prototype chain.",
+      "summaryEs": "Comprende cómo JavaScript implementa la herencia mediante la cadena de prototipos."
+    },
+    "classes-errors-class": {
+      "zh": "Class 基本语法",
+      "en": "Class basic syntax",
+      "es": "Sintaxis básica de class",
+      "summaryZh": "用 class 关键字定义类、构造函数和方法。",
+      "summaryEn": "Define classes, constructors, and methods with the class keyword.",
+      "summaryEs": "Define clases, constructores y métodos con la palabra clave class."
+    },
+    "classes-errors-class-inheritance": {
+      "zh": "类继承",
+      "en": "Class inheritance",
+      "es": "Herencia de clases",
+      "summaryZh": "用 extends 让子类继承父类的属性和方法。",
+      "summaryEn": "Let a subclass inherit properties and methods from a parent with extends.",
+      "summaryEs": "Haz que una subclase herede propiedades y métodos de una clase padre con extends."
+    },
+    "classes-errors-static-properties-methods": {
+      "zh": "静态属性和静态方法",
+      "en": "Static properties and methods",
+      "es": "Propiedades y métodos estáticos",
+      "summaryZh": "用 static 定义属于类本身而不是实例的成员。",
+      "summaryEn": "Define members that belong to the class itself, not instances, with static.",
+      "summaryEs": "Define miembros que pertenecen a la clase misma, no a las instancias, con static."
+    },
+    "classes-errors-private-protected-properties-methods": {
+      "zh": "私有的和受保护的属性和方法",
+      "en": "Private and protected properties and methods",
+      "es": "Propiedades y métodos privados y protegidos",
+      "summaryZh": "用 # 定义私有字段，限制外部访问。",
+      "summaryEn": "Define private fields with # to restrict external access.",
+      "summaryEs": "Define campos privados con # para restringir el acceso externo."
+    },
+    "classes-errors-try-catch": {
+      "zh": "错误处理，\"try...catch\"",
+      "en": "Error handling, \"try...catch\"",
+      "es": "Manejo de errores, \"try...catch\"",
+      "summaryZh": "用 try...catch 捕获并处理运行时错误。",
+      "summaryEn": "Catch and handle runtime errors with try...catch.",
+      "summaryEs": "Captura y maneja errores en tiempo de ejecución con try...catch."
+    },
+    "classes-errors-custom-errors": {
+      "zh": "自定义 Error，扩展 Error",
+      "en": "Custom errors, extending Error",
+      "es": "Errores personalizados, extendiendo Error",
+      "summaryZh": "创建自己的错误类，让错误信息更有意义。",
+      "summaryEn": "Create your own error classes for more meaningful errors.",
+      "summaryEs": "Crea tus propias clases de error para errores más significativos."
+    },
+    "async-modules-callbacks": {
+      "zh": "简介：回调",
+      "en": "Introduction: callbacks",
+      "es": "Introducción: callbacks",
+      "summaryZh": "理解用回调函数处理异步操作的经典方式。",
+      "summaryEn": "The classic way to handle async operations with callback functions.",
+      "summaryEs": "La forma clásica de manejar operaciones asíncronas con funciones callback."
+    },
+    "async-modules-promise-basics": {
+      "zh": "Promise",
+      "en": "Promise",
+      "es": "Promise",
+      "summaryZh": "用 Promise 表示将来才会完成的操作。",
+      "summaryEn": "Represent operations that will complete in the future with Promise.",
+      "summaryEs": "Representa operaciones que se completarán en el futuro con Promise."
+    },
+    "async-modules-promise-chaining": {
+      "zh": "Promise 链",
+      "en": "Promises chaining",
+      "es": "Encadenamiento de promesas",
+      "summaryZh": "用 then 链把多个异步步骤串联起来。",
+      "summaryEn": "Chain multiple async steps with then.",
+      "summaryEs": "Encadena múltiples pasos asíncronos con then."
+    },
+    "async-modules-promise-error-handling": {
+      "zh": "使用 promise 进行错误处理",
+      "en": "Error handling with promises",
+      "es": "Manejo de errores con promesas",
+      "summaryZh": "用 catch 处理 promise 链中的错误。",
+      "summaryEn": "Handle errors in a promise chain with catch.",
+      "summaryEs": "Maneja errores en una cadena de promesas con catch."
+    },
+    "async-modules-promise-api": {
+      "zh": "Promise API",
+      "en": "Promise API",
+      "es": "API de Promise",
+      "summaryZh": "掌握 Promise.all、allSettled、race 等静态方法。",
+      "summaryEn": "Master Promise.all, allSettled, race, and other static methods.",
+      "summaryEs": "Domina Promise.all, allSettled, race y otros métodos estáticos."
+    },
+    "async-modules-microtask-queue": {
+      "zh": "微任务（Microtask）",
+      "en": "Microtasks",
+      "es": "Microtareas",
+      "summaryZh": "理解微任务队列和 promise 回调的执行时机。",
+      "summaryEn": "Understand the microtask queue and when promise callbacks run.",
+      "summaryEs": "Comprende la cola de microtareas y cuándo se ejecutan los callbacks de las promesas."
+    },
+    "async-modules-async-await": {
+      "zh": "async/await",
+      "en": "Async/await",
+      "es": "async/await",
+      "summaryZh": "用 async/await 让异步代码读起来像同步一样。",
+      "summaryEn": "Make async code read like synchronous code with async/await.",
+      "summaryEs": "Haz que el código asíncrono se lea como síncrono con async/await."
+    },
+    "async-modules-event-loop": {
+      "zh": "事件循环：微任务和宏任务",
+      "en": "Event loop: microtasks and macrotasks",
+      "es": "Bucle de eventos: microtareas y macrotareas",
+      "summaryZh": "理解 JavaScript 单线程事件循环如何调度任务。",
+      "summaryEn": "Understand how the single-threaded event loop schedules tasks.",
+      "summaryEs": "Comprende cómo el bucle de eventos de un solo hilo planifica las tareas."
+    },
+    "async-modules-modules-intro": {
+      "zh": "模块 (Module) 简介",
+      "en": "Modules, introduction",
+      "es": "Módulos, introducción",
+      "summaryZh": "了解 ES 模块的基本概念和用途。",
+      "summaryEn": "The basic concepts and purpose of ES modules.",
+      "summaryEs": "Los conceptos básicos y el propósito de los módulos ES."
+    },
+    "async-modules-import-export": {
+      "zh": "导出和导入",
+      "en": "Export and Import",
+      "es": "Exportar e importar",
+      "summaryZh": "用 export 和 import 在模块间共享代码。",
+      "summaryEn": "Share code between modules with export and import.",
+      "summaryEs": "Comparte código entre módulos con export e import."
+    },
+    "async-modules-modules-dynamic-imports": {
+      "zh": "动态导入",
+      "en": "Dynamic imports",
+      "es": "Importaciones dinámicas",
+      "summaryZh": "用 import() 在需要时才加载模块。",
+      "summaryEn": "Load modules on demand with import().",
+      "summaryEs": "Carga módulos bajo demanda con import()."
+    },
+    "dom-browser-browser-environment": {
+      "zh": "浏览器环境，规格",
+      "en": "Browser environment, specs",
+      "es": "Entorno del navegador, especificaciones",
+      "summaryZh": "了解浏览器环境中的 window、document 等核心对象。",
+      "summaryEn": "The core objects of the browser environment: window, document, and more.",
+      "summaryEs": "Los objetos centrales del entorno del navegador: window, document y más."
+    },
+    "dom-browser-dom-nodes": {
+      "zh": "DOM 树",
+      "en": "DOM tree",
+      "es": "Árbol DOM",
+      "summaryZh": "理解 HTML 如何被解析成 DOM 树。",
+      "summaryEn": "Understand how HTML is parsed into a DOM tree.",
+      "summaryEs": "Comprende cómo se analiza el HTML en un árbol DOM."
+    },
+    "dom-browser-dom-navigation": {
+      "zh": "遍历 DOM",
+      "en": "Walking the DOM",
+      "es": "Recorrer el DOM",
+      "summaryZh": "在 DOM 树中通过父子兄弟关系移动。",
+      "summaryEn": "Move through the DOM tree via parent, child, and sibling relationships.",
+      "summaryEs": "Muévete por el árbol DOM mediante relaciones padre, hijo y hermano."
+    },
+    "dom-browser-searching-elements-dom": {
+      "zh": "搜索：getElement*，querySelector*",
+      "en": "Searching: getElement*, querySelector*",
+      "es": "Búsqueda: getElement*, querySelector*",
+      "summaryZh": "用 querySelector 等方法快速找到页面元素。",
+      "summaryEn": "Find page elements quickly with querySelector and similar methods.",
+      "summaryEs": "Encuentra elementos de la página rápidamente con querySelector y métodos similares."
+    },
+    "dom-browser-basic-dom-node-properties": {
+      "zh": "节点属性：type，tag 和 content",
+      "en": "Node properties: type, tag and contents",
+      "es": "Propiedades de nodo: tipo, etiqueta y contenido",
+      "summaryZh": "了解节点的类型、标签名和内容。",
+      "summaryEn": "The type, tag name, and content of nodes.",
+      "summaryEs": "El tipo, nombre de etiqueta y contenido de los nodos."
+    },
+    "dom-browser-dom-attributes-and-properties": {
+      "zh": "特性和属性（Attributes and properties）",
+      "en": "Attributes and properties",
+      "es": "Atributos y propiedades",
+      "summaryZh": "区分 HTML 特性和 DOM 属性，以及它们的关系。",
+      "summaryEn": "Distinguish HTML attributes and DOM properties, and how they relate.",
+      "summaryEs": "Distingue atributos HTML y propiedades DOM, y cómo se relacionan."
+    },
+    "dom-browser-modifying-document": {
+      "zh": "修改文档（document）",
+      "en": "Modifying the document",
+      "es": "Modificar el documento",
+      "summaryZh": "动态创建、插入和删除页面元素。",
+      "summaryEn": "Dynamically create, insert, and remove page elements.",
+      "summaryEs": "Crea, inserta y elimina dinámicamente elementos de la página."
+    },
+    "dom-browser-styles-and-classes": {
+      "zh": "样式和类",
+      "en": "Styles and classes",
+      "es": "Estilos y clases",
+      "summaryZh": "通过 className 和 style 修改元素的样式。",
+      "summaryEn": "Modify element styles via className and style.",
+      "summaryEs": "Modifica los estilos de los elementos mediante className y style."
+    },
+    "dom-browser-introduction-browser-events": {
+      "zh": "浏览器事件简介",
+      "en": "Introduction to browser events",
+      "es": "Introducción a los eventos del navegador",
+      "summaryZh": "用 addEventListener 响应用户操作。",
+      "summaryEn": "Respond to user actions with addEventListener.",
+      "summaryEs": "Responde a las acciones del usuario con addEventListener."
+    },
+    "dom-browser-bubbling-and-capturing": {
+      "zh": "冒泡和捕获",
+      "en": "Bubbling and capturing",
+      "es": "Burbujeo y captura",
+      "summaryZh": "理解事件在 DOM 中的冒泡和捕获传播顺序。",
+      "summaryEn": "Understand the bubbling and capturing propagation of events in the DOM.",
+      "summaryEs": "Comprende la propagación por burbujeo y captura de los eventos en el DOM."
+    },
+    "dom-browser-event-delegation": {
+      "zh": "事件委托",
+      "en": "Event delegation",
+      "es": "Delegación de eventos",
+      "summaryZh": "用事件委托为多个元素统一绑定处理逻辑。",
+      "summaryEn": "Bind one handler for many elements with event delegation.",
+      "summaryEs": "Vincula un solo manejador para muchos elementos con delegación de eventos."
+    },
+    "dom-browser-default-browser-action": {
+      "zh": "浏览器默认行为",
+      "en": "Browser default actions",
+      "es": "Acciones por defecto del navegador",
+      "summaryZh": "用 preventDefault 阻止浏览器的默认行为。",
+      "summaryEn": "Prevent browser default behavior with preventDefault.",
+      "summaryEs": "Evita el comportamiento por defecto del navegador con preventDefault."
+    },
+    "dom-browser-mouse-events-basics": {
+      "zh": "鼠标事件",
+      "en": "Mouse events",
+      "es": "Eventos de ratón",
+      "summaryZh": "处理 click、mouseover 等鼠标事件。",
+      "summaryEn": "Handle click, mouseover, and other mouse events.",
+      "summaryEs": "Maneja click, mouseover y otros eventos de ratón."
+    },
+    "dom-browser-keyboard-events": {
+      "zh": "键盘：keydown 和 keyup",
+      "en": "Keyboard: keydown and keyup",
+      "es": "Teclado: keydown y keyup",
+      "summaryZh": "响应用户的键盘按键操作。",
+      "summaryEn": "Respond to the user’s keyboard input.",
+      "summaryEs": "Responde a la entrada de teclado del usuario."
+    },
+    "dom-browser-form-elements": {
+      "zh": "表单属性和方法",
+      "en": "Form properties and methods",
+      "es": "Propiedades y métodos de formularios",
+      "summaryZh": "读取和操作表单控件的值。",
+      "summaryEn": "Read and manipulate the values of form controls.",
+      "summaryEs": "Lee y manipula los valores de los controles de formulario."
+    },
+    "dom-browser-focus-blur": {
+      "zh": "聚焦：focus/blur",
+      "en": "Focusing: focus/blur",
+      "es": "Enfoque: focus/blur",
+      "summaryZh": "处理元素获得和失去焦点的事件。",
+      "summaryEn": "Handle elements gaining and losing focus.",
+      "summaryEs": "Maneja cuando los elementos ganan y pierden el foco."
+    },
+    "dom-browser-events-change-input": {
+      "zh": "事件：change，input，cut，copy，paste",
+      "en": "Events: change, input, cut, copy, paste",
+      "es": "Eventos: change, input, cut, copy, paste",
+      "summaryZh": "监听表单值变化和剪贴板操作。",
+      "summaryEn": "Watch form value changes and clipboard operations.",
+      "summaryEs": "Observa cambios de valor de formularios y operaciones de portapapeles."
+    },
+    "dom-browser-forms-submit": {
+      "zh": "表单：事件和方法提交",
+      "en": "Forms: event and method submit",
+      "es": "Formularios: evento y método submit",
+      "summaryZh": "处理表单提交事件。",
+      "summaryEn": "Handle form submission events.",
+      "summaryEs": "Maneja los eventos de envío de formularios."
+    },
+    "dom-browser-onload-ondomcontentloaded": {
+      "zh": "页面生命周期：DOMContentLoaded，load，beforeunload，unload",
+      "en": "Page lifecycle: DOMContentLoaded, load, beforeunload, unload",
+      "es": "Ciclo de vida de la página: DOMContentLoaded, load, beforeunload, unload",
+      "summaryZh": "理解页面加载各阶段的生命周期事件。",
+      "summaryEn": "Understand the lifecycle events of page loading stages.",
+      "summaryEs": "Comprende los eventos del ciclo de vida de las etapas de carga de la página."
+    },
+    "dom-browser-script-async-defer": {
+      "zh": "脚本：async，defer",
+      "en": "Scripts: async, defer",
+      "es": "Scripts: async, defer",
+      "summaryZh": "用 async 和 defer 控制脚本的加载时机。",
+      "summaryEn": "Control when scripts load with async and defer.",
+      "summaryEs": "Controla cuándo se cargan los scripts con async y defer."
+    },
+    "network-storage-fetch": {
+      "zh": "Fetch",
+      "en": "Fetch",
+      "es": "Fetch",
+      "summaryZh": "用 fetch 发起网络请求获取数据。",
+      "summaryEn": "Make network requests to get data with fetch.",
+      "summaryEs": "Haz peticiones de red para obtener datos con fetch."
+    },
+    "network-storage-formdata": {
+      "zh": "FormData",
+      "en": "FormData",
+      "es": "FormData",
+      "summaryZh": "用 FormData 组织表单数据用于提交。",
+      "summaryEn": "Organize form data for submission with FormData.",
+      "summaryEs": "Organiza datos de formulario para envío con FormData."
+    },
+    "network-storage-fetch-abort": {
+      "zh": "Fetch：中止（Abort）",
+      "en": "Fetch: Abort",
+      "es": "Fetch: Abort",
+      "summaryZh": "用 AbortController 取消进行中的请求。",
+      "summaryEn": "Cancel in-progress requests with AbortController.",
+      "summaryEs": "Cancela peticiones en curso con AbortController."
+    },
+    "network-storage-fetch-crossorigin": {
+      "zh": "Fetch：跨源请求",
+      "en": "Fetch: Cross-Origin Requests",
+      "es": "Fetch: peticiones entre orígenes",
+      "summaryZh": "理解 CORS 跨源请求的限制和处理方式。",
+      "summaryEn": "Understand CORS cross-origin request restrictions and handling.",
+      "summaryEs": "Comprende las restricciones CORS de peticiones entre orígenes y su manejo."
+    },
+    "network-storage-url": {
+      "zh": "URL 对象",
+      "en": "URL objects",
+      "es": "Objetos URL",
+      "summaryZh": "用 URL 对象解析和构造网址。",
+      "summaryEn": "Parse and construct URLs with the URL object.",
+      "summaryEs": "Analiza y construye URLs con el objeto URL."
+    },
+    "network-storage-localstorage": {
+      "zh": "LocalStorage，sessionStorage",
+      "en": "LocalStorage, sessionStorage",
+      "es": "LocalStorage, sessionStorage",
+      "summaryZh": "用 Web Storage 在浏览器里保存数据。",
+      "summaryEn": "Save data in the browser with Web Storage.",
+      "summaryEs": "Guarda datos en el navegador con Web Storage."
+    },
+    "vue-basics-introduction": {
+      "zh": "简介",
+      "en": "Introduction",
+      "es": "Introducción",
+      "summaryZh": "了解 Vue 是什么、它的核心特点和适用场景。",
+      "summaryEn": "What Vue is, its core features, and when to use it.",
+      "summaryEs": "Qué es Vue, sus características principales y cuándo usarlo."
+    },
+    "vue-basics-quick-start": {
+      "zh": "快速上手",
+      "en": "Quick Start",
+      "es": "Inicio rápido",
+      "summaryZh": "用最快的方式创建一个 Vue 应用并运行起来。",
+      "summaryEn": "Create and run a Vue app in the fastest way.",
+      "summaryEs": "Crea y ejecuta una aplicación Vue de la forma más rápida."
+    },
+    "vue-basics-tutorial": {
+      "zh": "互动教程（官方，边学边写）",
+      "en": "Interactive tutorial (official, learn by doing)",
+      "es": "Tutorial interactivo (oficial, aprende haciendo)",
+      "summaryZh": "在官方互动教程里一步步动手学 Vue。",
+      "summaryEn": "Learn Vue step by step in the official interactive tutorial.",
+      "summaryEs": "Aprende Vue paso a paso en el tutorial interactivo oficial."
+    },
+    "vue-basics-application": {
+      "zh": "创建一个应用",
+      "en": "Creating an Application",
+      "es": "Crear una aplicación",
+      "summaryZh": "理解 Vue 应用的创建和挂载过程。",
+      "summaryEn": "Understand how a Vue app is created and mounted.",
+      "summaryEs": "Comprende cómo se crea y monta una aplicación Vue."
+    },
+    "vue-basics-template-syntax": {
+      "zh": "模板语法",
+      "en": "Template Syntax",
+      "es": "Sintaxis de plantillas",
+      "summaryZh": "掌握插值和指令等模板语法。",
+      "summaryEn": "Master interpolation and directives in templates.",
+      "summaryEs": "Domina la interpolación y las directivas en las plantillas."
+    },
+    "vue-basics-reactivity-fundamentals": {
+      "zh": "响应式基础",
+      "en": "Reactivity Fundamentals",
+      "es": "Fundamentos de reactividad",
+      "summaryZh": "理解 ref 和 reactive 如何让数据驱动视图。",
+      "summaryEn": "Understand how ref and reactive drive the view from data.",
+      "summaryEs": "Comprende cómo ref y reactive hacen que los datos impulsen la vista."
+    },
+    "vue-basics-computed": {
+      "zh": "计算属性",
+      "en": "Computed Properties",
+      "es": "Propiedades calculadas",
+      "summaryZh": "用 computed 派生依赖其它数据的值。",
+      "summaryEn": "Derive values from other data with computed.",
+      "summaryEs": "Deriva valores de otros datos con computed."
+    },
+    "vue-basics-class-and-style": {
+      "zh": "类与样式绑定",
+      "en": "Class and Style Bindings",
+      "es": "Vinculación de clase y estilo",
+      "summaryZh": "动态绑定元素的 class 和 style。",
+      "summaryEn": "Dynamically bind an element’s class and style.",
+      "summaryEs": "Vincula dinámicamente la clase y el estilo de un elemento."
+    },
+    "vue-basics-conditional": {
+      "zh": "条件渲染",
+      "en": "Conditional Rendering",
+      "es": "Renderizado condicional",
+      "summaryZh": "用 v-if 和 v-show 控制元素的显示。",
+      "summaryEn": "Control element visibility with v-if and v-show.",
+      "summaryEs": "Controla la visibilidad de los elementos con v-if y v-show."
+    },
+    "vue-basics-list": {
+      "zh": "列表渲染",
+      "en": "List Rendering",
+      "es": "Renderizado de listas",
+      "summaryZh": "用 v-for 渲染列表。",
+      "summaryEn": "Render lists with v-for.",
+      "summaryEs": "Renderiza listas con v-for."
+    },
+    "vue-basics-event-handling": {
+      "zh": "事件处理",
+      "en": "Event Handling",
+      "es": "Manejo de eventos",
+      "summaryZh": "用 v-on 监听和响应用户事件。",
+      "summaryEn": "Listen and respond to user events with v-on.",
+      "summaryEs": "Escucha y responde a eventos del usuario con v-on."
+    },
+    "vue-basics-forms": {
+      "zh": "表单输入绑定",
+      "en": "Form Input Bindings",
+      "es": "Vinculación de entradas de formulario",
+      "summaryZh": "用 v-model 双向绑定表单输入。",
+      "summaryEn": "Bind form inputs two-way with v-model.",
+      "summaryEs": "Vincula entradas de formulario en ambos sentidos con v-model."
+    },
+    "vue-basics-watchers": {
+      "zh": "侦听器",
+      "en": "Watchers",
+      "es": "Observadores",
+      "summaryZh": "用 watch 响应数据变化执行副作用。",
+      "summaryEn": "Respond to data changes with watch.",
+      "summaryEs": "Responde a cambios de datos con watch."
+    },
+    "vue-basics-template-refs": {
+      "zh": "模板引用",
+      "en": "Template Refs",
+      "es": "Referencias de plantilla",
+      "summaryZh": "用 ref 直接访问模板中的 DOM 元素。",
+      "summaryEn": "Access DOM elements in templates directly with ref.",
+      "summaryEs": "Accede directamente a elementos DOM de las plantillas con ref."
+    },
+    "vue-basics-component-basics": {
+      "zh": "组件基础",
+      "en": "Components Basics",
+      "es": "Fundamentos de componentes",
+      "summaryZh": "理解组件化思想，学会定义和使用组件。",
+      "summaryEn": "Understand components and how to define and use them.",
+      "summaryEs": "Comprende los componentes y cómo definirlos y usarlos."
+    },
+    "vue-basics-lifecycle": {
+      "zh": "生命周期",
+      "en": "Lifecycle Hooks",
+      "es": "Hooks del ciclo de vida",
+      "summaryZh": "了解组件从创建到销毁的生命周期钩子。",
+      "summaryEn": "The lifecycle hooks from creation to destruction of a component.",
+      "summaryEs": "Los hooks del ciclo de vida desde la creación hasta la destrucción de un componente."
+    },
+    "vue-components-registration": {
+      "zh": "注册",
+      "en": "Component Registration",
+      "es": "Registro de componentes",
+      "summaryZh": "学会全局和局部注册组件。",
+      "summaryEn": "Register components globally and locally.",
+      "summaryEs": "Registra componentes de forma global y local."
+    },
+    "vue-components-props": {
+      "zh": "Props",
+      "en": "Props",
+      "es": "Props",
+      "summaryZh": "用 props 让父组件向子组件传递数据。",
+      "summaryEn": "Pass data from parent to child with props.",
+      "summaryEs": "Pasa datos del padre al hijo con props."
+    },
+    "vue-components-events": {
+      "zh": "事件",
+      "en": "Events",
+      "es": "Eventos",
+      "summaryZh": "用 emit 让子组件向父组件发送事件。",
+      "summaryEn": "Send events from child to parent with emit.",
+      "summaryEs": "Envía eventos del hijo al padre con emit."
+    },
+    "vue-components-v-model": {
+      "zh": "组件 v-model",
+      "en": "Component v-model",
+      "es": "v-model en componentes",
+      "summaryZh": "在自定义组件上实现 v-model 双向绑定。",
+      "summaryEn": "Implement two-way binding on a custom component with v-model.",
+      "summaryEs": "Implementa vinculación bidireccional en un componente personalizado con v-model."
+    },
+    "vue-components-attrs": {
+      "zh": "透传 Attributes",
+      "en": "Fallthrough Attributes",
+      "es": "Atributos heredados",
+      "summaryZh": "理解未被声明的属性如何透传给子组件。",
+      "summaryEn": "Understand how undeclared attributes fall through to child components.",
+      "summaryEs": "Comprende cómo los atributos no declarados se heredan a los componentes hijos."
+    },
+    "vue-components-slots": {
+      "zh": "插槽",
+      "en": "Slots",
+      "es": "Slots",
+      "summaryZh": "用插槽让父组件自定义子组件的内容。",
+      "summaryEn": "Let parents customize child content with slots.",
+      "summaryEs": "Permite que los padres personalicen el contenido hijo con slots."
+    },
+    "vue-components-provide-inject": {
+      "zh": "依赖注入",
+      "en": "Provide / Inject",
+      "es": "Provide / Inject",
+      "summaryZh": "用 provide/inject 跨层级传递数据。",
+      "summaryEn": "Pass data across levels with provide/inject.",
+      "summaryEs": "Pasa datos entre niveles con provide/inject."
+    },
+    "vue-components-async": {
+      "zh": "异步组件",
+      "en": "Async Components",
+      "es": "Componentes asíncronos",
+      "summaryZh": "用 defineAsyncComponent 按需加载组件。",
+      "summaryEn": "Load components on demand with defineAsyncComponent.",
+      "summaryEs": "Carga componentes bajo demanda con defineAsyncComponent."
+    },
+    "vue-components-composables": {
+      "zh": "组合式函数",
+      "en": "Composables",
+      "es": "Composables",
+      "summaryZh": "用组合式函数封装可复用的逻辑。",
+      "summaryEn": "Encapsulate reusable logic with composables.",
+      "summaryEs": "Encapsula lógica reutilizable con composables."
+    },
+    "vue-tooling-sfc": {
+      "zh": "单文件组件",
+      "en": "Single-File Components",
+      "es": "Componentes de un solo archivo",
+      "summaryZh": "了解 .vue 单文件组件的结构和工具链支持。",
+      "summaryEn": "The structure and tooling of .vue single-file components.",
+      "summaryEs": "La estructura y las herramientas de los componentes de un solo archivo .vue."
+    },
+    "vue-tooling-tooling": {
+      "zh": "工具链",
+      "en": "Tooling",
+      "es": "Herramientas",
+      "summaryZh": "了解 Vite、Volar 等 Vue 开发工具。",
+      "summaryEn": "Vite, Volar, and other Vue development tools.",
+      "summaryEs": "Vite, Volar y otras herramientas de desarrollo de Vue."
+    },
+    "vue-tooling-routing": {
+      "zh": "路由",
+      "en": "Routing",
+      "es": "Enrutamiento",
+      "summaryZh": "了解用 Vue Router 实现多页面导航。",
+      "summaryEn": "Multi-page navigation with Vue Router.",
+      "summaryEs": "Navegación entre páginas con Vue Router."
+    },
+    "vue-tooling-state-management": {
+      "zh": "状态管理",
+      "en": "State Management",
+      "es": "Gestión de estado",
+      "summaryZh": "了解用 Pinia 等管理跨组件共享的状态。",
+      "summaryEn": "Manage shared state across components with Pinia and more.",
+      "summaryEs": "Gestiona estado compartido entre componentes con Pinia y más."
+    },
+    "vue-tooling-testing": {
+      "zh": "测试",
+      "en": "Testing",
+      "es": "Pruebas",
+      "summaryZh": "了解 Vue 应用的测试方案和工具。",
+      "summaryEn": "Testing approaches and tools for Vue apps.",
+      "summaryEs": "Enfoques y herramientas de prueba para aplicaciones Vue."
+    },
+    "vue-tooling-production-deployment": {
+      "zh": "生产部署",
+      "en": "Production Deployment",
+      "es": "Despliegue en producción",
+      "summaryZh": "了解生产环境部署的注意事项。",
+      "summaryEn": "Things to keep in mind when deploying to production.",
+      "summaryEs": "Cosas a tener en cuenta al desplegar en producción."
+    }
+  }
+}
