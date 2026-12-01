@@ -14,6 +14,25 @@ function numericPrefix(dirname) {
   return match ? parseInt(match[1], 10) : Infinity
 }
 
+// 获取上游 HEAD commit SHA（失败返回 null）
+async function getHeadSha() {
+  try {
+    const head = await fetchJson(REPO_SHA_URL)
+    return head.sha || null
+  } catch {
+    return null
+  }
+}
+
+// 读取中文信息（失败返回空对象）
+async function getZhInfo(dirname) {
+  try {
+    return yamlLoad(await fetchText(`${RAW_BASE}/questions/${dirname}/info.zh-CN.yml`))
+  } catch {
+    return {}
+  }
+}
+
 export async function generateVueExercises() {
   // 1. 枚举 questions 目录下所有 info.yml，推导目录名
   const tree = await fetchJson(TREES_URL)
@@ -24,26 +43,13 @@ export async function generateVueExercises() {
   }
 
   // 2. 获取上游 SHA
-  let sha = null
-  try {
-    const head = await fetchJson(REPO_SHA_URL)
-    sha = head.sha || null
-  } catch {
-    sha = null
-  }
+  const sha = await getHeadSha()
 
   // 3. 逐个目录读取 info.yml + info.zh-CN.yml
   const exercises = []
   for (const dirname of [...dirnames].sort((a, b) => numericPrefix(a) - numericPrefix(b))) {
     const infoYml = yamlLoad(await fetchText(`${RAW_BASE}/questions/${dirname}/info.yml`))
-    let zhInfo = {}
-    try {
-      zhInfo = yamlLoad(
-        await fetchText(`${RAW_BASE}/questions/${dirname}/info.zh-CN.yml`),
-      )
-    } catch {
-      zhInfo = {}
-    }
+    const zhInfo = await getZhInfo(dirname)
 
     // 中文标题优先，英文兜底
     const title = zhInfo.title || infoYml.title || dirname

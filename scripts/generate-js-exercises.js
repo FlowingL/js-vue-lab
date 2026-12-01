@@ -9,17 +9,21 @@ import {
 const CONFIG_URL = 'https://raw.githubusercontent.com/exercism/javascript/main/config.json'
 const REPO_SHA_URL = 'https://api.github.com/repos/exercism/javascript/commits/main'
 
+// 获取上游 HEAD commit SHA（失败返回 null）
+async function getHeadSha() {
+  try {
+    const head = await fetchJson(REPO_SHA_URL)
+    return head.sha || null
+  } catch {
+    return null
+  }
+}
+
 export async function generateJsExercises() {
   const config = await fetchJson(CONFIG_URL)
 
   // 获取上游 HEAD commit SHA（用于溯源）
-  let sha = null
-  try {
-    const head = await fetchJson(REPO_SHA_URL)
-    sha = head.sha || null
-  } catch {
-    sha = null
-  }
+  const sha = await getHeadSha()
 
   const exercises = []
   const { concept = [], practice = [] } = config.exercises || {}
