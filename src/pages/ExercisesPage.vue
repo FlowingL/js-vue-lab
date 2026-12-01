@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ExerciseGroup from '@/components/exercises/ExerciseGroup.vue'
 import { useExerciseProgress } from '@/composables/useExerciseProgress'
@@ -10,6 +11,7 @@ import exercisesVue from '@/data/exercises-vue.json'
 import judgeExercises from '@/data/judge-exercises.json'
 
 const router = useRouter()
+const { t } = useI18n()
 
 const { totalCount, completedCount, overallProgress, exportJson, importJson } =
   useExerciseProgress()
@@ -65,7 +67,7 @@ function handleExport() {
 
 // 导入进度
 const importInput = ref(null)
-const importMessage = ref('')
+const importState = ref(null)
 
 function triggerImport() {
   importInput.value.click()
@@ -77,10 +79,9 @@ async function handleImportFile(event) {
   try {
     const text = await file.text()
     const result = importJson(text)
-    importMessage.value =
-      `已导入 ${result.imported} 条进度` + (result.skipped > 0 ? `，跳过 ${result.skipped} 条未知条目` : '')
+    importState.value = { kind: 'ok', imported: result.imported, skipped: result.skipped }
   } catch (err) {
-    importMessage.value = `导入失败：${err.message}`
+    importState.value = { kind: 'error', code: err.code || 'progress.invalidJson' }
   } finally {
     event.target.value = ''
   }
@@ -90,21 +91,19 @@ async function handleImportFile(event) {
 <template>
   <div class="container-wide">
     <header class="exercises__header">
-      <h1>练习题</h1>
-      <p class="exercises__desc">
-        按知识点整理的练习题。题目来自开源题库，点击「去做题」会跳转到原题（新标签页），完成后回来标记进度。
-      </p>
+      <h1>{{ t('exercises.title') }}</h1>
+      <p class="exercises__desc">{{ t('exercises.desc') }}</p>
 
       <div class="exercises__progress">
         <ProgressBar
           :value="overallProgress"
-          :label="`已完成 ${completedCount} / ${totalCount} 题`"
+          :label="t('exercises.doneExercises', totalCount, { completed: completedCount, total: totalCount })"
         />
       </div>
 
       <div class="exercises__io">
-        <button type="button" class="btn" @click="handleExport">导出进度</button>
-        <button type="button" class="btn" @click="triggerImport">导入进度</button>
+        <button type="button" class="btn" @click="handleExport">{{ t('exercises.export') }}</button>
+        <button type="button" class="btn" @click="triggerImport">{{ t('exercises.import') }}</button>
         <input
           ref="importInput"
           type="file"
@@ -112,16 +111,22 @@ async function handleImportFile(event) {
           class="exercises__file-input"
           @change="handleImportFile"
         />
-        <span v-if="importMessage" class="exercises__io-message">{{ importMessage }}</span>
+        <span v-if="importState?.kind === 'ok'" class="exercises__io-message">
+          {{ t('exercises.imported', importState.imported, { n: importState.imported }) }}
+          <template v-if="importState.skipped > 0">
+            {{ t('exercises.skipped', importState.skipped, { n: importState.skipped }) }}
+          </template>
+        </span>
+        <span v-else-if="importState?.kind === 'error'" class="exercises__io-message">
+          {{ t('exercises.importFailed', { msg: t(importState.code) }) }}
+        </span>
       </div>
     </header>
 
     <!-- 站内判题专区（原型：3 道入门题） -->
     <section class="judge-zone">
-      <h2>站内做题（不离开网站）</h2>
-      <p class="judge-zone__desc">
-        下面几道题可以直接在网站里写代码并看到每个测试是否通过，无需跳转到 Exercism。
-      </p>
+      <h2>{{ t('exercises.judgeZoneTitle') }}</h2>
+      <p class="judge-zone__desc">{{ t('exercises.judgeZoneDesc') }}</p>
       <div class="judge-zone__cards">
         <button
           v-for="ex in judgeable"
@@ -131,13 +136,13 @@ async function handleImportFile(event) {
           @click="openJudge(ex.slug)"
         >
           <span class="judge-card__name">{{ ex.name }}</span>
-          <span class="judge-card__cta">站内做题 →</span>
+          <span class="judge-card__cta">{{ t('exercises.judgeCta') }}</span>
         </button>
       </div>
     </section>
 
     <section class="exercises__track">
-      <h2>JavaScript 题库 · Exercism</h2>
+      <h2>{{ t('exercises.trackJs') }}</h2>
       <ExerciseGroup
         v-for="group in jsGroups"
         :key="'js-' + group.key"
@@ -147,7 +152,7 @@ async function handleImportFile(event) {
     </section>
 
     <section class="exercises__track">
-      <h2>Vue 题库 · vuejs-challenges</h2>
+      <h2>{{ t('exercises.trackVue') }}</h2>
       <ExerciseGroup
         v-for="group in vueGroups"
         :key="'vue-' + group.key"
@@ -158,7 +163,7 @@ async function handleImportFile(event) {
 
     <footer class="exercises__footer">
       <p>
-        题库来源：
+        {{ t('exercises.sourceNote', { js: 'Exercism JavaScript', vue: 'vuejs-challenges' }) }}
         <a
           :href="exercisesJs.source.url"
           target="_blank"
@@ -172,7 +177,7 @@ async function handleImportFile(event) {
           rel="noopener noreferrer"
           >MIT</a
         >
-        ）与
+        ）
         <a
           :href="exercisesVue.source.url"
           target="_blank"
@@ -186,7 +191,7 @@ async function handleImportFile(event) {
           rel="noopener noreferrer"
           >MIT</a
         >
-        ）。本项目只提供链接，不复制题目内容。
+        ）
       </p>
     </footer>
   </div>

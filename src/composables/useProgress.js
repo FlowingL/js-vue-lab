@@ -118,10 +118,10 @@ export function useProgress() {
     try {
       data = JSON.parse(text)
     } catch {
-      throw new Error('文件不是有效的 JSON')
+      throw Object.assign(new Error('progress.invalidJson'), { code: 'progress.invalidJson' })
     }
     if (!data || typeof data.completed !== 'object' || data.completed === null) {
-      throw new Error('文件格式不正确，缺少 completed 字段')
+      throw Object.assign(new Error('progress.badFormat'), { code: 'progress.badFormat' })
     }
 
     let imported = 0

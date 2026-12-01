@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import ModuleSection from '@/components/roadmap/ModuleSection.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import { useProgress } from '@/composables/useProgress'
@@ -8,6 +9,7 @@ import roadmap from '@/data/roadmap.json'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 
 const {
   totalCount,
@@ -63,7 +65,8 @@ function handleExport() {
 
 // 导入进度
 const importInput = ref(null)
-const importMessage = ref('')
+// 导入结果状态：{ kind: 'ok', imported, skipped } 或 { kind: 'error', code }
+const importState = ref(null)
 
 function triggerImport() {
   importInput.value.click()
@@ -75,10 +78,9 @@ async function handleImportFile(event) {
   try {
     const text = await file.text()
     const result = importJson(text)
-    importMessage.value = `已导入 ${result.imported} 条进度` +
-      (result.skipped > 0 ? `，跳过 ${result.skipped} 条未知条目` : '')
+    importState.value = { kind: 'ok', imported: result.imported, skipped: result.skipped }
   } catch (err) {
-    importMessage.value = `导入失败：${err.message}`
+    importState.value = { kind: 'error', code: err.code || 'progress.invalidJson' }
   } finally {
     event.target.value = ''
   }
@@ -88,21 +90,19 @@ async function handleImportFile(event) {
 <template>
   <div class="container-wide">
     <header class="roadmap__header">
-      <h1>学习路线</h1>
-      <p class="roadmap__desc">
-        按顺序学习 JavaScript 和 Vue 3。学完一节就「标记完成」，进度会自动保存在本机。
-      </p>
+      <h1>{{ t('roadmap.title') }}</h1>
+      <p class="roadmap__desc">{{ t('roadmap.desc') }}</p>
 
       <div class="roadmap__progress">
         <ProgressBar
           :value="overallProgress"
-          :label="`已完成 ${completedCount} / ${totalCount} 章`"
+          :label="t('roadmap.doneChapters', totalCount, { completed: completedCount, total: totalCount })"
         />
       </div>
 
       <div class="roadmap__io">
-        <button type="button" class="btn" @click="handleExport">导出进度</button>
-        <button type="button" class="btn" @click="triggerImport">导入进度</button>
+        <button type="button" class="btn" @click="handleExport">{{ t('roadmap.export') }}</button>
+        <button type="button" class="btn" @click="triggerImport">{{ t('roadmap.import') }}</button>
         <input
           ref="importInput"
           type="file"
@@ -110,7 +110,15 @@ async function handleImportFile(event) {
           class="roadmap__file-input"
           @change="handleImportFile"
         />
-        <span v-if="importMessage" class="roadmap__io-message">{{ importMessage }}</span>
+        <span v-if="importState?.kind === 'ok'" class="roadmap__io-message">
+          {{ t('roadmap.imported', importState.imported, { n: importState.imported }) }}
+          <template v-if="importState.skipped > 0">
+            {{ t('roadmap.skipped', importState.skipped, { n: importState.skipped }) }}
+          </template>
+        </span>
+        <span v-else-if="importState?.kind === 'error'" class="roadmap__io-message">
+          {{ t('roadmap.importFailed', { msg: t(importState.code) }) }}
+        </span>
       </div>
     </header>
 
