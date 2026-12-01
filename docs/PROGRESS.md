@@ -5,10 +5,10 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 6（原型开发完成，待用户在线验收）
+- 当前阶段：阶段 6（原型开发完成，用户在线验收进行中）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
-- 待用户处理的事项：无
+- 待用户处理的事项：在线验收 3 道判题题（hello-world、two-fer、resistor-color），并确认是否推广到更多题目
 
 ## 记录模板
 
@@ -23,6 +23,17 @@
 ```
 
 ## 记录
+
+### 2026-12-01 · 阶段 6 收尾修复与体验改进（工具：WorkBuddy）
+- 完成了：修复判题沙箱「解答段函数声明泄漏全局、与测试段 const 解构重复声明冲突」导致测试不执行的 bug（解答段包进 IIFE）；练习题页顶部新增醒目的「站内做题」专区（3 道原型题直接列卡片，解决题目藏在折叠分组里难找的问题）；判题失败时醒目展示「期望值 vs 实际值」（新增 serializeValue 序列化，字符串加引号、对象/数组 JSON 化、undefined/NaN/Infinity 专门处理）；控制台输出默认展开、每次运行前清空旧输出。
+- 怎么验证的：`npm run lint`、`npm run test`（140 个用例通过）、`npm run build` 全部通过；用 jsdom 完整模拟判题沙箱验证「写对→通过 1、写错→失败 1 且正确回传期望值/实际值」；serializeValue 新增 9 个单元测试。
+- 遗留问题：3 题原型仍需用户在线最终确认；确认后改 judge-exercises.json 白名单即可推广到更多题。
+- 偏离计划的地方及原因：无。
+- 下一步：用户在线验收 3 题后，决定是否推广到更多题目（本计划最后一个阶段）。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git commit -m "feat: 练习题页顶部新增站内判题专区"`：提交判题入口专区。
+  - `git commit -m "fix: 判题沙箱解答段包 IIFE，避免函数声明与测试解构冲突"`：提交关键 bug 修复。
+  - `git commit -m "feat: 判题失败时醒目展示期望值/实际值，控制台默认展开"`：提交输出展示改进。
 
 ### 2026-12-01 · 阶段 6：站内直接判题（工具：WorkBuddy）
 - 完成了：先做 3 道入门题原型（hello-world、two-fer、resistor-color，覆盖命名函数导出、箭头 const 导出、多导出、嵌套 describe、xtest 跳过、toEqual 深比较）；运行时从 GitHub 抓取题目说明/起始代码/测试文件（raw + jsDelivr 兜底，不复制进仓库）；实现 ESM 转译器（acorn 剥 export/import 挂到 __sol 命名空间，绕开沙箱 opaque origin 的 ESM CORS 限制）；实现迷你 Jest shim（describe/test/it/xtest/expect + toBe/toEqual/toBeTruthy/toThrow 等匹配器）；判题沙箱三段行号映射；判题页（题目说明 markdown 渲染 + Monaco 编辑器 + 测试结果列表 + 控制台输出）；练习题页白名单内题目加「站内做题」入口。
