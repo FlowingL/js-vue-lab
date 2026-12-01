@@ -1,17 +1,20 @@
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useTheme } from '@/composables/useTheme'
+import LangSwitcher from '@/components/LangSwitcher.vue'
 
+const { t } = useI18n()
 const { theme, toggleTheme } = useTheme()
 
-// 导航项：path 对应 router 配置，label 是显示文字
+// 导航项：path 对应 router 配置，labelKey 是语言包里的 key
 const navItems = [
-  { path: '/', label: '首页' },
-  { path: '/roadmap', label: '学习路线' },
-  { path: '/js-playground', label: 'JS 练习场' },
-  { path: '/vue-playground', label: 'Vue 练习场' },
-  { path: '/exercises', label: '练习题' },
-  { path: '/about', label: '关于' },
+  { path: '/', labelKey: 'nav.home' },
+  { path: '/roadmap', labelKey: 'nav.roadmap' },
+  { path: '/js-playground', labelKey: 'nav.jsPlayground' },
+  { path: '/vue-playground', labelKey: 'nav.vuePlayground' },
+  { path: '/exercises', labelKey: 'nav.exercises' },
+  { path: '/about', labelKey: 'nav.about' },
 ]
 
 // 窄屏下控制导航是否展开
@@ -28,7 +31,7 @@ const menuOpen = ref(false)
         class="menu-toggle"
         type="button"
         :aria-expanded="menuOpen"
-        aria-label="打开或收起导航菜单"
+        :aria-label="t('nav.menuLabel')"
         @click="menuOpen = !menuOpen"
       >
         <span class="menu-toggle__line" :class="{ 'is-open': menuOpen }"></span>
@@ -36,7 +39,7 @@ const menuOpen = ref(false)
         <span class="menu-toggle__line" :class="{ 'is-open': menuOpen }"></span>
       </button>
 
-      <nav class="nav" :class="{ 'nav--open': menuOpen }" aria-label="主导航">
+      <nav class="nav" :class="{ 'nav--open': menuOpen }" :aria-label="t('nav.mainLabel')">
         <RouterLink
           v-for="item in navItems"
           :key="item.path"
@@ -44,17 +47,19 @@ const menuOpen = ref(false)
           class="nav__link"
           @click="menuOpen = false"
         >
-          {{ item.label }}
+          {{ t(item.labelKey) }}
         </RouterLink>
 
         <button
           class="theme-toggle"
           type="button"
-          :aria-label="theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'"
+          :aria-label="theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')"
           @click="toggleTheme"
         >
           <span aria-hidden="true">{{ theme === 'dark' ? '☀' : '☾' }}</span>
         </button>
+
+        <LangSwitcher />
       </nav>
     </div>
   </header>
