@@ -5,11 +5,10 @@
 
 ## 当前状态
 
-- 当前阶段：阶段 6（原型开发完成，用户在线验收进行中）
+- 当前阶段：阶段 7（开发完成，待用户在线验收）
 - 仓库地址：https://github.com/FlowingL/js-vue-lab （公开仓库）
 - 在线地址：https://flowingl.github.io/js-vue-lab/
-- 待用户处理的事项：在线验收 3 道判题题（hello-world、two-fer、resistor-color），并确认是否推广到更多题目
-- 已规划待做：阶段 7 多语言支持（中/英/西班牙语，vue-i18n，仅界面 UI 文字，跟随浏览器语言）
+- 待用户处理的事项：在线验收阶段 7 多语言切换（中/英/西班牙语），以及阶段 6 判题（hello-world、two-fer、resistor-color）尚未完成的在线验收
 
 ## 记录模板
 
@@ -24,6 +23,20 @@
 ```
 
 ## 记录
+
+### 2026-12-01 · 阶段 7：多语言支持（工具：WorkBuddy）
+- 完成了：引入 vue-i18n@11（composition 模式 legacy:false），新增 src/i18n/（index.js 创建实例 + getInitialLocale 语言记忆、useLocale.js 单例 composable、locales/zh/en/es 三个语言包）；顶部导航新增语言切换下拉菜单（LangSwitcher，母语名显示）；语言记忆：用户手动选择后写 localStorage 永久记住，仅首次访问才跟随浏览器语言，无法匹配回退 zh；把 7 类错误的 description 从 errors.json 抽到语言包（matchError 改为返回 id + mdnSlug，新增 buildMdnUrl 按语言拼 MDN 链接）；MATCHER_HINTS、进度导入报错文案等非组件文案改为「返回 key + 展示层 t()」；批量替换 17 个页面/组件的硬编码中文为 t()（含复数、命名插值）；index.html 新增语言防闪烁内联脚本；动态更新 document.title/meta description。
+- 怎么验证的：`npm run lint`、`npm run test`（155 个用例通过）、`npm run build` 全部通过；新增 messages.spec（三语 key 集合完全一致、英/西单复数、回退）和 useLocale.spec（语言记忆、跟随浏览器、回退、setLocale 持久化 + 更新 <html lang>/title）。
+- 遗留问题：学习数据（章节标题/简介、题目说明、默认示例代码、来源书名）按约定不翻译；MDN 链接按 zh-CN/en-US/es 切换（西语就是 es 而非 es-ES）。
+- 偏离计划的地方及原因：无实质偏离；vue-i18n v11 已移除 tc()，复数统一用 t(key, count, {named}) 实现。
+- 下一步：用户在线验收三种语言切换后，阶段 7 收尾；之后可回到阶段 6 判题的在线验收和推广。
+- 本次用到的 Git 命令（附一句话解释）：
+  - `git commit -m "chore: 引入 vue-i18n 并搭建 i18n 基础设施"`：提交依赖与 i18n 骨架。
+  - `git commit -m "feat: 顶部导航新增语言切换器（记住上次选择）"`：提交语言切换器。
+  - `git commit -m "refactor: 错误说明与 matcher 提示抽到语言包"`：提交 errors 拆分。
+  - `git commit -m "feat: 进度导入导出报错文案国际化"`：提交进度报错文案。
+  - `git commit -m "feat: 批量国际化各页面和组件界面文案"`：提交 17 个页面/组件文案替换。
+  - `git commit -m "test: 语言包完整性、复数与语言记忆测试"`：提交 i18n 测试。
 
 ### 2026-12-01 · 阶段 6 收尾修复与体验改进（工具：WorkBuddy）
 - 完成了：修复判题沙箱「解答段函数声明泄漏全局、与测试段 const 解构重复声明冲突」导致测试不执行的 bug（解答段包进 IIFE）；练习题页顶部新增醒目的「站内做题」专区（3 道原型题直接列卡片，解决题目藏在折叠分组里难找的问题）；判题失败时醒目展示「期望值 vs 实际值」（新增 serializeValue 序列化，字符串加引号、对象/数组 JSON 化、undefined/NaN/Infinity 专门处理）；控制台输出默认展开、每次运行前清空旧输出。
