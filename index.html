@@ -20,6 +20,20 @@
         }
       })()
     </script>
+    <script>
+      // 在页面渲染前读取本地保存的语言，避免 <html lang> 闪烁
+      ;(function () {
+        try {
+          var loc = localStorage.getItem('js-vue-lab-locale')
+          var langMap = { zh: 'zh-CN', en: 'en', es: 'es' }
+          if (langMap[loc]) {
+            document.documentElement.lang = langMap[loc]
+          }
+        } catch (e) {
+          // localStorage 不可用（如隐私模式）时忽略
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
