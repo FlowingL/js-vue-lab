@@ -1,0 +1,135 @@
+<script setup>
+defineProps({
+  summary: { type: Object, default: null },
+  results: { type: Array, default: () => [] },
+  hintFor: { type: Function, required: true },
+})
+</script>
+
+<template>
+  <div class="results">
+    <!-- 汇总 -->
+    <div v-if="summary" class="results__summary">
+      <span class="results__stat results__stat--pass">✓ 通过 {{ summary.passed }}</span>
+      <span class="results__stat results__stat--fail">✗ 失败 {{ summary.failed }}</span>
+      <span v-if="summary.skipped" class="results__stat results__stat--skip">
+        - 跳过 {{ summary.skipped }}
+      </span>
+    </div>
+
+    <div v-if="results.length === 0 && !summary" class="results__empty">
+      点击「运行」查看测试结果。
+    </div>
+
+    <!-- 每条结果 -->
+    <div
+      v-for="(result, i) in results"
+      :key="i"
+      class="result"
+      :class="`result--${result.status}`"
+    >
+      <div class="result__head">
+        <span class="result__icon">
+          {{ result.status === 'pass' ? '✓' : result.status === 'fail' ? '✗' : '-' }}
+        </span>
+        <span class="result__name">{{ result.name }}</span>
+      </div>
+
+      <div v-if="result.status === 'fail'" class="result__detail">
+        <p class="result__message">{{ result.message }}</p>
+        <p v-if="hintFor(result)" class="result__hint">{{ hintFor(result) }}</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.results {
+  padding: 0.75rem;
+}
+
+.results__summary {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.results__stat {
+  font-weight: 600;
+}
+
+.results__stat--pass {
+  color: #2e7d32;
+}
+
+.results__stat--fail {
+  color: #d9534f;
+}
+
+.results__stat--skip {
+  color: var(--color-text-secondary);
+}
+
+.results__empty {
+  color: var(--color-text-secondary);
+}
+
+.result {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.result:last-child {
+  border-bottom: none;
+}
+
+.result__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result__icon {
+  width: 1.25rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.result--pass .result__icon {
+  color: #2e7d32;
+}
+
+.result--fail .result__icon {
+  color: #d9534f;
+}
+
+.result--skip .result__icon {
+  color: var(--color-text-secondary);
+}
+
+.result__name {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.result__detail {
+  margin-left: 1.75rem;
+  margin-top: 0.25rem;
+}
+
+.result__message {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  font-size: 0.85rem;
+  color: #d9534f;
+  margin: 0 0 0.25rem;
+  word-break: break-word;
+}
+
+.result__hint {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  margin: 0;
+}
+</style>

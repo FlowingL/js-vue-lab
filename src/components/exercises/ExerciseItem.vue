@@ -1,11 +1,18 @@
 <script setup>
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { useExerciseProgress } from '@/composables/useExerciseProgress'
+import { isJudgeable } from '@/composables/useJudge'
 
 const props = defineProps({
   exercise: { type: Object, required: true },
 })
 
+const router = useRouter()
 const { isDone, toggle } = useExerciseProgress()
+
+// 是否可站内判题（JS 题且在白名单）
+const canJudge = computed(() => props.exercise.type === 'js' && isJudgeable(props.exercise.slug))
 
 // Vue 难度中文映射
 const VUE_DIFFICULTY_CN = {
@@ -32,6 +39,11 @@ function displayTitle() {
   }
   return props.exercise.name
 }
+
+// 站内做题
+function openJudge() {
+  router.push(`/judge/${props.exercise.slug}`)
+}
 </script>
 
 <template>
@@ -41,6 +53,9 @@ function displayTitle() {
       <span v-if="difficultyText()" class="exercise__difficulty">{{ difficultyText() }}</span>
     </div>
     <div class="exercise__actions">
+      <button v-if="canJudge" type="button" class="exercise__judge" @click="openJudge">
+        站内做题
+      </button>
       <a
         class="exercise__link"
         :href="exercise.url"
@@ -106,6 +121,22 @@ function displayTitle() {
   align-items: center;
   gap: 0.6rem;
   flex-shrink: 0;
+}
+
+.exercise__judge {
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.exercise__judge:hover {
+  background-color: var(--color-accent);
+  color: #fff;
 }
 
 .exercise__link {

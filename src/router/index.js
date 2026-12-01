@@ -28,6 +28,11 @@ const routes = [
     component: () => import('@/pages/ExercisesPage.vue'),
   },
   {
+    path: '/judge/:slug',
+    name: 'judge',
+    component: () => import('@/pages/JudgePage.vue'),
+  },
+  {
     path: '/about',
     name: 'about',
     component: () => import('@/pages/AboutPage.vue'),

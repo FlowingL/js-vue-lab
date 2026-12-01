@@ -1,0 +1,10 @@
+{
+  "track": "exercism/javascript",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/exercism/javascript/blob/main/LICENSE",
+  "exercises": [
+    { "slug": "hello-world", "name": "Hello World" },
+    { "slug": "two-fer", "name": "Two Fer" },
+    { "slug": "resistor-color", "name": "Resistor Color" }
+  ]
+}
