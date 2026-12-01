@@ -30,6 +30,16 @@ describe('buildJudgeSandboxHtml 拼装', () => {
     const lines = html.split('\n')
     expect(lines[testStartLine - 1]).toBe('testLine1')
   })
+
+  it('解答段包在 IIFE 里，避免函数声明泄漏到全局', () => {
+    const { html } = buildJudgeSandboxHtml({
+      solutionCode: 'function hello() {}',
+      testCode: 'test("x", () => {});',
+    })
+    // 解答段应被 (function(){ ... })() 包裹
+    const solutionScript = html.match(/<script>\n\(function\(\)\{\nfunction hello\(\) \{\}\n\}\)\(\);\n<\/script>/)
+    expect(solutionScript).toBeTruthy()
+  })
 })
 
 describe('toJudgeLine 行号映射', () => {

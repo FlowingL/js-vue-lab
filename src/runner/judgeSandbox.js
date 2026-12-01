@@ -11,11 +11,16 @@ import { PRELUDE } from './sandbox.js'
 import { buildTestShim } from './testShim.js'
 
 // 生成判题沙箱 HTML
-// 入参 solutionCode/testCode 已经过转译（普通脚本，无 import/export）
+// 入参 solutionCode/testCode 已经过转译（普通脚本，无 import/export）。
+// 注意：解答段包进 IIFE，避免转译后的函数/const 声明泄漏到全局，
+// 与测试段的 `const { x } = __sol` 解构产生「重复声明」冲突。
 export function buildJudgeSandboxHtml({ solutionCode, testCode }) {
   const prelude = PRELUDE.join('\n')
   const shim = buildTestShim()
   const runner = buildRunner()
+
+  // 解答段包 IIFE（(function(){ 占一行，行号偏移 +1）
+  const wrappedSolution = '(function(){\n' + solutionCode + '\n})();'
 
   // 逐段拼接，精确计算每段起始行。
   // 用「记录每段 script 标签前已占用的行数」来定位代码首行。
@@ -25,8 +30,8 @@ export function buildJudgeSandboxHtml({ solutionCode, testCode }) {
 
   // 此时 before 以 '\n' 结尾，下一行是 <script> 标签
   const solutionScriptLine = before.split('\n').length // <script> 标签所在行
-  const solutionStartLine = solutionScriptLine + 1 // 代码在 <script>\n 之后
-  before += '<script>\n' + solutionCode + '\n</script>\n'
+  const solutionStartLine = solutionScriptLine + 2 // 代码在 <script>\n + (function(){ 之后
+  before += '<script>\n' + wrappedSolution + '\n</script>\n'
 
   const testScriptLine = before.split('\n').length
   const testStartLine = testScriptLine + 1
