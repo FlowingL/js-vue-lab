@@ -1,0 +1,505 @@
+{
+  "source": {
+    "repo": "webfansplz/vuejs-challenges",
+    "url": "https://github.com/webfansplz/vuejs-challenges",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/webfansplz/vuejs-challenges/blob/main/LICENSE",
+    "sha": "da691e4d25cc76a3433fde743a80d12a735ad1fe"
+  },
+  "generatedAt": "2026-12-01T14:50:26.295Z",
+  "exercises": [
+    {
+      "id": "vue-1-hello-word",
+      "type": "vue",
+      "slug": "1-hello-word",
+      "title": "你好 !",
+      "titleEn": "Hello World",
+      "difficulty": "warm",
+      "tags": [],
+      "chapterIds": [
+        "vue-basics-introduction"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/1-hello-word/README.zh-CN.md"
+    },
+    {
+      "id": "vue-2-ref-family",
+      "type": "vue",
+      "slug": "2-ref-family",
+      "title": "ref 全家桶",
+      "titleEn": "ref family",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Reactivity:Core"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/2-ref-family/README.zh-CN.md"
+    },
+    {
+      "id": "vue-3-losing-reactivity",
+      "type": "vue",
+      "slug": "3-losing-reactivity",
+      "title": "响应性丟失",
+      "titleEn": "losing-reactivity",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Reactivity:Utilities"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/3-losing-reactivity/README.zh-CN.md"
+    },
+    {
+      "id": "vue-4-writable-computed",
+      "type": "vue",
+      "slug": "4-writable-computed",
+      "title": "可写的计算属性",
+      "titleEn": "writable-computed",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Reactivity:Core"
+      ],
+      "chapterIds": [
+        "vue-basics-computed"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/4-writable-computed/README.zh-CN.md"
+    },
+    {
+      "id": "vue-5-watch-family",
+      "type": "vue",
+      "slug": "5-watch-family",
+      "title": "watch 全家桶",
+      "titleEn": "watch family",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Reactivity:Core"
+      ],
+      "chapterIds": [
+        "vue-basics-watchers"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/5-watch-family/README.zh-CN.md"
+    },
+    {
+      "id": "vue-6-shallow-ref",
+      "type": "vue",
+      "slug": "6-shallow-ref",
+      "title": "浅层 ref",
+      "titleEn": "shallow ref",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Reactivity:Advanced"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/6-shallow-ref/README.zh-CN.md"
+    },
+    {
+      "id": "vue-7-raw-api",
+      "type": "vue",
+      "slug": "7-raw-api",
+      "title": "原始值 API",
+      "titleEn": "Raw API",
+      "difficulty": "medium",
+      "tags": [
+        "Reactivity:Advanced"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/7-raw-api/README.zh-CN.md"
+    },
+    {
+      "id": "vue-8-effect-scope",
+      "type": "vue",
+      "slug": "8-effect-scope",
+      "title": "Effect作用域 API",
+      "titleEn": "effectScope API",
+      "difficulty": "medium",
+      "tags": [
+        "Composition API,Reactivity:Advanced"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/8-effect-scope/README.zh-CN.md"
+    },
+    {
+      "id": "vue-9-dependency-injection",
+      "type": "vue",
+      "slug": "9-dependency-injection",
+      "title": "依赖注入",
+      "titleEn": "Dependency Injection",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API"
+      ],
+      "chapterIds": [
+        "vue-components-provide-inject"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/9-dependency-injection/README.zh-CN.md"
+    },
+    {
+      "id": "vue-10-lifecycle",
+      "type": "vue",
+      "slug": "10-lifecycle",
+      "title": "生命周期钩子",
+      "titleEn": "Lifecycle Hooks",
+      "difficulty": "easy",
+      "tags": [
+        "Composition API,Lifecycle"
+      ],
+      "chapterIds": [
+        "vue-basics-lifecycle"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/10-lifecycle/README.zh-CN.md"
+    },
+    {
+      "id": "vue-11-next-dom-update",
+      "type": "vue",
+      "slug": "11-next-dom-update",
+      "title": "下一次DOM更新",
+      "titleEn": "Next DOM update flush",
+      "difficulty": "easy",
+      "tags": [
+        "Global API:General"
+      ],
+      "chapterIds": [
+        "vue-basics-lifecycle"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/11-next-dom-update/README.zh-CN.md"
+    },
+    {
+      "id": "vue-12-optimize-perf-directive",
+      "type": "vue",
+      "slug": "12-optimize-perf-directive",
+      "title": "优化性能的指令",
+      "titleEn": "Optimize performance directive",
+      "difficulty": "medium",
+      "tags": [
+        "Directives,Built-ins"
+      ],
+      "chapterIds": [
+        "vue-basics-conditional"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/12-optimize-perf-directive/README.zh-CN.md"
+    },
+    {
+      "id": "vue-13-dom-portal",
+      "type": "vue",
+      "slug": "13-dom-portal",
+      "title": "DOM传送门",
+      "titleEn": "DOM Portal",
+      "difficulty": "easy",
+      "tags": [
+        "Components,Built-ins"
+      ],
+      "chapterIds": [
+        "vue-components-slots"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/13-dom-portal/README.zh-CN.md"
+    },
+    {
+      "id": "vue-14-dynamic-css-values",
+      "type": "vue",
+      "slug": "14-dynamic-css-values",
+      "title": "动态CSS",
+      "titleEn": "Dynamic css values",
+      "difficulty": "easy",
+      "tags": [
+        "CSS Features"
+      ],
+      "chapterIds": [
+        "vue-basics-class-and-style"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/14-dynamic-css-values/README.zh-CN.md"
+    },
+    {
+      "id": "vue-15-useToggle",
+      "type": "vue",
+      "slug": "15-useToggle",
+      "title": "切换器",
+      "titleEn": "useToggle",
+      "difficulty": "medium",
+      "tags": [
+        "Composable Function"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/15-useToggle/README.zh-CN.md"
+    },
+    {
+      "id": "vue-16-until",
+      "type": "vue",
+      "slug": "16-until",
+      "title": "until",
+      "titleEn": "until",
+      "difficulty": "medium",
+      "tags": [
+        "Utility Function"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/16-until/README.zh-CN.md"
+    },
+    {
+      "id": "vue-17-useCounter",
+      "type": "vue",
+      "slug": "17-useCounter",
+      "title": "计数器",
+      "titleEn": "useCounter",
+      "difficulty": "medium",
+      "tags": [
+        "Composable Function"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/17-useCounter/README.zh-CN.md"
+    },
+    {
+      "id": "vue-18-useLocalStorage",
+      "type": "vue",
+      "slug": "18-useLocalStorage",
+      "title": "实现本地存储函数",
+      "titleEn": "useLocalStorage",
+      "difficulty": "medium",
+      "tags": [
+        "Composable Function"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/18-useLocalStorage/README.zh-CN.md"
+    },
+    {
+      "id": "vue-19-v-focus",
+      "type": "vue",
+      "slug": "19-v-focus",
+      "title": "切换焦点指令",
+      "titleEn": "v-focus",
+      "difficulty": "medium",
+      "tags": [
+        "Directives"
+      ],
+      "chapterIds": [
+        "vue-basics-template-refs"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/19-v-focus/README.zh-CN.md"
+    },
+    {
+      "id": "vue-20-v-debounce-click",
+      "type": "vue",
+      "slug": "20-v-debounce-click",
+      "title": "防抖点击指令",
+      "titleEn": "v-debounce-click",
+      "difficulty": "medium",
+      "tags": [
+        "Directives"
+      ],
+      "chapterIds": [
+        "vue-basics-event-handling"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/20-v-debounce-click/README.zh-CN.md"
+    },
+    {
+      "id": "vue-21-functional-component",
+      "type": "vue",
+      "slug": "21-functional-component",
+      "title": "函数式组件",
+      "titleEn": "functional component",
+      "difficulty": "medium",
+      "tags": [
+        "Components"
+      ],
+      "chapterIds": [
+        "vue-components-async"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/21-functional-component/README.zh-CN.md"
+    },
+    {
+      "id": "vue-22-custom-element",
+      "type": "vue",
+      "slug": "22-custom-element",
+      "title": "自定义元素",
+      "titleEn": "custom element",
+      "difficulty": "hard",
+      "tags": [
+        "Web Components"
+      ],
+      "chapterIds": [
+        "vue-components-registration"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/22-custom-element/README.zh-CN.md"
+    },
+    {
+      "id": "vue-23-custom-ref",
+      "type": "vue",
+      "slug": "23-custom-ref",
+      "title": "自定义ref",
+      "titleEn": "custom ref",
+      "difficulty": "hard",
+      "tags": [
+        "Composition API,Reactivity:Advanced"
+      ],
+      "chapterIds": [
+        "vue-basics-reactivity-fundamentals"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/23-custom-ref/README.zh-CN.md"
+    },
+    {
+      "id": "vue-24-v-active-style",
+      "type": "vue",
+      "slug": "24-v-active-style",
+      "title": "激活的样式-指令",
+      "titleEn": "v-active-style",
+      "difficulty": "hard",
+      "tags": [
+        "Directives"
+      ],
+      "chapterIds": [
+        "vue-basics-class-and-style"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/24-v-active-style/README.zh-CN.md"
+    },
+    {
+      "id": "vue-25-useMouse",
+      "type": "vue",
+      "slug": "25-useMouse",
+      "title": "鼠标坐标",
+      "titleEn": "useMouse",
+      "difficulty": "medium",
+      "tags": [
+        "Composable Function"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/25-useMouse/README.zh-CN.md"
+    },
+    {
+      "id": "vue-26-v-model",
+      "type": "vue",
+      "slug": "26-v-model",
+      "title": "实现简易版`v-model`指令",
+      "titleEn": "v-model",
+      "difficulty": "hard",
+      "tags": [
+        "Directives"
+      ],
+      "chapterIds": [
+        "vue-components-v-model"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/26-v-model/README.zh-CN.md"
+    },
+    {
+      "id": "vue-27-global-css",
+      "type": "vue",
+      "slug": "27-global-css",
+      "title": "全局CSS",
+      "titleEn": "Global CSS",
+      "difficulty": "medium",
+      "tags": [
+        "CSS Features"
+      ],
+      "chapterIds": [
+        "vue-tooling-sfc"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/27-global-css/README.zh-CN.md"
+    },
+    {
+      "id": "vue-208-tree-component",
+      "type": "vue",
+      "slug": "208-tree-component",
+      "title": "树组件",
+      "titleEn": "Tree Component",
+      "difficulty": "hard",
+      "tags": [
+        "Components"
+      ],
+      "chapterIds": [
+        "vue-components-slots"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/208-tree-component/README.zh-CN.md"
+    },
+    {
+      "id": "vue-218-h-render-function",
+      "type": "vue",
+      "slug": "218-h-render-function",
+      "title": "渲染函数[h()]",
+      "titleEn": "render function[h()]",
+      "difficulty": "medium",
+      "tags": [
+        "Components"
+      ],
+      "chapterIds": [
+        "vue-tooling-sfc"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/218-h-render-function/README.zh-CN.md"
+    },
+    {
+      "id": "vue-232-key-modifiers",
+      "type": "vue",
+      "slug": "232-key-modifiers",
+      "title": "按键修饰符",
+      "titleEn": "Key Modifiers",
+      "difficulty": "medium",
+      "tags": [
+        "Event Handling"
+      ],
+      "chapterIds": [
+        "vue-basics-event-handling"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/232-key-modifiers/README.zh-CN.md"
+    },
+    {
+      "id": "vue-243-prevent-event-propagation",
+      "type": "vue",
+      "slug": "243-prevent-event-propagation",
+      "title": "阻止事件冒泡",
+      "titleEn": "prevent event propagation",
+      "difficulty": "easy",
+      "tags": [
+        "Event Handling"
+      ],
+      "chapterIds": [
+        "vue-basics-event-handling"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/243-prevent-event-propagation/README.zh-CN.md"
+    },
+    {
+      "id": "vue-305-capitalize",
+      "type": "vue",
+      "slug": "305-capitalize",
+      "title": "大写",
+      "titleEn": "Capitalize",
+      "difficulty": "easy",
+      "tags": [
+        "Directives"
+      ],
+      "chapterIds": [
+        "vue-components-composables"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/305-capitalize/README.zh-CN.md"
+    },
+    {
+      "id": "vue-323-prop-validation",
+      "type": "vue",
+      "slug": "323-prop-validation",
+      "title": "Prop验证",
+      "titleEn": "Prop Validation",
+      "difficulty": "easy",
+      "tags": [
+        "Components"
+      ],
+      "chapterIds": [
+        "vue-components-props"
+      ],
+      "url": "https://github.com/webfansplz/vuejs-challenges/blob/main/questions/323-prop-validation/README.zh-CN.md"
+    }
+  ]
+}

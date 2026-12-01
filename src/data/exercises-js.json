@@ -1,0 +1,2571 @@
+{
+  "source": {
+    "repo": "exercism/javascript",
+    "url": "https://github.com/exercism/javascript",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/exercism/javascript/blob/main/LICENSE",
+    "sha": "e9f371a689e9393d0903b944da8a2d3deb4a7841"
+  },
+  "generatedAt": "2026-12-01T14:50:08.267Z",
+  "exercises": [
+    {
+      "id": "js-acronym",
+      "type": "practice",
+      "slug": "acronym",
+      "name": "Acronym",
+      "concepts": [
+        "loops",
+        "regular_expressions",
+        "strings",
+        "transforming"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/acronym"
+    },
+    {
+      "id": "js-affine-cipher",
+      "type": "practice",
+      "slug": "affine-cipher",
+      "name": "Affine Cipher",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "filtering",
+        "math"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/affine-cipher"
+    },
+    {
+      "id": "js-all-your-base",
+      "type": "practice",
+      "slug": "all-your-base",
+      "name": "All Your Base",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "math",
+        "parsing"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/all-your-base"
+    },
+    {
+      "id": "js-allergies",
+      "type": "practice",
+      "slug": "allergies",
+      "name": "Allergies",
+      "concepts": [
+        "arrays",
+        "bitwise_operations",
+        "conditionals",
+        "loops"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/allergies"
+    },
+    {
+      "id": "js-alphametics",
+      "type": "practice",
+      "slug": "alphametics",
+      "name": "Alphametics",
+      "concepts": [
+        "algorithms",
+        "games"
+      ],
+      "difficulty": 7,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/alphametics"
+    },
+    {
+      "id": "js-amusement-park",
+      "type": "concept",
+      "slug": "amusement-park",
+      "name": "Amusement Park",
+      "concepts": [
+        "null-undefined"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-types"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/amusement-park"
+    },
+    {
+      "id": "js-anagram",
+      "type": "practice",
+      "slug": "anagram",
+      "name": "Anagram",
+      "concepts": [
+        "filtering",
+        "strings"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/anagram"
+    },
+    {
+      "id": "js-annalyns-infiltration",
+      "type": "concept",
+      "slug": "annalyns-infiltration",
+      "name": "Annalyn's Infiltration",
+      "concepts": [
+        "booleans"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-types"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/annalyns-infiltration"
+    },
+    {
+      "id": "js-appointment-time",
+      "type": "concept",
+      "slug": "appointment-time",
+      "name": "Appointment Time",
+      "concepts": [
+        "dates"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-date"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/appointment-time"
+    },
+    {
+      "id": "js-armstrong-numbers",
+      "type": "practice",
+      "slug": "armstrong-numbers",
+      "name": "Armstrong Numbers",
+      "concepts": [
+        "algorithms",
+        "math"
+      ],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/armstrong-numbers"
+    },
+    {
+      "id": "js-atbash-cipher",
+      "type": "practice",
+      "slug": "atbash-cipher",
+      "name": "Atbash Cipher",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "loops",
+        "regular_expressions",
+        "text_formatting"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/atbash-cipher"
+    },
+    {
+      "id": "js-bank-account",
+      "type": "practice",
+      "slug": "bank-account",
+      "name": "Bank Account",
+      "concepts": [
+        "classes",
+        "conditionals"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "classes-errors-class",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/bank-account"
+    },
+    {
+      "id": "js-binary-search",
+      "type": "practice",
+      "slug": "binary-search",
+      "name": "Binary Search",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "loops",
+        "recursion"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/binary-search"
+    },
+    {
+      "id": "js-binary-search-tree",
+      "type": "practice",
+      "slug": "binary-search-tree",
+      "name": "Binary Search Tree",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "recursion"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/binary-search-tree"
+    },
+    {
+      "id": "js-bird-watcher",
+      "type": "concept",
+      "slug": "bird-watcher",
+      "name": "Bird Watcher",
+      "concepts": [
+        "increment-decrement",
+        "for-loops"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-operators",
+        "js-basics-while-for"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/bird-watcher"
+    },
+    {
+      "id": "js-bob",
+      "type": "practice",
+      "slug": "bob",
+      "name": "Bob",
+      "concepts": [
+        "conditionals",
+        "pattern_recognition",
+        "polymorphism",
+        "regular_expressions",
+        "strings"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/bob"
+    },
+    {
+      "id": "js-book-store",
+      "type": "practice",
+      "slug": "book-store",
+      "name": "Book Store",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "lists",
+        "sorting"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/book-store"
+    },
+    {
+      "id": "js-bottle-song",
+      "type": "practice",
+      "slug": "bottle-song",
+      "name": "Bottle Song",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "strings"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/bottle-song"
+    },
+    {
+      "id": "js-bowling",
+      "type": "practice",
+      "slug": "bowling",
+      "name": "Bowling",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "games",
+        "parsing",
+        "text_formatting"
+      ],
+      "difficulty": 8,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/bowling"
+    },
+    {
+      "id": "js-camicia",
+      "type": "practice",
+      "slug": "camicia",
+      "name": "Camicia",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/camicia"
+    },
+    {
+      "id": "js-captains-log",
+      "type": "concept",
+      "slug": "captains-log",
+      "name": "Captain's Log",
+      "concepts": [
+        "randomness"
+      ],
+      "difficulty": null,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/captains-log"
+    },
+    {
+      "id": "js-change",
+      "type": "practice",
+      "slug": "change",
+      "name": "Change",
+      "concepts": [
+        "algorithms",
+        "performance",
+        "searching"
+      ],
+      "difficulty": 8,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/change"
+    },
+    {
+      "id": "js-circular-buffer",
+      "type": "practice",
+      "slug": "circular-buffer",
+      "name": "Circular Buffer",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "data_structures",
+        "loops",
+        "exception_handling",
+        "lists"
+      ],
+      "difficulty": 8,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/circular-buffer"
+    },
+    {
+      "id": "js-clock",
+      "type": "practice",
+      "slug": "clock",
+      "name": "Clock",
+      "concepts": [
+        "dates",
+        "globalization",
+        "time"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "data-types-date"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/clock"
+    },
+    {
+      "id": "js-collatz-conjecture",
+      "type": "practice",
+      "slug": "collatz-conjecture",
+      "name": "Collatz Conjecture",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "math",
+        "recursion"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/collatz-conjecture"
+    },
+    {
+      "id": "js-complex-numbers",
+      "type": "practice",
+      "slug": "complex-numbers",
+      "name": "Complex Numbers",
+      "concepts": [
+        "math"
+      ],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/complex-numbers"
+    },
+    {
+      "id": "js-connect",
+      "type": "practice",
+      "slug": "connect",
+      "name": "Connect",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "games",
+        "maps",
+        "parsing"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/connect"
+    },
+    {
+      "id": "js-coordinate-transformation",
+      "type": "concept",
+      "slug": "coordinate-transformation",
+      "name": "Coordinate Transformation",
+      "concepts": [
+        "closures"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "functions-closure"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/coordinate-transformation"
+    },
+    {
+      "id": "js-crypto-square",
+      "type": "practice",
+      "slug": "crypto-square",
+      "name": "Crypto Square",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "loops",
+        "regular_expressions",
+        "sorting",
+        "text_formatting",
+        "transforming"
+      ],
+      "difficulty": 9,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/crypto-square"
+    },
+    {
+      "id": "js-custom-set",
+      "type": "practice",
+      "slug": "custom-set",
+      "name": "Custom Set",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "data_structures",
+        "loops",
+        "equality",
+        "lists",
+        "recursion",
+        "sets"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "functions-recursion",
+        "data-types-map-set"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/custom-set"
+    },
+    {
+      "id": "js-custom-signs",
+      "type": "concept",
+      "slug": "custom-signs",
+      "name": "Custom Signs",
+      "concepts": [
+        "conditionals-ternary",
+        "template-strings"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/custom-signs"
+    },
+    {
+      "id": "js-darts",
+      "type": "practice",
+      "slug": "darts",
+      "name": "Darts",
+      "concepts": [],
+      "difficulty": 3,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/darts"
+    },
+    {
+      "id": "js-diamond",
+      "type": "practice",
+      "slug": "diamond",
+      "name": "Diamond",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "games",
+        "parsing",
+        "text_formatting"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/diamond"
+    },
+    {
+      "id": "js-difference-of-squares",
+      "type": "practice",
+      "slug": "difference-of-squares",
+      "name": "Difference of Squares",
+      "concepts": [
+        "algorithms",
+        "loops",
+        "integers",
+        "math"
+      ],
+      "difficulty": 3,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/difference-of-squares"
+    },
+    {
+      "id": "js-diffie-hellman",
+      "type": "practice",
+      "slug": "diffie-hellman",
+      "name": "Diffie-Hellman",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "math"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/diffie-hellman"
+    },
+    {
+      "id": "js-dnd-character",
+      "type": "practice",
+      "slug": "dnd-character",
+      "name": "D&D Character",
+      "concepts": [
+        "classes",
+        "randomness"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "classes-errors-class"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/dnd-character"
+    },
+    {
+      "id": "js-dominoes",
+      "type": "practice",
+      "slug": "dominoes",
+      "name": "Dominoes",
+      "concepts": [
+        "graph_theory"
+      ],
+      "difficulty": 6,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/dominoes"
+    },
+    {
+      "id": "js-eliuds-eggs",
+      "type": "practice",
+      "slug": "eliuds-eggs",
+      "name": "Eliud's Eggs",
+      "concepts": [],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/eliuds-eggs"
+    },
+    {
+      "id": "js-elyses-analytic-enchantments",
+      "type": "concept",
+      "slug": "elyses-analytic-enchantments",
+      "name": "Elyses Analytic Enchantments",
+      "concepts": [
+        "arrow-functions",
+        "array-analysis"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-arrow-functions-basics",
+        "data-types-array-methods"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/elyses-analytic-enchantments"
+    },
+    {
+      "id": "js-elyses-destructured-enchantments",
+      "type": "concept",
+      "slug": "elyses-destructured-enchantments",
+      "name": "Elyses Destructured Enchantments",
+      "concepts": [
+        "array-destructuring",
+        "object-destructuring"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-destructuring-assignment"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/elyses-destructured-enchantments"
+    },
+    {
+      "id": "js-elyses-enchantments",
+      "type": "concept",
+      "slug": "elyses-enchantments",
+      "name": "Elyses Enchantments",
+      "concepts": [
+        "arrays"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/elyses-enchantments"
+    },
+    {
+      "id": "js-elyses-looping-enchantments",
+      "type": "concept",
+      "slug": "elyses-looping-enchantments",
+      "name": "Elyses Looping Enchantments",
+      "concepts": [
+        "array-loops"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-iterable"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/elyses-looping-enchantments"
+    },
+    {
+      "id": "js-elyses-transformative-enchantments",
+      "type": "concept",
+      "slug": "elyses-transformative-enchantments",
+      "name": "Elyses Transformative Enchantments",
+      "concepts": [
+        "array-transformations"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-array-methods"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/elyses-transformative-enchantments"
+    },
+    {
+      "id": "js-error-handling",
+      "type": "practice",
+      "slug": "error-handling",
+      "name": "Error Handling",
+      "concepts": [],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/error-handling"
+    },
+    {
+      "id": "js-etl",
+      "type": "practice",
+      "slug": "etl",
+      "name": "ETL",
+      "concepts": [
+        "loops",
+        "integers",
+        "maps",
+        "transforming"
+      ],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/etl"
+    },
+    {
+      "id": "js-factory-sensors",
+      "type": "concept",
+      "slug": "factory-sensors",
+      "name": "Factory Sensors",
+      "concepts": [
+        "errors",
+        "inheritance"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "classes-errors-try-catch",
+        "classes-errors-class-inheritance"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/factory-sensors"
+    },
+    {
+      "id": "js-flatten-array",
+      "type": "practice",
+      "slug": "flatten-array",
+      "name": "Flatten Array",
+      "concepts": [
+        "arrays",
+        "recursion"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "data-types-array",
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/flatten-array"
+    },
+    {
+      "id": "js-flower-field",
+      "type": "practice",
+      "slug": "flower-field",
+      "name": "Flower Field",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "games"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/flower-field"
+    },
+    {
+      "id": "js-food-chain",
+      "type": "practice",
+      "slug": "food-chain",
+      "name": "Food Chain",
+      "concepts": [
+        "algorithms",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/food-chain"
+    },
+    {
+      "id": "js-forth",
+      "type": "practice",
+      "slug": "forth",
+      "name": "Forth",
+      "concepts": [
+        "domain_specific_languages",
+        "parsing",
+        "stacks"
+      ],
+      "difficulty": 8,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/forth"
+    },
+    {
+      "id": "js-freelancer-rates",
+      "type": "concept",
+      "slug": "freelancer-rates",
+      "name": "Freelancer Rates",
+      "concepts": [
+        "numbers",
+        "arithmetic-operators"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-number",
+        "js-basics-operators"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/freelancer-rates"
+    },
+    {
+      "id": "js-fruit-picker",
+      "type": "concept",
+      "slug": "fruit-picker",
+      "name": "Fruit Picker",
+      "concepts": [
+        "callbacks"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "async-modules-callbacks"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/fruit-picker"
+    },
+    {
+      "id": "js-game-of-life",
+      "type": "practice",
+      "slug": "game-of-life",
+      "name": "Conway's Game of Life",
+      "concepts": [],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/game-of-life"
+    },
+    {
+      "id": "js-gigasecond",
+      "type": "practice",
+      "slug": "gigasecond",
+      "name": "Gigasecond",
+      "concepts": [
+        "time"
+      ],
+      "difficulty": 1,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/gigasecond"
+    },
+    {
+      "id": "js-go-counting",
+      "type": "practice",
+      "slug": "go-counting",
+      "name": "Go Counting",
+      "concepts": [
+        "algorithms",
+        "logic"
+      ],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/go-counting"
+    },
+    {
+      "id": "js-grade-school",
+      "type": "practice",
+      "slug": "grade-school",
+      "name": "Grade School",
+      "concepts": [
+        "arrays",
+        "maps",
+        "sorting"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/grade-school"
+    },
+    {
+      "id": "js-grains",
+      "type": "practice",
+      "slug": "grains",
+      "name": "Grains",
+      "concepts": [
+        "loops",
+        "integers"
+      ],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/grains"
+    },
+    {
+      "id": "js-grep",
+      "type": "practice",
+      "slug": "grep",
+      "name": "Grep",
+      "concepts": [
+        "files",
+        "searching",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/grep"
+    },
+    {
+      "id": "js-hamming",
+      "type": "practice",
+      "slug": "hamming",
+      "name": "Hamming",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "equality",
+        "strings"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/hamming"
+    },
+    {
+      "id": "js-hello-world",
+      "type": "practice",
+      "slug": "hello-world",
+      "name": "Hello World",
+      "concepts": [
+        "conditionals",
+        "optional_values",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/hello-world"
+    },
+    {
+      "id": "js-high-score-board",
+      "type": "concept",
+      "slug": "high-score-board",
+      "name": "High Score Board",
+      "concepts": [
+        "objects"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "objects-object"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/high-score-board"
+    },
+    {
+      "id": "js-high-scores",
+      "type": "practice",
+      "slug": "high-scores",
+      "name": "High Scores",
+      "concepts": [
+        "arrays"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/high-scores"
+    },
+    {
+      "id": "js-house",
+      "type": "practice",
+      "slug": "house",
+      "name": "House",
+      "concepts": [],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/house"
+    },
+    {
+      "id": "js-isbn-verifier",
+      "type": "practice",
+      "slug": "isbn-verifier",
+      "name": "ISBN Verifier",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "pattern_recognition",
+        "regular_expressions"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/isbn-verifier"
+    },
+    {
+      "id": "js-isogram",
+      "type": "practice",
+      "slug": "isogram",
+      "name": "Isogram",
+      "concepts": [
+        "filtering",
+        "strings"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/isogram"
+    },
+    {
+      "id": "js-killer-sudoku-helper",
+      "type": "practice",
+      "slug": "killer-sudoku-helper",
+      "name": "Killer Sudoku Helper",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/killer-sudoku-helper"
+    },
+    {
+      "id": "js-kindergarten-garden",
+      "type": "practice",
+      "slug": "kindergarten-garden",
+      "name": "Kindergarten Garden",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/kindergarten-garden"
+    },
+    {
+      "id": "js-knapsack",
+      "type": "practice",
+      "slug": "knapsack",
+      "name": "Knapsack",
+      "concepts": [
+        "algorithms",
+        "logic"
+      ],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/knapsack"
+    },
+    {
+      "id": "js-largest-series-product",
+      "type": "practice",
+      "slug": "largest-series-product",
+      "name": "Largest Series Product",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "math",
+        "regular_expressions",
+        "strings"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/largest-series-product"
+    },
+    {
+      "id": "js-lasagna",
+      "type": "concept",
+      "slug": "lasagna",
+      "name": "Lucian's Luscious Lasagna",
+      "concepts": [
+        "basics"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-intro"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/lasagna"
+    },
+    {
+      "id": "js-lasagna-master",
+      "type": "concept",
+      "slug": "lasagna-master",
+      "name": "Lasagna Master",
+      "concepts": [
+        "functions"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-function-basics"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/lasagna-master"
+    },
+    {
+      "id": "js-leap",
+      "type": "practice",
+      "slug": "leap",
+      "name": "Leap",
+      "concepts": [
+        "booleans",
+        "integers",
+        "logic"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "js-basics-types"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/leap"
+    },
+    {
+      "id": "js-ledger",
+      "type": "practice",
+      "slug": "ledger",
+      "name": "Ledger",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/ledger"
+    },
+    {
+      "id": "js-lens-person",
+      "type": "practice",
+      "slug": "lens-person",
+      "name": "Lens Person",
+      "concepts": [
+        "lens",
+        "classes",
+        "callbacks"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "classes-errors-class",
+        "async-modules-callbacks"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/lens-person"
+    },
+    {
+      "id": "js-line-up",
+      "type": "practice",
+      "slug": "line-up",
+      "name": "Line Up",
+      "concepts": [
+        "numbers",
+        "strings"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "data-types-number",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/line-up"
+    },
+    {
+      "id": "js-linked-list",
+      "type": "practice",
+      "slug": "linked-list",
+      "name": "Linked List",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "data_structures",
+        "loops",
+        "lists",
+        "optional_values"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/linked-list"
+    },
+    {
+      "id": "js-list-ops",
+      "type": "practice",
+      "slug": "list-ops",
+      "name": "List Ops",
+      "concepts": [
+        "data_structures",
+        "loops",
+        "lists",
+        "recursion"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/list-ops"
+    },
+    {
+      "id": "js-lucky-numbers",
+      "type": "concept",
+      "slug": "lucky-numbers",
+      "name": "Lucky Numbers",
+      "concepts": [
+        "type-conversion"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-type-conversions"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/lucky-numbers"
+    },
+    {
+      "id": "js-luhn",
+      "type": "practice",
+      "slug": "luhn",
+      "name": "Luhn",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "integers",
+        "strings"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/luhn"
+    },
+    {
+      "id": "js-markdown",
+      "type": "practice",
+      "slug": "markdown",
+      "name": "Markdown",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/markdown"
+    },
+    {
+      "id": "js-matching-brackets",
+      "type": "practice",
+      "slug": "matching-brackets",
+      "name": "Matching Brackets",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "parsing",
+        "strings"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/matching-brackets"
+    },
+    {
+      "id": "js-matrix",
+      "type": "practice",
+      "slug": "matrix",
+      "name": "Matrix",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "matrices",
+        "text_formatting"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/matrix"
+    },
+    {
+      "id": "js-meetup",
+      "type": "practice",
+      "slug": "meetup",
+      "name": "Meetup",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "dates",
+        "equality",
+        "exception_handling",
+        "time"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-date"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/meetup"
+    },
+    {
+      "id": "js-micro-blog",
+      "type": "practice",
+      "slug": "micro-blog",
+      "name": "Micro Blog",
+      "concepts": [],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/micro-blog"
+    },
+    {
+      "id": "js-mixed-juices",
+      "type": "concept",
+      "slug": "mixed-juices",
+      "name": "Mixed Juices",
+      "concepts": [
+        "while-loops",
+        "conditionals-switch"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-while-for",
+        "js-basics-switch"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/mixed-juices"
+    },
+    {
+      "id": "js-nth-prime",
+      "type": "practice",
+      "slug": "nth-prime",
+      "name": "Nth Prime",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "math"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/nth-prime"
+    },
+    {
+      "id": "js-nucleotide-count",
+      "type": "practice",
+      "slug": "nucleotide-count",
+      "name": "Nucleotide Count",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/nucleotide-count"
+    },
+    {
+      "id": "js-ocr-numbers",
+      "type": "practice",
+      "slug": "ocr-numbers",
+      "name": "OCR Numbers",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "equality",
+        "exception_handling",
+        "integers",
+        "parsing",
+        "text_formatting"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/ocr-numbers"
+    },
+    {
+      "id": "js-ozans-playlist",
+      "type": "concept",
+      "slug": "ozans-playlist",
+      "name": "Ozan's Playlist",
+      "concepts": [
+        "sets"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-map-set"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/ozans-playlist"
+    },
+    {
+      "id": "js-palindrome-products",
+      "type": "practice",
+      "slug": "palindrome-products",
+      "name": "Palindrome Products",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "math"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/palindrome-products"
+    },
+    {
+      "id": "js-pangram",
+      "type": "practice",
+      "slug": "pangram",
+      "name": "Pangram",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "lists",
+        "maps",
+        "searching",
+        "strings"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/pangram"
+    },
+    {
+      "id": "js-parallel-letter-frequency",
+      "type": "practice",
+      "slug": "parallel-letter-frequency",
+      "name": "Parallel Letter Frequency",
+      "concepts": [],
+      "difficulty": 7,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/parallel-letter-frequency"
+    },
+    {
+      "id": "js-pascals-triangle",
+      "type": "practice",
+      "slug": "pascals-triangle",
+      "name": "Pascal's Triangle",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "math",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/pascals-triangle"
+    },
+    {
+      "id": "js-perfect-numbers",
+      "type": "practice",
+      "slug": "perfect-numbers",
+      "name": "Perfect Numbers",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "integers",
+        "math"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/perfect-numbers"
+    },
+    {
+      "id": "js-phone-number",
+      "type": "practice",
+      "slug": "phone-number",
+      "name": "Phone Number",
+      "concepts": [
+        "parsing",
+        "transforming"
+      ],
+      "difficulty": 3,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/phone-number"
+    },
+    {
+      "id": "js-pig-latin",
+      "type": "practice",
+      "slug": "pig-latin",
+      "name": "Pig Latin",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "games",
+        "regular_expressions",
+        "strings",
+        "transforming"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/pig-latin"
+    },
+    {
+      "id": "js-pizza-order",
+      "type": "concept",
+      "slug": "pizza-order",
+      "name": "Pizza Order",
+      "concepts": [
+        "recursion"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/pizza-order"
+    },
+    {
+      "id": "js-poetry-club-door-policy",
+      "type": "concept",
+      "slug": "poetry-club-door-policy",
+      "name": "Poetry Club Door Policy",
+      "concepts": [
+        "strings"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/poetry-club-door-policy"
+    },
+    {
+      "id": "js-poker",
+      "type": "practice",
+      "slug": "poker",
+      "name": "Poker",
+      "concepts": [],
+      "difficulty": 7,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/poker"
+    },
+    {
+      "id": "js-prime-factors",
+      "type": "practice",
+      "slug": "prime-factors",
+      "name": "Prime Factors",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "integers",
+        "math"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/prime-factors"
+    },
+    {
+      "id": "js-prism",
+      "type": "practice",
+      "slug": "prism",
+      "name": "Prism",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/prism"
+    },
+    {
+      "id": "js-promises",
+      "type": "practice",
+      "slug": "promises",
+      "name": "Promises",
+      "concepts": [
+        "promises",
+        "error_handling",
+        "higher_order_functions"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "async-modules-promise-basics"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/promises"
+    },
+    {
+      "id": "js-protein-translation",
+      "type": "practice",
+      "slug": "protein-translation",
+      "name": "Protein Translation",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "strings"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/protein-translation"
+    },
+    {
+      "id": "js-proverb",
+      "type": "practice",
+      "slug": "proverb",
+      "name": "Proverb",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "optional_values",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/proverb"
+    },
+    {
+      "id": "js-pythagorean-triplet",
+      "type": "practice",
+      "slug": "pythagorean-triplet",
+      "name": "Pythagorean Triplet",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "integers",
+        "math"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/pythagorean-triplet"
+    },
+    {
+      "id": "js-queen-attack",
+      "type": "practice",
+      "slug": "queen-attack",
+      "name": "Queen Attack",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "equality",
+        "exception_handling",
+        "optional_values",
+        "parsing",
+        "text_formatting"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/queen-attack"
+    },
+    {
+      "id": "js-rail-fence-cipher",
+      "type": "practice",
+      "slug": "rail-fence-cipher",
+      "name": "Rail Fence Cipher",
+      "concepts": [
+        "parsing",
+        "strings",
+        "iteration"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/rail-fence-cipher"
+    },
+    {
+      "id": "js-raindrops",
+      "type": "practice",
+      "slug": "raindrops",
+      "name": "Raindrops",
+      "concepts": [
+        "conditionals",
+        "integers",
+        "strings",
+        "transforming"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/raindrops"
+    },
+    {
+      "id": "js-rational-numbers",
+      "type": "practice",
+      "slug": "rational-numbers",
+      "name": "Rational Numbers",
+      "concepts": [
+        "algorithms",
+        "floating_point_numbers",
+        "math"
+      ],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/rational-numbers"
+    },
+    {
+      "id": "js-react",
+      "type": "practice",
+      "slug": "react",
+      "name": "React",
+      "concepts": [
+        "algorithms",
+        "events",
+        "reactive_programming"
+      ],
+      "difficulty": 8,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/react"
+    },
+    {
+      "id": "js-rectangles",
+      "type": "practice",
+      "slug": "rectangles",
+      "name": "Rectangles",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "matrices",
+        "strings"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/rectangles"
+    },
+    {
+      "id": "js-recycling-robot",
+      "type": "concept",
+      "slug": "recycling-robot",
+      "name": "Recycling Robot",
+      "concepts": [
+        "type-checking"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-types"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/recycling-robot"
+    },
+    {
+      "id": "js-regular-chatbot",
+      "type": "concept",
+      "slug": "regular-chatbot",
+      "name": "Regular Chatbot",
+      "concepts": [
+        "regular-expressions"
+      ],
+      "difficulty": null,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/regular-chatbot"
+    },
+    {
+      "id": "js-relative-distance",
+      "type": "practice",
+      "slug": "relative-distance",
+      "name": "Relative Distance",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/relative-distance"
+    },
+    {
+      "id": "js-resistor-color",
+      "type": "practice",
+      "slug": "resistor-color",
+      "name": "Resistor Color",
+      "concepts": [
+        "arrays",
+        "strings"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "data-types-array",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/resistor-color"
+    },
+    {
+      "id": "js-resistor-color-duo",
+      "type": "practice",
+      "slug": "resistor-color-duo",
+      "name": "Resistor Color Duo",
+      "concepts": [
+        "strings",
+        "arrays"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-string",
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/resistor-color-duo"
+    },
+    {
+      "id": "js-resistor-color-trio",
+      "type": "practice",
+      "slug": "resistor-color-trio",
+      "name": "Resistor Color Trio",
+      "concepts": [
+        "conditionals",
+        "loops"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/resistor-color-trio"
+    },
+    {
+      "id": "js-rest-api",
+      "type": "practice",
+      "slug": "rest-api",
+      "name": "REST API",
+      "concepts": [
+        "algorithms",
+        "logic"
+      ],
+      "difficulty": 6,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/rest-api"
+    },
+    {
+      "id": "js-reverse-string",
+      "type": "practice",
+      "slug": "reverse-string",
+      "name": "Reverse String",
+      "concepts": [
+        "loops",
+        "strings"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/reverse-string"
+    },
+    {
+      "id": "js-rna-transcription",
+      "type": "practice",
+      "slug": "rna-transcription",
+      "name": "RNA Transcription",
+      "concepts": [
+        "strings",
+        "transforming"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/rna-transcription"
+    },
+    {
+      "id": "js-robot-name",
+      "type": "practice",
+      "slug": "robot-name",
+      "name": "Robot Name",
+      "concepts": [
+        "conditionals",
+        "exception_handling",
+        "randomness",
+        "regular_expressions",
+        "sets"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-map-set"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/robot-name"
+    },
+    {
+      "id": "js-robot-simulator",
+      "type": "practice",
+      "slug": "robot-simulator",
+      "name": "Robot Simulator",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "games",
+        "parsing",
+        "strings"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/robot-simulator"
+    },
+    {
+      "id": "js-roman-numerals",
+      "type": "practice",
+      "slug": "roman-numerals",
+      "name": "Roman Numerals",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "pattern_recognition",
+        "transforming"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/roman-numerals"
+    },
+    {
+      "id": "js-rotational-cipher",
+      "type": "practice",
+      "slug": "rotational-cipher",
+      "name": "Rotational Cipher",
+      "concepts": [
+        "conditionals",
+        "strings",
+        "text_formatting",
+        "transforming"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/rotational-cipher"
+    },
+    {
+      "id": "js-run-length-encoding",
+      "type": "practice",
+      "slug": "run-length-encoding",
+      "name": "Run-Length Encoding",
+      "concepts": [
+        "conditionals",
+        "exception_handling",
+        "parsing",
+        "pattern_recognition",
+        "regular_expressions",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 2,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/run-length-encoding"
+    },
+    {
+      "id": "js-saddle-points",
+      "type": "practice",
+      "slug": "saddle-points",
+      "name": "Saddle Points",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "equality",
+        "exception_handling",
+        "integers",
+        "matrices",
+        "optional_values",
+        "parsing"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/saddle-points"
+    },
+    {
+      "id": "js-satellite",
+      "type": "practice",
+      "slug": "satellite",
+      "name": "Satellite",
+      "concepts": [],
+      "difficulty": 6,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/satellite"
+    },
+    {
+      "id": "js-say",
+      "type": "practice",
+      "slug": "say",
+      "name": "Say",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/say"
+    },
+    {
+      "id": "js-scrabble-score",
+      "type": "practice",
+      "slug": "scrabble-score",
+      "name": "Scrabble Score",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "maps",
+        "strings"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/scrabble-score"
+    },
+    {
+      "id": "js-secret-handshake",
+      "type": "practice",
+      "slug": "secret-handshake",
+      "name": "Secret Handshake",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "bitwise_operations",
+        "conditionals",
+        "loops",
+        "games"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/secret-handshake"
+    },
+    {
+      "id": "js-series",
+      "type": "practice",
+      "slug": "series",
+      "name": "Series",
+      "concepts": [
+        "loops",
+        "exception_handling",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/series"
+    },
+    {
+      "id": "js-sgf-parsing",
+      "type": "practice",
+      "slug": "sgf-parsing",
+      "name": "SGF Parsing",
+      "concepts": [],
+      "difficulty": 7,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/sgf-parsing"
+    },
+    {
+      "id": "js-sieve",
+      "type": "practice",
+      "slug": "sieve",
+      "name": "Sieve",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "integers",
+        "math",
+        "recursion"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/sieve"
+    },
+    {
+      "id": "js-simple-cipher",
+      "type": "practice",
+      "slug": "simple-cipher",
+      "name": "Simple Cipher",
+      "concepts": [
+        "algorithms",
+        "conditionals",
+        "loops",
+        "randomness",
+        "strings",
+        "text_formatting",
+        "transforming"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/simple-cipher"
+    },
+    {
+      "id": "js-simple-linked-list",
+      "type": "practice",
+      "slug": "simple-linked-list",
+      "name": "Simple Linked List",
+      "concepts": [
+        "arrays",
+        "data_structures",
+        "lists"
+      ],
+      "difficulty": 8,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/simple-linked-list"
+    },
+    {
+      "id": "js-space-age",
+      "type": "practice",
+      "slug": "space-age",
+      "name": "Space Age",
+      "concepts": [
+        "floating_point_numbers"
+      ],
+      "difficulty": 2,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/space-age"
+    },
+    {
+      "id": "js-spiral-matrix",
+      "type": "practice",
+      "slug": "spiral-matrix",
+      "name": "Spiral Matrix",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "data_structures",
+        "loops",
+        "matrices"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/spiral-matrix"
+    },
+    {
+      "id": "js-split-second-stopwatch",
+      "type": "practice",
+      "slug": "split-second-stopwatch",
+      "name": "Split Second Stopwatch",
+      "concepts": [],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/split-second-stopwatch"
+    },
+    {
+      "id": "js-square-root",
+      "type": "practice",
+      "slug": "square-root",
+      "name": "Square Root",
+      "concepts": [
+        "bitwise_operations",
+        "algorithms",
+        "loops",
+        "math"
+      ],
+      "difficulty": 4,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/square-root"
+    },
+    {
+      "id": "js-state-of-tic-tac-toe",
+      "type": "practice",
+      "slug": "state-of-tic-tac-toe",
+      "name": "State of Tic-Tac-Toe",
+      "concepts": [],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/state-of-tic-tac-toe"
+    },
+    {
+      "id": "js-strain",
+      "type": "practice",
+      "slug": "strain",
+      "name": "Strain",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "callbacks",
+        "conditionals",
+        "loops",
+        "filtering",
+        "lists"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "async-modules-callbacks",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/strain"
+    },
+    {
+      "id": "js-sublist",
+      "type": "practice",
+      "slug": "sublist",
+      "name": "Sublist",
+      "concepts": [
+        "arrays",
+        "lists"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/sublist"
+    },
+    {
+      "id": "js-sum-of-multiples",
+      "type": "practice",
+      "slug": "sum-of-multiples",
+      "name": "Sum of Multiples",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "integers",
+        "lists",
+        "math"
+      ],
+      "difficulty": 5,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/sum-of-multiples"
+    },
+    {
+      "id": "js-tournament",
+      "type": "practice",
+      "slug": "tournament",
+      "name": "Tournament",
+      "concepts": [
+        "parsing",
+        "strings"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/tournament"
+    },
+    {
+      "id": "js-train-driver",
+      "type": "concept",
+      "slug": "train-driver",
+      "name": "Train Driver",
+      "concepts": [
+        "rest-and-spread"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "functions-rest-parameters-spread"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/train-driver"
+    },
+    {
+      "id": "js-translation-service",
+      "type": "concept",
+      "slug": "translation-service",
+      "name": "Translation Service",
+      "concepts": [
+        "promises"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "async-modules-promise-basics"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/translation-service"
+    },
+    {
+      "id": "js-transpose",
+      "type": "practice",
+      "slug": "transpose",
+      "name": "Transpose",
+      "concepts": [
+        "arrays",
+        "lists",
+        "loops",
+        "matrices",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "data-types-array",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/transpose"
+    },
+    {
+      "id": "js-triangle",
+      "type": "practice",
+      "slug": "triangle",
+      "name": "Triangle",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "integers"
+      ],
+      "difficulty": 3,
+      "chapterIds": [
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/triangle"
+    },
+    {
+      "id": "js-twelve-days",
+      "type": "practice",
+      "slug": "twelve-days",
+      "name": "Twelve Days",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "pattern_recognition",
+        "polymorphism",
+        "regular_expressions",
+        "strings"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/twelve-days"
+    },
+    {
+      "id": "js-two-bucket",
+      "type": "practice",
+      "slug": "two-bucket",
+      "name": "Two Bucket",
+      "concepts": [
+        "algorithms",
+        "arrays",
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "games",
+        "parsing"
+      ],
+      "difficulty": 6,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/two-bucket"
+    },
+    {
+      "id": "js-two-fer",
+      "type": "practice",
+      "slug": "two-fer",
+      "name": "Two Fer",
+      "concepts": [
+        "optional_values",
+        "strings",
+        "text_formatting"
+      ],
+      "difficulty": 1,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/two-fer"
+    },
+    {
+      "id": "js-variable-length-quantity",
+      "type": "practice",
+      "slug": "variable-length-quantity",
+      "name": "Variable Length Quantity",
+      "concepts": [
+        "bitwise_operations",
+        "transforming"
+      ],
+      "difficulty": 5,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/variable-length-quantity"
+    },
+    {
+      "id": "js-vehicle-purchase",
+      "type": "concept",
+      "slug": "vehicle-purchase",
+      "name": "Vehicle Purchase",
+      "concepts": [
+        "comparison",
+        "conditionals"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "js-basics-comparison",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/vehicle-purchase"
+    },
+    {
+      "id": "js-windowing-system",
+      "type": "concept",
+      "slug": "windowing-system",
+      "name": "Windowing System",
+      "concepts": [
+        "classes"
+      ],
+      "difficulty": null,
+      "chapterIds": [
+        "classes-errors-class"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/windowing-system"
+    },
+    {
+      "id": "js-word-count",
+      "type": "practice",
+      "slug": "word-count",
+      "name": "Word Count",
+      "concepts": [
+        "loops",
+        "lists",
+        "regular_expressions",
+        "strings"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/word-count"
+    },
+    {
+      "id": "js-word-search",
+      "type": "practice",
+      "slug": "word-search",
+      "name": "Word Search",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "loops",
+        "equality",
+        "optional_values",
+        "parsing",
+        "text_formatting"
+      ],
+      "difficulty": 8,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/word-search"
+    },
+    {
+      "id": "js-wordy",
+      "type": "practice",
+      "slug": "wordy",
+      "name": "Wordy",
+      "concepts": [
+        "conditionals",
+        "loops",
+        "exception_handling",
+        "parsing",
+        "pattern_recognition",
+        "regular_expressions",
+        "strings"
+      ],
+      "difficulty": 7,
+      "chapterIds": [
+        "js-basics-ifelse",
+        "data-types-string"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/wordy"
+    },
+    {
+      "id": "js-yacht",
+      "type": "practice",
+      "slug": "yacht",
+      "name": "Yacht",
+      "concepts": [
+        "arrays",
+        "conditionals",
+        "filtering",
+        "games"
+      ],
+      "difficulty": 4,
+      "chapterIds": [
+        "data-types-array",
+        "js-basics-ifelse"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/yacht"
+    },
+    {
+      "id": "js-zebra-puzzle",
+      "type": "practice",
+      "slug": "zebra-puzzle",
+      "name": "Zebra Puzzle",
+      "concepts": [
+        "algorithms",
+        "logic"
+      ],
+      "difficulty": 7,
+      "chapterIds": [],
+      "url": "https://exercism.org/tracks/javascript/exercises/zebra-puzzle"
+    },
+    {
+      "id": "js-zipper",
+      "type": "practice",
+      "slug": "zipper",
+      "name": "Zipper",
+      "concepts": [
+        "recursion",
+        "searching",
+        "trees"
+      ],
+      "difficulty": 8,
+      "chapterIds": [
+        "functions-recursion"
+      ],
+      "url": "https://exercism.org/tracks/javascript/exercises/zipper"
+    }
+  ]
+}
