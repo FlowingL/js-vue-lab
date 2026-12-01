@@ -1,27 +1,29 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import ProgressBar from '@/components/ProgressBar.vue'
 import { useProgress } from '@/composables/useProgress'
 
 const router = useRouter()
+const { t } = useI18n()
 const { overallProgress, completedCount, totalCount, nextChapter } = useProgress()
 
 // 首页三个入口卡片
 const entries = [
   {
-    title: '学习路线',
-    text: '按顺序排列的 JavaScript 和 Vue 3 章节，一步步打下基础。',
+    titleKey: 'home.cardRoadmapTitle',
+    textKey: 'home.cardRoadmapText',
     to: '/roadmap',
   },
   {
-    title: 'JS 练习场',
-    text: '在浏览器里写代码、运行、看输出和报错，出错有中文说明。',
+    titleKey: 'home.cardJsPlaygroundTitle',
+    textKey: 'home.cardJsPlaygroundText',
     to: '/js-playground',
   },
   {
-    title: '练习题',
-    text: '用开源题库巩固所学，做完可以在本地标记进度。',
+    titleKey: 'home.cardExercisesTitle',
+    textKey: 'home.cardExercisesText',
     to: '/exercises',
   },
 ]
@@ -39,17 +41,16 @@ function continueLearning() {
 <template>
   <div class="home">
     <section class="hero container">
-      <h1>系统学习 JavaScript 与 Vue 3</h1>
-      <p class="hero__lead">
-        一个面向中文初学者的前端学习网站。如果你学过 HTML/CSS，但 JavaScript
-        还不熟，就从这里开始，按自己的节奏，边学边练。
-      </p>
+      <h1>{{ t('home.heroTitle') }}</h1>
+      <p class="hero__lead">{{ t('home.heroLead') }}</p>
     </section>
 
     <section class="progress-panel container">
       <div class="progress-panel__head">
-        <h2>学习进度</h2>
-        <span class="progress-panel__count">{{ completedCount }} / {{ totalCount }} 章</span>
+        <h2>{{ t('home.progressTitle') }}</h2>
+        <span class="progress-panel__count">
+          {{ t('home.progressCount', totalCount, { completed: completedCount, total: totalCount }) }}
+        </span>
       </div>
       <ProgressBar :value="overallProgress" />
       <button
@@ -58,15 +59,15 @@ function continueLearning() {
         :disabled="!next"
         @click="continueLearning"
       >
-        {{ next ? '继续学习 →' : '全部完成 🎉' }}
+        {{ next ? t('home.continue') : t('home.allDone') }}
       </button>
     </section>
 
     <section class="entries container">
-      <RouterLink v-for="entry in entries" :key="entry.title" :to="entry.to" class="card">
-        <h2>{{ entry.title }}</h2>
-        <p>{{ entry.text }}</p>
-        <span class="card__more">进入 →</span>
+      <RouterLink v-for="entry in entries" :key="entry.to" :to="entry.to" class="card">
+        <h2>{{ t(entry.titleKey) }}</h2>
+        <p>{{ t(entry.textKey) }}</p>
+        <span class="card__more">{{ t('home.enter') }}</span>
       </RouterLink>
     </section>
   </div>

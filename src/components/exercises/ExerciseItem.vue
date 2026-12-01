@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useExerciseProgress } from '@/composables/useExerciseProgress'
 import { isJudgeable } from '@/composables/useJudge'
 
@@ -9,17 +10,18 @@ const props = defineProps({
 })
 
 const router = useRouter()
+const { t } = useI18n()
 const { isDone, toggle } = useExerciseProgress()
 
 // 是否可站内判题（JS 题且在白名单）
 const canJudge = computed(() => props.exercise.type === 'js' && isJudgeable(props.exercise.slug))
 
-// Vue 难度中文映射
-const VUE_DIFFICULTY_CN = {
-  warm: '热身',
-  easy: '简单',
-  medium: '中等',
-  hard: '困难',
+// Vue 难度 key 映射
+const VUE_DIFFICULTY_KEYS = {
+  warm: 'exercise.difficultyWarm',
+  easy: 'exercise.difficultyEasy',
+  medium: 'exercise.difficultyMedium',
+  hard: 'exercise.difficultyHard',
 }
 
 // 难度显示文本
@@ -27,9 +29,10 @@ function difficultyText() {
   const d = props.exercise.difficulty
   if (d == null) return null
   if (props.exercise.type === 'vue') {
-    return VUE_DIFFICULTY_CN[d] || d
+    const key = VUE_DIFFICULTY_KEYS[d]
+    return key ? t(key) : d
   }
-  return `难度 ${d}`
+  return t('exercise.difficulty', { d })
 }
 
 // 题目显示名：Vue 用中文 title，JS 用英文 name
@@ -54,7 +57,7 @@ function openJudge() {
     </div>
     <div class="exercise__actions">
       <button v-if="canJudge" type="button" class="exercise__judge" @click="openJudge">
-        站内做题
+        {{ t('exercise.judge') }}
       </button>
       <a
         class="exercise__link"
@@ -62,7 +65,7 @@ function openJudge() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        去做题 →
+        {{ t('exercise.goSolve') }}
       </a>
       <button
         type="button"
@@ -70,7 +73,7 @@ function openJudge() {
         :class="{ 'is-done': isDone(exercise.id) }"
         @click="toggle(exercise.id)"
       >
-        {{ isDone(exercise.id) ? '已完成' : '标记完成' }}
+        {{ isDone(exercise.id) ? t('exercise.done') : t('exercise.markDone') }}
       </button>
     </div>
   </div>

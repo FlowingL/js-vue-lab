@@ -1,13 +1,14 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 // 手机提示：Monaco 官方不支持移动端，检测到手机时显示提示
 </script>
 
 <template>
   <div class="mobile-hint">
-    <p class="mobile-hint__title">请用电脑打开</p>
-    <p class="mobile-hint__text">
-      练习场里的代码编辑器在手机上体验不佳，请在电脑浏览器中打开本页面。学习路线等其它内容仍可在手机上正常浏览。
-    </p>
+    <p class="mobile-hint__title">{{ t('mobile.title') }}</p>
+    <p class="mobile-hint__text">{{ t('mobile.text') }}</p>
   </div>
 </template>
 

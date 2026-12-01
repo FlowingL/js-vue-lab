@@ -1,5 +1,8 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import TheHeader from '@/components/TheHeader.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -8,7 +11,7 @@ import TheHeader from '@/components/TheHeader.vue'
     <RouterView />
   </main>
   <footer class="footer">
-    <p>js-vue-lab · 一个面向中文初学者的 JavaScript 与 Vue 3 学习站</p>
+    <p>{{ t('footer.tagline') }}</p>
   </footer>
 </template>
 

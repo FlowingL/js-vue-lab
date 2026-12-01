@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 import CodeEditor from '@/components/playground/CodeEditor.vue'
 import ConsolePanel from '@/components/playground/ConsolePanel.vue'
 import ErrorPanel from '@/components/playground/ErrorPanel.vue'
@@ -12,6 +13,8 @@ import { createSandbox } from '@/runner/createSandbox'
 import { transform } from '@/runner/transform'
 import { matchError } from '@/runner/errorMatcher'
 import { toEditorLine, buildSandboxHtml } from '@/runner/sandbox'
+
+const { t } = useI18n()
 
 const {
   mode,
@@ -239,7 +242,7 @@ function switchMode(next) {
             :class="{ 'mode-btn--active': mode === 'js' }"
             @click="switchMode('js')"
           >
-            纯 JS
+            {{ t('jsPlayground.pureJs') }}
           </button>
           <button
             type="button"
@@ -247,21 +250,21 @@ function switchMode(next) {
             :class="{ 'mode-btn--active': mode === 'web' }"
             @click="switchMode('web')"
           >
-            网页
+            {{ t('jsPlayground.web') }}
           </button>
         </div>
 
         <div class="playground__actions">
           <button type="button" class="btn btn--primary" :disabled="running" @click="run">
-            运行
+            {{ t('playground.run') }}
           </button>
-          <button type="button" class="btn" :disabled="!running" @click="stop">停止</button>
-          <button type="button" class="btn" @click="reset">重置</button>
-          <button type="button" class="btn" @click="clearConsole">清空控制台</button>
+          <button type="button" class="btn" :disabled="!running" @click="stop">{{ t('playground.stop') }}</button>
+          <button type="button" class="btn" @click="reset">{{ t('playground.reset') }}</button>
+          <button type="button" class="btn" @click="clearConsole">{{ t('playground.clearConsole') }}</button>
         </div>
       </div>
 
-      <p class="playground__hint">按 Ctrl + Enter（Mac 上是 Cmd + Enter）也可以运行。</p>
+      <p class="playground__hint">{{ t('playground.hint') }}</p>
 
       <!-- 纯 JS 模式 -->
       <div v-if="mode === 'js'" class="playground__body">
@@ -312,7 +315,7 @@ function switchMode(next) {
         <div class="playground__output">
           <PreviewFrame :html="htmlCode" :css="cssCode" :js="webJsCode" />
           <details class="playground__console-details">
-            <summary>控制台输出</summary>
+            <summary>{{ t('playground.consoleTitle') }}</summary>
             <ConsolePanel :outputs="outputs" />
             <ErrorPanel :errors="errors" />
           </details>

@@ -21,11 +21,10 @@ const html = computed(() => {
   <div class="instruction">
     <div class="instruction__body" v-html="html"></div>
     <footer class="instruction__source">
-      题目来自
       <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">Exercism JavaScript</a>
       （
       <a :href="licenseUrl" target="_blank" rel="noopener noreferrer">MIT</a>
-      ），运行时读取，不复制内容。
+      ）
     </footer>
   </div>
 </template>

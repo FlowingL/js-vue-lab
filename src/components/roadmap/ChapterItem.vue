@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useProgress } from '@/composables/useProgress'
 import { setStarter } from '@/composables/useStarterCode'
 import { exercisesForChapter } from '@/composables/useExerciseProgress'
@@ -12,6 +13,7 @@ const props = defineProps({
 })
 
 const router = useRouter()
+const { t } = useI18n()
 const { isDone, toggle } = useProgress()
 
 // 该章节关联的练习题
@@ -67,9 +69,9 @@ function showTryIt() {
       </div>
 
       <div class="chapter__actions">
-        <button type="button" class="chapter__btn" @click="openTutorial">打开教程</button>
+        <button type="button" class="chapter__btn" @click="openTutorial">{{ t('chapter.openTutorial') }}</button>
         <button v-if="showTryIt()" type="button" class="chapter__btn" @click="tryIt">
-          试一试
+          {{ t('chapter.tryIt') }}
         </button>
         <button
           type="button"
@@ -77,14 +79,14 @@ function showTryIt() {
           :class="{ 'is-done': isDone(chapter.id) }"
           @click="toggle(chapter.id)"
         >
-          {{ isDone(chapter.id) ? '已完成' : '标记完成' }}
+          {{ isDone(chapter.id) ? t('chapter.done') : t('chapter.markDone') }}
         </button>
       </div>
     </div>
 
     <!-- 相关练习题 -->
     <div v-if="chapterExercises.length" class="chapter__exercises">
-      <span class="chapter__exercises-label">相关练习题：</span>
+      <span class="chapter__exercises-label">{{ t('chapter.related') }}</span>
       <a
         v-for="ex in chapterExercises"
         :key="ex.id"

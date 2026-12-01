@@ -1,5 +1,8 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { ERROR_REF_COMPILER, ERROR_REF_RUNTIME } from '@/composables/useVuePlayground'
+
+const { t } = useI18n()
 
 defineProps({
   errors: { type: Array, default: () => [] },
@@ -24,21 +27,22 @@ function errorInfo(err) {
 
 <template>
   <div class="vue-error-panel">
-    <div v-if="errors.length === 0" class="vue-error-panel__empty">没有编译错误。</div>
+    <div v-if="errors.length === 0" class="vue-error-panel__empty">{{ t('errorPanel.noCompileError') }}</div>
 
     <div v-for="(err, i) in errors" :key="i" class="error-card">
       <div class="error-card__head">
-        <span class="error-card__type">编译错误</span>
+        <span class="error-card__type">{{ t('errorPanel.compileError') }}</span>
         <span v-if="errorInfo(err).line !== null" class="error-card__loc">
-          第 {{ errorInfo(err).line }} 行<template v-if="errorInfo(err).column !== null">
-            第 {{ errorInfo(err).column + 1 }} 列</template
+          {{ t('errorPanel.line', { line: errorInfo(err).line }) }}
+          <template v-if="errorInfo(err).column !== null">
+            {{ t('errorPanel.column', { column: errorInfo(err).column + 1 }) }}</template
           >
         </span>
       </div>
       <p class="error-card__message">{{ errorInfo(err).message }}</p>
       <div class="error-card__foot">
         <span v-if="errorInfo(err).code !== null" class="error-card__code">
-          错误码 {{ errorInfo(err).code }}
+          {{ t('errorPanel.errorCode', { code: errorInfo(err).code }) }}
         </span>
         <a
           class="error-card__link"
@@ -46,14 +50,14 @@ function errorInfo(err) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          查看错误码参照表 →
+          {{ t('errorPanel.viewRef') }}
         </a>
       </div>
     </div>
 
     <div class="vue-error-panel__runtime-link">
       <a :href="ERROR_REF_RUNTIME" target="_blank" rel="noopener noreferrer">
-        遇到运行时错误？查看 Vue 错误码参照表 →
+        {{ t('errorPanel.viewRuntimeRef') }}
       </a>
     </div>
   </div>

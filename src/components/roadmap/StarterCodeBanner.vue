@@ -1,4 +1,8 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineProps({
   title: { type: String, required: true },
 })
@@ -8,14 +12,12 @@ const emit = defineEmits(['confirm', 'cancel'])
 
 <template>
   <div class="banner" role="alert">
-    <p class="banner__text">
-      将用「<strong>{{ title }}</strong>」的起始代码替换当前编辑器内容，当前代码会丢失。
-    </p>
+    <p class="banner__text">{{ t('banner.text', { title }) }}</p>
     <div class="banner__actions">
       <button type="button" class="banner__btn banner__btn--primary" @click="emit('confirm')">
-        替换
+        {{ t('banner.replace') }}
       </button>
-      <button type="button" class="banner__btn" @click="emit('cancel')">取消</button>
+      <button type="button" class="banner__btn" @click="emit('cancel')">{{ t('banner.cancel') }}</button>
     </div>
   </div>
 </template>

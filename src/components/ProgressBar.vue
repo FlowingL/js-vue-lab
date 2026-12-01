@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   value: { type: Number, default: 0 }, // 0..1
@@ -16,7 +19,7 @@ const percent = computed(() => Math.round(Math.min(Math.max(props.value, 0), 1) 
     :aria-valuenow="percent"
     aria-valuemin="0"
     aria-valuemax="100"
-    :aria-label="label || '学习进度'"
+    :aria-label="label || t('home.progressTitle')"
   >
     <div class="progress__track">
       <div class="progress__fill" :style="{ width: percent + '%' }"></div>

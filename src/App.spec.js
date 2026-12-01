@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeAll } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createRouter, createWebHashHistory } from 'vue-router'
 
@@ -19,6 +19,11 @@ function mountWithRouter() {
 }
 
 describe('App 基础渲染', () => {
+  beforeAll(() => {
+    // 强制中文，避免测试环境默认语言（英文）影响断言
+    i18n.global.locale.value = 'zh'
+  })
+
   it('渲染顶部站名和首页标题', async () => {
     const { router, wrapper } = mountWithRouter()
     // 等待路由就绪，让 RouterView 渲染首页

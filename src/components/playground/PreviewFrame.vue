@@ -1,5 +1,8 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   html: { type: String, default: '' },
@@ -50,8 +53,8 @@ function refresh() {
 <template>
   <div class="preview">
     <div class="preview__bar">
-      <span class="preview__title">预览</span>
-      <button type="button" class="preview__refresh" @click="refresh">刷新</button>
+      <span class="preview__title">{{ t('preview.title') }}</span>
+      <button type="button" class="preview__refresh" @click="refresh">{{ t('preview.refresh') }}</button>
     </div>
     <iframe
       :key="frameKey"
@@ -59,7 +62,7 @@ function refresh() {
       class="preview__frame"
       :srcdoc="srcdoc"
       sandbox="allow-scripts"
-      title="网页预览"
+      :title="t('preview.frameTitle')"
     ></iframe>
   </div>
 </template>

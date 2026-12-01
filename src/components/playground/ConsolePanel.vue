@@ -1,5 +1,6 @@
 <script>
 import { ref, h } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 // 递归渲染快照节点，支持对象折叠展开
 const NodeView = {
@@ -60,13 +61,17 @@ export default {
   props: {
     outputs: { type: Array, required: true },
   },
+  setup() {
+    const { t } = useI18n()
+    return { t }
+  },
 }
 </script>
 
 <template>
   <div class="console">
     <div v-if="outputs.length === 0" class="console__empty">
-      还没有输出，写点代码运行看看吧。
+      {{ t('console.empty') }}
     </div>
     <div
       v-for="(item, i) in outputs"

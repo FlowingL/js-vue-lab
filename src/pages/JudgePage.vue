@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import CodeEditor from '@/components/playground/CodeEditor.vue'
 import ConsolePanel from '@/components/playground/ConsolePanel.vue'
 import JudgeInstruction from '@/components/judge/JudgeInstruction.vue'
@@ -9,6 +10,7 @@ import { useJudge, judgeExerciseName } from '@/composables/useJudge'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 const slug = route.params.slug
 
 const {
@@ -56,26 +58,26 @@ function goBack() {
   <div class="judge container-wide">
     <!-- 工具栏 -->
     <div class="judge__toolbar">
-      <button type="button" class="btn" @click="goBack">← 返回练习题</button>
+      <button type="button" class="btn" @click="goBack">{{ t('judge.back') }}</button>
       <span class="judge__title">{{ judgeExerciseName(slug) }}</span>
       <div class="judge__actions">
         <button type="button" class="btn btn--primary" :disabled="running || loading" @click="run">
-          运行
+          {{ t('judge.run') }}
         </button>
-        <button type="button" class="btn" :disabled="!running" @click="stop">停止</button>
-        <button type="button" class="btn" @click="reset">重置</button>
+        <button type="button" class="btn" :disabled="!running" @click="stop">{{ t('judge.stop') }}</button>
+        <button type="button" class="btn" @click="reset">{{ t('judge.reset') }}</button>
       </div>
     </div>
 
     <!-- 加载失败 -->
     <div v-if="loadError" class="judge__error">
       <p>{{ loadError }}</p>
-      <p>可能是网络问题或 GitHub 限流，请稍后重试，或去 Exercism 原题。</p>
-      <button type="button" class="btn" @click="goBack">返回练习题</button>
+      <p>{{ t('judge.loadFailedHint') }}</p>
+      <button type="button" class="btn" @click="goBack">{{ t('judge.backAlt') }}</button>
     </div>
 
     <!-- 加载中 -->
-    <div v-else-if="loading" class="judge__loading">题目加载中…</div>
+    <div v-else-if="loading" class="judge__loading">{{ t('judge.loading') }}</div>
 
     <!-- 主体 -->
     <div v-else class="judge__body">
@@ -101,7 +103,7 @@ function goBack() {
         <JudgeResultList :summary="summary" :results="results" :hint-for="hintFor" />
 
         <details class="judge__console" open>
-          <summary>控制台输出</summary>
+          <summary>{{ t('judge.consoleTitle') }}</summary>
           <ConsolePanel :outputs="outputs" />
         </details>
       </div>

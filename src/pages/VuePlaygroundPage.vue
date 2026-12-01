@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Repl, useStore } from '@vue/repl'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import MobileHint from '@/components/playground/MobileHint.vue'
@@ -14,6 +15,7 @@ import {
 } from '@/composables/useVuePlayground'
 import { useTheme } from '@/composables/useTheme'
 
+const { t } = useI18n()
 const { theme } = useTheme()
 
 // 是否手机（复用 JS 练习场的提示逻辑）
@@ -106,9 +108,9 @@ function cancelStarter() {
 
       <!-- 工具栏：版本徽标 + 重置 -->
       <div class="playground__toolbar">
-        <span class="playground__version">Vue {{ store.vueVersion }}</span>
+        <span class="playground__version">{{ t('vuePlayground.version', { version: store.vueVersion }) }}</span>
         <div class="playground__actions">
-          <button type="button" class="btn" @click="reset">重置</button>
+          <button type="button" class="btn" @click="reset">{{ t('vuePlayground.reset') }}</button>
         </div>
       </div>
 
