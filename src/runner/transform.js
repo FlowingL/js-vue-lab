@@ -10,12 +10,12 @@ import MagicString from 'magic-string'
 //    超过 timeoutMs 就 break，避免页面被死循环卡死。
 // 3. 所有插入片段都不含换行符，用 magic-string 原位插入，
 //    保证变换前后的换行符数量一致，运行时的错误行号才能 1:1 对应编辑器行号。
-export function transform(source, { timeoutMs = 1000 } = {}) {
+export function transform(source, { timeoutMs = 1000, sourceType = 'script' } = {}) {
   let ast
   try {
     ast = parse(source, {
       ecmaVersion: 'latest',
-      sourceType: 'script',
+      sourceType,
       locations: true,
     })
   } catch (err) {

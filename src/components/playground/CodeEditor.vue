@@ -19,6 +19,8 @@ const props = defineProps({
   modelValue: { type: String, required: true },
   // 编辑器语言：javascript / html / css（默认 javascript）
   language: { type: String, default: 'javascript' },
+  // 语法检查模式：'script'（普通脚本）或 'module'（ESM，允许 import/export）
+  syntaxMode: { type: String, default: 'script' },
   // 外部传入的要高亮的运行错误行号（1 基），为空则不高亮
   errorLine: { type: Number, default: null },
 })
@@ -103,7 +105,7 @@ function updateErrorDecoration(line) {
 // 语法检查：用 acorn 解析，失败则用 Monaco marker 标红
 function checkSyntax(code) {
   if (!editor) return
-  const result = transform(code)
+  const result = transform(code, { sourceType: props.syntaxMode })
   if (result.ok) {
     monaco.editor.setModelMarkers(editor.getModel(), 'js-playground', [])
   } else {

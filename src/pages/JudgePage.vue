@@ -91,6 +91,7 @@ function goBack() {
       <div class="judge__editor">
         <CodeEditor
           v-model="solutionCode"
+          syntax-mode="module"
           :error-line="solutionErrorLine"
           @run="run"
         />

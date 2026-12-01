@@ -13,6 +13,18 @@ describe('transform 语法错误检测', () => {
     const result = transform('console.log(1 + 1))')
     expect(result.ok).toBe(false)
   })
+
+  it('module 模式下允许 export 语法', () => {
+    const result = transform('export function hello() { return 1 }', {
+      sourceType: 'module',
+    })
+    expect(result.ok).toBe(true)
+  })
+
+  it('script 模式下 export 是语法错误（默认）', () => {
+    const result = transform('export function hello() {}')
+    expect(result.ok).toBe(false)
+  })
 })
 
 describe('transform 死循环保护', () => {
