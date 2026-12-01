@@ -42,7 +42,7 @@ function groupByChapter(exercises) {
   }
   return [...groups.entries()].map(([key, list]) => ({
     key,
-    title: key === '__uncategorized__' ? '未归类' : (chapterTitleById.get(key) || key),
+    title: key === '__uncategorized__' ? t('exercises.uncategorized') : (chapterTitleById.get(key) || key),
     exercises: list,
   }))
 }
