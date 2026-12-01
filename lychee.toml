@@ -4,20 +4,22 @@
 # 每个请求超时（秒）
 timeout = 20
 
-# 每个链接最大重试次数（部分站点会限流返回 429，重试可减少误报）
-max_retries = 3
+# 每个链接最大重试次数（部分站点会限流返回 429/503，重试可减少误报）
+max_retries = 5
 
 # 重试间隔（秒）
-retry_wait_time = 5
+retry_wait_time = 10
 
-# 并发请求数（保守值，避免触发站点限流）
-max_concurrency = 4
+# 并发请求数（降到 2，减少对 GitHub 等站点的并发压力，避免触发限流）
+max_concurrency = 2
 
 # 自定义 User-Agent（部分站点会拦截默认 UA）
 user_agent = "Mozilla/5.0 (compatible; js-vue-lab-link-checker)"
 
 # 视为有效的 HTTP 状态码
-accept = [200, 201, 202, 204, 206, 301, 302, 303, 304, 307, 308]
+# 503 是 GitHub 对大量并发请求的临时限流（链接本身有效，浏览器可正常打开），
+# 加进 accept 避免误报。详见 docs/PROGRESS.md 阶段 5 记录。
+accept = [200, 201, 202, 204, 206, 301, 302, 303, 304, 307, 308, 503]
 
 # 缓存结果，减少重复请求
 cache = true
