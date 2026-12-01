@@ -1,11 +1,15 @@
 <script setup>
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ExerciseGroup from '@/components/exercises/ExerciseGroup.vue'
 import { useExerciseProgress } from '@/composables/useExerciseProgress'
 import roadmap from '@/data/roadmap.json'
 import exercisesJs from '@/data/exercises-js.json'
 import exercisesVue from '@/data/exercises-vue.json'
+import judgeExercises from '@/data/judge-exercises.json'
+
+const router = useRouter()
 
 const { totalCount, completedCount, overallProgress, exportJson, importJson } =
   useExerciseProgress()
@@ -14,6 +18,17 @@ const { totalCount, completedCount, overallProgress, exportJson, importJson } =
 const chapterTitleById = new Map(
   roadmap.modules.flatMap((m) => m.chapters.map((c) => [c.id, c.title])),
 )
+
+// 可站内判题的题目（白名单），带完整信息
+const judgeable = computed(() =>
+  judgeExercises.exercises
+    .map((j) => exercisesJs.exercises.find((e) => e.slug === j.slug))
+    .filter(Boolean),
+)
+
+function openJudge(slug) {
+  router.push(`/judge/${slug}`)
+}
 
 // 按主知识点（chapterIds[0]）分组，未归类的进「未归类」组
 function groupByChapter(exercises) {
@@ -100,6 +115,26 @@ async function handleImportFile(event) {
         <span v-if="importMessage" class="exercises__io-message">{{ importMessage }}</span>
       </div>
     </header>
+
+    <!-- 站内判题专区（原型：3 道入门题） -->
+    <section class="judge-zone">
+      <h2>站内做题（不离开网站）</h2>
+      <p class="judge-zone__desc">
+        下面几道题可以直接在网站里写代码并看到每个测试是否通过，无需跳转到 Exercism。
+      </p>
+      <div class="judge-zone__cards">
+        <button
+          v-for="ex in judgeable"
+          :key="ex.id"
+          type="button"
+          class="judge-card"
+          @click="openJudge(ex.slug)"
+        >
+          <span class="judge-card__name">{{ ex.name }}</span>
+          <span class="judge-card__cta">站内做题 →</span>
+        </button>
+      </div>
+    </section>
 
     <section class="exercises__track">
       <h2>JavaScript 题库 · Exercism</h2>
@@ -211,6 +246,65 @@ async function handleImportFile(event) {
 .exercises__track h2 {
   font-size: 1.2rem;
   margin: 1.5rem 0 0.75rem;
+}
+
+/* 站内判题专区 */
+.judge-zone {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+}
+
+.judge-zone h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+}
+
+.judge-zone__desc {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.judge-zone__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.judge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.judge-card:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.judge-card__name {
+  font-weight: 600;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+}
+
+.judge-card__cta {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+
+.judge-card:hover .judge-card__cta {
+  color: #fff;
 }
 
 .exercises__footer {
