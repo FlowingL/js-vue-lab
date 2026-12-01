@@ -145,6 +145,7 @@ export function useJudge(slug) {
     results.value = []
     summary.value = null
     solutionErrorLine.value = null
+    outputs.value = []
     running.value = true
 
     sandbox.runWithHtml(html)

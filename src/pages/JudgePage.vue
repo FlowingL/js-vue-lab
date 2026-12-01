@@ -99,7 +99,7 @@ function goBack() {
       <div class="judge__output">
         <JudgeResultList :summary="summary" :results="results" :hint-for="hintFor" />
 
-        <details class="judge__console">
+        <details class="judge__console" open>
           <summary>控制台输出</summary>
           <ConsolePanel :outputs="outputs" />
         </details>

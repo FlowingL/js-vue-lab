@@ -1,9 +1,16 @@
 <script setup>
+import { serializeValue } from '@/runner/serializeValue'
+
 defineProps({
   summary: { type: Object, default: null },
   results: { type: Array, default: () => [] },
   hintFor: { type: Function, required: true },
 })
+
+// 是否有期望值/实际值需要展示
+function hasExpected(result) {
+  return result.kind === 'assertion' && 'expected' in result
+}
 </script>
 
 <template>
@@ -36,6 +43,18 @@ defineProps({
       </div>
 
       <div v-if="result.status === 'fail'" class="result__detail">
+        <!-- 期望值 vs 实际值（断言失败时） -->
+        <div v-if="hasExpected(result)" class="result__diff">
+          <div class="result__diff-row">
+            <span class="result__diff-label result__diff-label--expected">期望值</span>
+            <code class="result__diff-value">{{ serializeValue(result.expected) }}</code>
+          </div>
+          <div class="result__diff-row">
+            <span class="result__diff-label result__diff-label--received">实际值</span>
+            <code class="result__diff-value">{{ serializeValue(result.received) }}</code>
+          </div>
+        </div>
+
         <p class="result__message">{{ result.message }}</p>
         <p v-if="hintFor(result)" class="result__hint">{{ hintFor(result) }}</p>
       </div>
@@ -117,6 +136,49 @@ defineProps({
 .result__detail {
   margin-left: 1.75rem;
   margin-top: 0.25rem;
+}
+
+.result__diff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-bg);
+}
+
+.result__diff-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.result__diff-label {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.result__diff-label--expected {
+  background-color: rgba(46, 125, 50, 0.12);
+  color: #2e7d32;
+}
+
+.result__diff-label--received {
+  background-color: rgba(217, 83, 79, 0.12);
+  color: #d9534f;
+}
+
+.result__diff-value {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  font-size: 0.85rem;
+  word-break: break-word;
+  white-space: pre-wrap;
 }
 
 .result__message {
